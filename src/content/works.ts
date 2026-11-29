@@ -14,9 +14,11 @@ export const portfolioVideo = {
 export type Work = {
   slug: string;
   title: string;
-  /** 英語のカテゴリ表記（Web Application / Event Operations など） */
-  category: string;
+  /** 英語のカテゴリ表記（Web Application / Event Operations など）。未設定の作品は表示しない。 */
+  category?: string;
   statusLabel: string;
+  /** /works の CASE 形式で英語ラベルに併記する日本語の状態（運用中・デモ・試作）。 */
+  statusLabelJa?: string;
   statusKind: WorkStatusKind;
   /** カードに出す2〜3行の説明 */
   summary: string;
@@ -43,8 +45,11 @@ export type Work = {
   hrefLabel?: string;
   /** 代表的な事例のみ設定する要約。未実測の成果数値は含めない。 */
   miniCase?: MiniCase;
-  /** トップページに代表作品として表示する場合のみ true。全件は /works に表示する。 */
-  featured?: boolean;
+  /**
+   * /works の CASE 形式で上部に表示する場合の番号（"01" など）。
+   * トップページの制作実績の要約にも、この番号順で表示する。
+   */
+  caseNo?: string;
   /** この制作物に関連して相談できる業務。納品実績ではなく、制作物と相談内容の関連付け。 */
   relatedConsultation?: string;
   /**
@@ -69,10 +74,11 @@ export type MiniCase = {
 export const works: Work[] = [
   {
     slug: "ses-meetup-site",
-    featured: true,
+    caseNo: "01",
     title: "SES営業交流会 申込サイト",
     category: "Web Application / Event Operations",
     statusLabel: "Live / Production",
+    statusLabelJa: "運用中",
     statusKind: "live",
     summary:
       "主催するSES営業交流会で実際に運用している申込・参加者管理サイト。定員管理やキャンセル対応に加え、運営課題をもとにキャンセル理由の収集機能を追加するなど、継続的に改善しています。",
@@ -99,10 +105,11 @@ export const works: Work[] = [
   },
   {
     slug: "recruitment-insight",
-    featured: true,
+    caseNo: "02",
     title: "Recruitment Insight",
     category: "Recruiting Operations",
     statusLabel: "Demo / Recruiting Operations",
+    statusLabelJa: "デモ",
     statusKind: "development",
     summary:
       "候補者・求人・企業・選考情報を横断し、採用ファネル、停滞、離脱理由、次回アクションを可視化する採用業務デモ。顧客へのデモ説明経験はありますが、受注・納品実績ではありません。",
@@ -121,10 +128,11 @@ export const works: Work[] = [
   },
   {
     slug: "matchpilot",
-    featured: true,
+    caseNo: "03",
     title: "MatchPilot CRM",
     category: "Sales Operations / CRM",
     statusLabel: "Prototype / In Development",
+    statusLabelJa: "試作",
     statusKind: "development",
     summary:
       "SES営業における企業・担当者との接点、打ち合わせ、関係値、次回アクションを整理・可視化するCRMのプロトタイプ。サンプルデータで画面と管理項目を検討するための試作で、導入実績・営業判断への効果は未検証です。",
@@ -135,6 +143,26 @@ export const works: Work[] = [
     caseStudyHref: "#case-matchpilot",
     caseStudyLabel: "取り組みの詳細を見る",
     relatedConsultation: "営業接点や次回アクションの管理方法を整理する際の参考事例です。",
+  },
+  {
+    // 掲載文言は指示書 #26 の指定どおり。数値は載せない。
+    // Python の実装と、起動しなかった日の補完処理はローカルリポジトリ（AI Automation Lab）で確認。
+    slug: "ai-automation-lab",
+    caseNo: "04",
+    title: "AI Automation Lab｜日次集計の自動化",
+    statusLabel: "運用中",
+    statusKind: "live",
+    summary:
+      "AIツールの利用量と、GitHubのコミット・PRの集計を、毎朝自動で実行する仕組み。週次サマリーの自動生成まで含め、追加費用をかけずに既存の契約とPCのタスクスケジューラだけで運用しています。",
+    highlights: [
+      "AI利用量の日次集計（毎朝自動実行）",
+      "GitHubのコミット・PRの日次集計（毎朝自動実行）",
+      "週次サマリーの自動生成",
+      "PCを起動しなかった日の分も、次回起動時に自動で補完",
+    ],
+    stack: ["Python", "Windows タスクスケジューラ"],
+    image: null,
+    imageAlt: null,
   },
   {
     slug: "ai-mini-seminar",

@@ -6,9 +6,10 @@ import { about } from "@/content/site";
 /** プロフィール写真が用意できたらここにパスを設定する。null の間は表示しない。 */
 const profilePhoto: { src: string; alt: string } | null = null;
 
-export function About() {
+export function About({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
   return (
     <Section
+      titleAs={titleAs}
       id="about"
       eyebrow="About"
       title={

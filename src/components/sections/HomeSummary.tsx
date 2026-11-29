@@ -1,0 +1,136 @@
+import Link from "next/link";
+
+import { getCaseWorks } from "@/components/sections/SelectedWorks";
+import { Section } from "@/components/ui/Section";
+import { StatusBadge } from "@/components/ui/StatusBadge";
+import { services } from "@/content/services";
+
+/**
+ * トップページの要約セクション群。
+ * 文言は services.ts / works.ts と既存セクションの見出しから抜粋し、ここで新しい説明文は作らない。
+ */
+
+/** サービス要約：4件を相談例1行で示し、/services の該当項目へ案内する。 */
+export function ServicesSummary() {
+  return (
+    <Section
+      id="what-i-do"
+      eyebrow="What I Do"
+      title="対応できること"
+      lead="SES営業と採用の実務経験をもとに、次の4つの領域でご相談を受けています。まず今の業務の進め方を伺い、そのうえで何から手を付けるかを一緒に決めます。"
+      tone="surface"
+    >
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {services.map((service) => (
+          <li key={service.no}>
+            <Link
+              href={`/services#service-${service.no}`}
+              className="group flex h-full flex-col rounded-card border border-line bg-bg p-6 transition-colors duration-200 hover:border-gold"
+            >
+              <span className="font-mono text-xs text-accent">{service.no}</span>
+              <span className="mt-2 text-h3 font-bold text-fg [word-break:auto-phrase]">
+                {service.home.title}
+              </span>
+              <span className="mt-2 text-sm leading-relaxed text-muted [word-break:auto-phrase]">
+                {service.home.example}
+              </span>
+              <span className="mt-auto pt-4 text-sm font-medium text-accent group-hover:underline">
+                相談内容を見る <span aria-hidden>&rarr;</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** 制作実績の要約：CASE の作品を1行ずつ示し、/works へ案内する。 */
+export function WorksSummary() {
+  return (
+    <Section
+      id="works"
+      eyebrow="// Selected Works"
+      eyebrowVariant="code"
+      title="営業・採用の課題を、運用と試作で具体化。"
+    >
+      <ol className="border-t border-line">
+        {getCaseWorks().map((work) => (
+          <li key={work.slug} className="border-b border-line">
+            <Link
+              href={`/works#work-${work.slug}`}
+              className="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 py-5 sm:flex sm:items-baseline sm:gap-6"
+            >
+              <span className="font-mono text-xs text-muted">CASE {work.caseNo}</span>
+              <span className="text-base font-bold text-fg group-hover:text-accent [word-break:auto-phrase]">
+                {work.title}
+              </span>
+              <StatusBadge
+                kind={work.statusKind}
+                label={work.statusLabelJa ?? work.statusLabel}
+              />
+              <span
+                aria-hidden
+                className="col-start-2 row-span-3 row-start-1 self-center text-sm text-accent sm:ml-auto sm:self-auto"
+              >
+                &rarr;
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-10">
+        <Link
+          href="/works"
+          className="inline-flex items-center gap-2 rounded-full border border-fg/20 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/50"
+        >
+          すべての制作物と事例を見る
+          <span aria-hidden>&rarr;</span>
+        </Link>
+      </div>
+    </Section>
+  );
+}
+
+const pageLinks = [
+  { href: "/services", label: "サービス" },
+  { href: "/works", label: "制作実績" },
+  { href: "/profile", label: "プロフィール" },
+];
+
+/** 各ページへの導線と相談ボタン。 */
+export function HomePageLinks() {
+  return (
+    <Section
+      id="home-contact"
+      eyebrow="Contact"
+      title="まずは、課題整理からご相談ください。"
+      lead="「何をAI化すべきか分からない」「ツールにするべきか判断できない」といった段階でも構いません。"
+      tone="dark"
+    >
+      <div className="flex flex-col items-start gap-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-10">
+        <Link
+          href="/contact"
+          className="inline-flex items-center justify-center rounded-full bg-accent-on-dark px-6 py-3.5 text-sm font-medium text-fg transition-colors hover:bg-inverse-fg"
+        >
+          相談する
+        </Link>
+        <nav aria-label="各ページへ">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            {pageLinks.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center gap-1.5 font-medium text-inverse-fg decoration-gold decoration-2 underline-offset-[6px] hover:underline"
+                >
+                  {item.label} <span aria-hidden>&rarr;</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </Section>
+  );
+}

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { businessImpactMetrics, proofPoints } from "@/content/site";
 
 export function Proof() {
@@ -57,35 +59,96 @@ export function Proof() {
             ))}
           </ul>
         )}
+      </div>
+    </section>
+  );
+}
 
-        <div className="mt-14 border-t border-line pt-12 sm:mt-16 sm:pt-14">
-          <p className="text-eyebrow font-medium uppercase text-accent">
-            Business Impact
-          </p>
-          <h2 id="business-impact-title" className="mt-3 text-h3 font-bold">
-            営業チームの立ち上げから、
-            <br />
-            教育・KPI管理まで。
-          </h2>
-          <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
-            新規開拓の立ち上げから、打ち合わせ創出、若手教育、KPI管理まで、営業が継続して動く状態をつくってきました。
-          </p>
+/** Business Impact。立ち上げ・仕組み化まで担った範囲を示す（/profile に表示）。 */
+export function BusinessImpact() {
+  return (
+    <section
+      id="business-impact"
+      aria-labelledby="business-impact-title"
+      className="border-t border-line/70 bg-bg py-20 sm:py-28"
+    >
+      <div className="mx-auto w-full max-w-page px-5 sm:px-8">
+        <p className="text-eyebrow font-medium uppercase text-accent">
+          Business Impact
+        </p>
+        <h2 id="business-impact-title" className="mt-3 text-h3 font-bold">
+          営業チームの立ち上げから、
+          <br />
+          教育・KPI管理まで。
+        </h2>
+        <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
+          新規開拓の立ち上げから、打ち合わせ創出、若手教育、KPI管理まで、営業が継続して動く状態をつくってきました。
+        </p>
 
-          <dl className="mt-8 grid grid-cols-1 gap-y-8 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-0">
-            {businessImpactMetrics.map((metric) => (
-              <div key={metric.label} className="group min-w-0">
-                <dt className="text-sm font-medium text-fg">{metric.label}</dt>
-                <dd className="mt-2 text-xl font-bold tracking-tight text-accent transition-colors duration-200 group-hover:text-gold sm:text-2xl">
-                  {metric.value}
-                </dd>
-                <dd className="mt-2 text-xs leading-relaxed text-muted">
-                  {metric.description}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <dl className="mt-8 grid grid-cols-1 gap-y-8 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-0">
+          {businessImpactMetrics.map((metric) => (
+            <div key={metric.label} className="group min-w-0">
+              <dt className="text-sm font-medium text-fg">{metric.label}</dt>
+              <dd className="mt-2 text-xl font-bold tracking-tight text-accent transition-colors duration-200 group-hover:text-gold sm:text-2xl">
+                {metric.value}
+              </dd>
+              <dd className="mt-2 text-xs leading-relaxed text-muted">
+                {metric.description}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
 
-        </div>
+/**
+ * トップ用の Business Impact 要点。/profile の Business Impact から、数字を含む項目だけを抜粋する。
+ */
+const businessImpactHighlightLabels = ["営業立ち上げ", "打ち合わせ創出"];
+
+export function BusinessImpactHighlights() {
+  const highlights = businessImpactMetrics.filter((metric) =>
+    businessImpactHighlightLabels.includes(metric.label),
+  );
+
+  return (
+    <section
+      id="business-impact-summary"
+      aria-labelledby="business-impact-summary-title"
+      className="border-t border-line/70 bg-bg py-14 sm:py-16"
+    >
+      <div className="mx-auto w-full max-w-page px-5 sm:px-8">
+        <p className="text-eyebrow font-medium uppercase text-accent">
+          Business Impact
+        </p>
+        <h2 id="business-impact-summary-title" className="mt-3 text-h3 font-bold">
+          営業チームの立ち上げから、
+          <br />
+          教育・KPI管理まで。
+        </h2>
+
+        <dl className="mt-8 grid grid-cols-1 gap-y-8 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-0">
+          {highlights.map((metric) => (
+            <div key={metric.label} className="group min-w-0">
+              <dt className="text-sm font-medium text-fg">{metric.label}</dt>
+              <dd className="mt-2 text-xl font-bold tracking-tight text-accent transition-colors duration-200 group-hover:text-gold sm:text-2xl">
+                {metric.value}
+              </dd>
+              <dd className="mt-2 text-xs leading-relaxed text-muted">
+                {metric.description}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <Link
+          href="/profile#business-impact"
+          className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+        >
+          プロフィール <span aria-hidden>&rarr;</span>
+        </Link>
       </div>
     </section>
   );

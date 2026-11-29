@@ -105,7 +105,7 @@ export const services: Service[] = [
         name: "Recruitment Insight",
         reason:
           "候補者・求人・企業・選考情報を横断し、採用ファネルや離脱理由を可視化した公開デモ。",
-        href: "/#recruitment-insight",
+        href: "/works#work-recruitment-insight",
       },
     ],
     home: {
@@ -114,7 +114,7 @@ export const services: Service[] = [
       support:
         "募集から面談・選考までの流れと管理項目を見直し、選考管理表の項目案や、採用状況を一覧で見る表・画面の試作を用意します。AIは情報の整理に使い、合否の判断は人が行う前提で設計します。",
       relatedLabel: "関連作品",
-      links: [{ label: "Recruitment Insight（デモ）", href: "/#recruitment-insight" }],
+      links: [{ label: "Recruitment Insight（デモ）", href: "/works#work-recruitment-insight" }],
     },
   },
   {
@@ -135,7 +135,7 @@ export const services: Service[] = [
       {
         name: "AI Workflow / Claude Code Skills",
         reason: "業務手順と判断基準をAI向けに整理した取り組み。",
-        href: "/#ai-workflow",
+        href: "/services#ai-workflow",
       },
     ],
     home: {
@@ -145,8 +145,8 @@ export const services: Service[] = [
         "繰り返している作業を洗い出し、AIに任せる部分と人が確認する部分を分けて、作業の手順メモにまとめます。既存のツールや運用の見直しで足りる場合は、新しいツールは作りません。社内向けの生成AI活用講座・勉強会のご相談も受けています。",
       relatedLabel: "関連",
       links: [
-        { label: "AI Workflow", href: "/#ai-workflow" },
-        { label: "登壇実績", href: "/#speaking" },
+        { label: "AI Workflow", href: "/services#ai-workflow" },
+        { label: "登壇実績", href: "/profile#speaking" },
       ],
     },
   },

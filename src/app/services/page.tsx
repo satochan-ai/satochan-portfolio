@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AiWorkflow } from "@/components/sections/AiWorkflow";
 import { Section } from "@/components/ui/Section";
 import {
   serviceFaq,
@@ -48,7 +49,7 @@ export default function ServicesPage() {
       >
         <ol className="border-t border-line">
           {services.map((service) => (
-            <li key={service.no} className="grid gap-5 border-b border-line py-8 lg:grid-cols-[5rem_minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-8">
+            <li key={service.no} id={`service-${service.no}`} className="scroll-mt-24 grid gap-5 border-b border-line py-8 lg:grid-cols-[5rem_minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-8">
               <span className="font-mono text-sm text-accent">{service.no}</span>
               <div>
                 <h2 className="text-h3 font-bold [word-break:auto-phrase]">{service.title}</h2>
@@ -88,7 +89,7 @@ export default function ServicesPage() {
                   <ul className="mt-2 space-y-1.5">
                     {service.relatedWorks.map((work) => (
                       <li key={work.name} className="text-xs leading-relaxed text-muted [word-break:auto-phrase]">
-                        <Link href={work.href ?? "/#works"} className="font-medium text-accent hover:text-accent-hover hover:underline">
+                        <Link href={work.href ?? "/works"} className="font-medium text-accent hover:text-accent-hover hover:underline">
                           {work.name}
                         </Link>
                         <span className="mx-1.5 text-line" aria-hidden>/</span>
@@ -105,7 +106,7 @@ export default function ServicesPage() {
         <div className="mt-10 border-l-2 border-accent pl-5">
           <h2 className="text-h3 font-bold">研修・勉強会のご相談にも対応しています。</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">SES営業、生成AI活用、業務でのAI利用をテーマに、実務で使える形で共有します。</p>
-          <Link href="/#speaking" className="mt-4 inline-flex text-sm font-medium text-accent hover:text-accent-hover hover:underline">
+          <Link href="/profile#speaking" className="mt-4 inline-flex text-sm font-medium text-accent hover:text-accent-hover hover:underline">
             登壇実績を見る →
           </Link>
         </div>
@@ -157,6 +158,8 @@ export default function ServicesPage() {
         </ol>
       </Section>
 
+      <AiWorkflow />
+
       <Section
         id="service-contact"
         eyebrow="Contact"
@@ -164,7 +167,7 @@ export default function ServicesPage() {
         lead="「何をAI化すべきか分からない」「ツールにするべきか判断できない」といった段階でも構いません。"
         tone="dark"
       >
-        <Link href="/#contact" className="inline-flex items-center justify-center rounded-full bg-accent-on-dark px-6 py-3.5 text-sm font-medium text-fg transition-colors hover:bg-inverse-fg">
+        <Link href="/contact" className="inline-flex items-center justify-center rounded-full bg-accent-on-dark px-6 py-3.5 text-sm font-medium text-fg transition-colors hover:bg-inverse-fg">
           相談する
         </Link>
       </Section>

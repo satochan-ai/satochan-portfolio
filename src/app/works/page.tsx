@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CaseStudy } from "@/components/sections/CaseStudy";
-import { WorksList } from "@/components/sections/SelectedWorks";
+import { CaseWorks, WorksList } from "@/components/sections/SelectedWorks";
 import { caseStudies } from "@/content/caseStudies";
 import { getSiteUrl } from "@/content/site";
 
@@ -35,8 +35,13 @@ export default function WorksPage() {
           <nav aria-label="ページ内目次" className="mt-10 max-w-prose border-t border-line pt-6">
             <ul className="space-y-3 text-sm">
               <li>
+                <a href="#case-works" className="font-medium text-accent hover:underline">
+                  制作実績
+                </a>
+              </li>
+              <li>
                 <a href="#works" className="font-medium text-accent hover:underline">
-                  制作物一覧
+                  その他の制作物
                 </a>
               </li>
               <li>
@@ -58,6 +63,8 @@ export default function WorksPage() {
         </div>
       </section>
 
+      <CaseWorks />
+
       <WorksList />
 
       <CaseStudy />
@@ -71,7 +78,7 @@ export default function WorksPage() {
             相談内容を見る <span aria-hidden>&rarr;</span>
           </Link>
           <Link
-            href="/#contact"
+            href="/contact"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
           >
             お問い合わせ <span aria-hidden>&rarr;</span>

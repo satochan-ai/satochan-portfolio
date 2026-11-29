@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { navItems, site } from "@/content/site";
+import { headerCta, navItems, site } from "@/content/site";
 
 export function Header() {
   return (
@@ -22,7 +22,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav aria-label="セクション" className="flex items-center gap-1">
+        <nav aria-label="サイト" className="flex items-center gap-1">
           <ul className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => (
               <li key={item.href}>
@@ -36,14 +36,14 @@ export function Header() {
             ))}
           </ul>
           <Link
-            href="/#contact"
-            className="ml-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-accent-hover"
+            href={headerCta.href}
+            className="ml-2 whitespace-nowrap rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-accent-hover"
           >
-            お問い合わせ
+            {headerCta.label}
           </Link>
         </nav>
       </div>
-      <nav aria-label="セクション" className="overflow-x-auto border-t border-line/70 lg:hidden">
+      <nav aria-label="サイト（モバイル）" className="overflow-x-auto border-t border-line/70 lg:hidden">
         <ul className="flex w-max min-w-full items-center gap-1 px-5 sm:px-8">
           {navItems.map((item) => (
             <li key={item.href}>

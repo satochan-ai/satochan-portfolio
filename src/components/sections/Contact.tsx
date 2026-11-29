@@ -3,13 +3,14 @@ import { contactChannels, contactSteps, contactTopics } from "@/content/site";
 
 import { ContactForm } from "./ContactForm";
 
-export function Contact() {
+export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
   const availableChannels = contactChannels.filter(
     (channel) => channel.href !== null && channel.value !== null,
   );
 
   return (
     <Section
+      titleAs={titleAs}
       id="contact"
       eyebrow="// Contact"
       eyebrowVariant="code"

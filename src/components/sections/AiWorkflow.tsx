@@ -178,7 +178,15 @@ export function AiWorkflow() {
         </Link>
       </aside>
 
-      <div className="mt-16 border-t border-inverse-fg/15 pt-10 sm:mt-20 sm:pt-12">
+    </Section>
+  );
+}
+
+/** Claude Code Skills（/profile に表示）。 */
+export function ClaudeCodeSkills() {
+  return (
+    <Section id="claude-code-skills" tone="dark">
+      <div>
         <p className="font-mono text-eyebrow font-medium uppercase text-gold">
           {"// Claude Code Skills"}
         </p>
