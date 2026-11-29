@@ -1,12 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import { Section } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Tag } from "@/components/ui/Tag";
-import { PortfolioVideo } from "@/components/sections/PortfolioVideo";
 import {
-  portfolioVideo,
   publicTools,
   works,
   type MiniCase as MiniCaseData,
@@ -134,8 +131,10 @@ function WorkCard({
       <WorkThumb work={work} />
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="text-xs font-medium text-accent">{work.category}</p>
-        <div className="mt-2">
+        {work.category && (
+          <p className="mb-2 text-xs font-medium text-accent">{work.category}</p>
+        )}
+        <div>
           <StatusBadge kind={work.statusKind} label={work.statusLabel} />
         </div>
 
@@ -219,31 +218,43 @@ function WorkCard({
   );
 }
 
-/**
- * Featured Work（代表作）。Featuredラベルで差を出しつつ、他のWorkと同じグリッドの1枠に置く。
- */
-function FeaturedWorkCard({
-  work,
-  anchorId,
-  caseBase = "",
-  showAiUsage = false,
-}: { work: Work } & CardOptions) {
+/** CASE 形式の状態表示。英語ラベルに日本語の状態を併記する。 */
+function CaseStatus({ work }: { work: Work }) {
   return (
-    <li id={anchorId}>
-      <article className="work-card flex h-full flex-col overflow-hidden rounded-card border border-line bg-bg transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-[0_6px_16px_rgb(14_16_19/0.06)]">
-        <div className="relative aspect-16/10 w-full overflow-hidden border-b border-line bg-surface">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <StatusBadge kind={work.statusKind} label={work.statusLabel} />
+      {work.statusLabelJa && (
+        <span className="inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-fg">
+          {work.statusLabelJa}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/**
+ * /works の CASE 形式。大きめの画像・制作内容の箇条書き・技術タグ・状態ラベルを1件ずつ表示する。
+ */
+function CaseWorkCard({ work }: { work: Work }) {
+  // デモURLがある作品は「デモを見る」、それ以外の公開URLは「サイトを見る」と表示する。
+  const linkLabel = work.hrefLabel?.includes("Demo") ? "デモを見る" : "サイトを見る";
+
+  return (
+    <li id={`work-${work.slug}`} className="scroll-mt-24">
+      <article className="work-card grid overflow-hidden rounded-card border border-line bg-bg transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-[0_6px_16px_rgb(14_16_19/0.06)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="relative aspect-16/10 w-full overflow-hidden border-b border-line bg-surface lg:aspect-auto lg:min-h-full lg:border-b-0 lg:border-r">
           {work.image ? (
             <Image
               src={work.image}
               alt={work.imageAlt ?? work.title}
               fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="work-card-image object-cover"
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="work-card-image object-cover object-top"
             />
           ) : (
             <div
               aria-hidden
-              className="flex h-full w-full flex-col justify-end p-6"
+              className="flex h-full min-h-48 w-full flex-col justify-end p-6"
               style={{
                 backgroundImage:
                   "repeating-linear-gradient(135deg, transparent 0 11px, var(--color-line) 11px 12px)",
@@ -254,43 +265,33 @@ function FeaturedWorkCard({
           )}
         </div>
 
-        <div className="flex flex-1 flex-col p-6 sm:p-7 lg:p-10">
-          <span className="inline-flex w-fit items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent">
-            <span aria-hidden className="h-1 w-1 rounded-full bg-accent" />
-            {"01 · Featured Work"}
-          </span>
-
-          <p className="mt-3 text-xs font-medium text-accent">
-            {work.category}
+        <div className="flex flex-col p-6 sm:p-7 lg:p-10">
+          <p className="font-mono text-sm font-medium tracking-[0.14em] text-accent">
+            CASE {work.caseNo}
           </p>
+
+          {work.category && (
+            <p className="mt-3 text-xs font-medium text-accent">{work.category}</p>
+          )}
           <div className="mt-2">
-            <StatusBadge kind={work.statusKind} label={work.statusLabel} />
+            <CaseStatus work={work} />
           </div>
 
-          <h3 className="mt-3 text-h2 font-bold lg:mt-4">{work.title}</h3>
+          <h3 className="mt-3 text-h3 font-bold [word-break:auto-phrase] lg:text-h2">{work.title}</h3>
 
-          <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted lg:mt-4 lg:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-muted lg:text-base">
             {work.summary}
           </p>
 
-          {work.usedFor && (
-            <dl className="mt-5 border-t border-line pt-4 text-sm lg:mt-6 lg:pt-5">
-              <dt className="text-xs font-medium uppercase tracking-wide text-muted">
-                Used for
-              </dt>
-              <dd className="mt-1 leading-relaxed text-fg">{work.usedFor}</dd>
-            </dl>
-          )}
-
           {work.highlights.length > 0 && (
-            <ul className="mt-4 space-y-1.5 text-sm text-fg lg:mt-5">
+            <ul className="mt-5 space-y-1.5 border-t border-line pt-4 text-sm text-fg">
               {work.highlights.map((item) => (
                 <li key={item} className="flex gap-2.5">
                   <span
                     aria-hidden
-                    className="mt-2 size-1 shrink-0 rounded-full bg-line"
+                    className="mt-2 size-1 shrink-0 rounded-full bg-accent"
                   />
-                  <span className="text-muted">{item}</span>
+                  <span className="[word-break:auto-phrase]">{item}</span>
                 </li>
               ))}
             </ul>
@@ -298,13 +299,13 @@ function FeaturedWorkCard({
 
           {work.miniCase && <MiniCase data={work.miniCase} />}
 
-          {showAiUsage && work.aiUsage && <AiUsage text={work.aiUsage} />}
+          {work.aiUsage && <AiUsage text={work.aiUsage} />}
 
           {work.relatedConsultation && (
             <RelatedConsultation text={work.relatedConsultation} />
           )}
 
-          <div className="mt-auto pt-6 lg:pt-7">
+          <div className="mt-auto pt-6">
             {work.stack.length > 0 && (
               <ul className="flex flex-wrap gap-2">
                 {work.stack.map((item) => (
@@ -324,25 +325,19 @@ function FeaturedWorkCard({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
                   >
-                    サイトを見る
-                    <span className="sr-only">
-                      （{work.title}・別タブで開く）
-                    </span>
-                    <span aria-hidden className="work-card-arrow">
-                      &#8599;
-                    </span>
+                    {linkLabel}
+                    <span className="sr-only">（{work.title}・別タブで開く）</span>
+                    <span aria-hidden className="work-card-arrow">&#8599;</span>
                   </a>
                 )}
                 {work.caseStudyHref && (
                   <a
-                    href={`${caseBase}${work.caseStudyHref}`}
+                    href={work.caseStudyHref}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
                   >
-                    Case Study を見る
+                    {work.caseStudyLabel ?? "Case Study を見る"}
                     <span className="sr-only">（{work.title}）</span>
-                    <span aria-hidden className="work-card-arrow">
-                      &rarr;
-                    </span>
+                    <span aria-hidden className="work-card-arrow">&rarr;</span>
                   </a>
                 )}
               </div>
@@ -415,16 +410,11 @@ function PublicTools() {
   );
 }
 
-const FEATURED_WORK_SLUG = "ses-meetup-site";
-
-/** 先頭の大きなカード（Featured）と、それ以外の作品に分ける。順序は works.ts のまま。 */
-function splitWorks(list: Work[]) {
-  const featuredWork =
-    list.find((work) => work.slug === FEATURED_WORK_SLUG) ?? list[0];
-  return {
-    featuredWork,
-    secondaryWorks: list.filter((work) => work.slug !== featuredWork.slug),
-  };
+/** CASE 番号が付いた作品を番号順に返す。 */
+export function getCaseWorks() {
+  return works
+    .filter((work) => work.caseNo)
+    .sort((a, b) => (a.caseNo ?? "").localeCompare(b.caseNo ?? ""));
 }
 
 function PublicScopeNote() {
@@ -435,86 +425,37 @@ function PublicScopeNote() {
   );
 }
 
-/** トップページ：代表作品だけを表示し、全件と事例は /works へ案内する。 */
-export function SelectedWorks() {
-  const featuredList = works.filter((work) => work.featured);
-  const { featuredWork, secondaryWorks } = splitWorks(featuredList);
-
+/** /works 上部：CASE 01〜 の制作実績。 */
+export function CaseWorks() {
   return (
     <Section
-      id="works"
-      eyebrow="// Selected Works"
+      id="case-works"
+      eyebrow="// Case"
       eyebrowVariant="code"
-      title="営業・採用の課題を、運用と試作で具体化。"
-      lead={`交流会の実運用、採用・営業の業務設計DemoやPrototypeから、代表的な${featuredList.length}件を紹介します。ほかの制作物と詳しい取り組み事例は、制作物一覧のページにまとめています。`}
+      title="制作実績"
     >
-      <PortfolioVideo
-        summary={portfolioVideo.summary}
-        src={portfolioVideo.src}
-        poster={portfolioVideo.poster}
-        posterAlt={portfolioVideo.posterAlt}
-      >
-        <p id="portfolio-video-description" className="text-sm leading-relaxed text-fg">
-          {portfolioVideo.description}
-        </p>
-        <p className="mt-3 text-xs leading-relaxed text-muted">
-          {portfolioVideo.note}
-        </p>
-      </PortfolioVideo>
-
-      <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-        <FeaturedWorkCard work={featuredWork} caseBase="/works" />
-        {secondaryWorks.map((work) => (
-          <WorkCard
-            key={work.slug}
-            work={work}
-            caseBase="/works"
-            anchorId={work.slug === "recruitment-insight" ? "recruitment-insight" : undefined}
-          />
+      <ol className="space-y-8">
+        {getCaseWorks().map((work) => (
+          <CaseWorkCard key={work.slug} work={work} />
         ))}
-      </ul>
-
-      <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Link
-          href="/works"
-          className="inline-flex items-center gap-2 rounded-full border border-fg/20 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/50"
-        >
-          すべての制作物と事例を見る
-          <span aria-hidden>&rarr;</span>
-        </Link>
-        <Link
-          href="/#contact"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-        >
-          お問い合わせ
-          <span aria-hidden>&rarr;</span>
-        </Link>
-      </div>
-
-      <PublicScopeNote />
+      </ol>
     </Section>
   );
 }
 
-/** /works：全作品を元の順序で表示し、公開ツールも続けて掲載する。 */
+/** /works：CASE 以外の作品を元の順序で表示し、公開ツールも続けて掲載する。 */
 export function WorksList() {
-  const { featuredWork, secondaryWorks } = splitWorks(works);
+  const otherWorks = works.filter((work) => !work.caseNo);
 
   return (
     <Section
       id="works"
       eyebrow="// Works"
       eyebrowVariant="code"
-      title="制作物一覧"
-      lead="交流会の実運用、採用・営業の業務設計DemoやPrototype、個人開発のツールやサイトを、公開状況とともに掲載しています。"
+      title="その他の制作物"
     >
       <ul className="grid gap-6 sm:grid-cols-2">
-        <FeaturedWorkCard
-          work={featuredWork}
-          anchorId={`work-${featuredWork.slug}`}
-          showAiUsage
-        />
-        {secondaryWorks.map((work) => (
+        {otherWorks.map((work) => (
           <WorkCard
             key={work.slug}
             work={work}

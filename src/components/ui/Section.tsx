@@ -17,6 +17,8 @@ type SectionProps = {
   leadId?: string;
   tone?: SectionTone;
   eyebrowVariant?: "default" | "code";
+  /** ページの最初のセクションでは h1 にする。既定は h2。 */
+  titleAs?: "h1" | "h2";
   children: ReactNode;
 };
 
@@ -28,6 +30,7 @@ export function Section({
   leadId,
   tone = "default",
   eyebrowVariant = "default",
+  titleAs: Title = "h2",
   children,
 }: SectionProps) {
   return (
@@ -51,12 +54,12 @@ export function Section({
               </p>
             )}
             {title && (
-              <h2
+              <Title
                 id={`${id}-title`}
                 className="mt-4 text-h2 font-bold [text-wrap:balance]"
               >
                 {title}
-              </h2>
+              </Title>
             )}
             {lead && (
               <p

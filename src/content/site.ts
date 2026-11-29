@@ -48,12 +48,21 @@ export type NavItem = {
 };
 
 export const navItems: NavItem[] = [
-  { href: "/#works", label: "Works" },
-  { href: "/#what-i-do", label: "対応できること" },
-  { href: "/#case-study", label: "Case Study" },
-  { href: "/#ai-workflow", label: "AI Workflow" },
-  { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/", label: "トップ" },
+  { href: "/services", label: "サービス" },
+  { href: "/works", label: "制作実績" },
+  { href: "/profile", label: "プロフィール" },
+  { href: "/contact", label: "お問い合わせ" },
+];
+
+/** ヘッダーに常時表示する相談ボタン。 */
+export const headerCta: NavItem = { href: "/contact", label: "ご相談はこちら" };
+
+/** ヒーロー直下に表示する安心材料。 */
+export const heroBadges = [
+  "課題整理から対応",
+  "既存ツールの活用も可",
+  "制作後の相談も対応",
 ];
 
 export type ProofPoint = {

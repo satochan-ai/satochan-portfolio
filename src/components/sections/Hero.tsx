@@ -1,10 +1,10 @@
-import { site } from "@/content/site";
+import { heroBadges, site } from "@/content/site";
 
 import { HeroBackground } from "./HeroBackground";
 
 const highlights: { label: string; href?: string }[] = [
   { label: "SES営業・採用の現場経験" },
-  { label: "AI活用ミニ講座 登壇", href: "#speaking" },
+  { label: "AI活用ミニ講座 登壇", href: "/profile#speaking" },
   { label: "Web・業務ツール 実運用" },
 ];
 
@@ -36,13 +36,13 @@ export function Hero() {
 
         <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
           <a
-            href="#contact"
+            href="/contact"
             className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-medium text-[#00260a] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
           >
             業務改善について相談する
           </a>
           <a
-            href="#works"
+            href="/works"
             className="inline-flex items-center justify-center rounded-full border border-inverse-fg/30 px-6 py-3.5 text-sm font-medium text-inverse-fg transition-colors hover:border-inverse-fg/60 hover:bg-inverse-fg/10"
           >
             制作事例を見る
@@ -67,6 +67,24 @@ export function Hero() {
           ))}
         </ul>
       </div>
+    </section>
+  );
+}
+
+/** ヒーロー直下の安心材料。 */
+export function HeroBadges() {
+  return (
+    <section aria-label="ご相談にあたって" className="border-b border-line bg-bg">
+      <ul className="mx-auto flex w-full max-w-page flex-wrap gap-x-8 gap-y-3 px-5 py-6 text-sm font-medium text-fg sm:px-8">
+        {heroBadges.map((badge) => (
+          <li key={badge} className="flex items-center gap-2">
+            <span aria-hidden className="font-bold text-accent">
+              ✓
+            </span>
+            {badge}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
