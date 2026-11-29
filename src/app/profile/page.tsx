@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { About } from "@/components/sections/About";
 import { ClaudeCodeSkills } from "@/components/sections/AiWorkflow";
-import { ProfileVideo } from "@/components/sections/ProfileVideo";
 import { BusinessImpact } from "@/components/sections/Proof";
 import { Speaking } from "@/components/sections/Speaking";
 import { Technology } from "@/components/sections/Technology";
@@ -30,7 +29,6 @@ export default function ProfilePage() {
       <Speaking />
       <ClaudeCodeSkills />
       <Technology />
-      <ProfileVideo />
     </>
   );
 }

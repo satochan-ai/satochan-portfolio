@@ -4,17 +4,20 @@ import {
   ServicesSummary,
   WorksSummary,
 } from "@/components/sections/HomeSummary";
-import { Proof } from "@/components/sections/Proof";
+import { ProfileVideo } from "@/components/sections/ProfileVideo";
+import { BusinessImpactHighlights, Proof } from "@/components/sections/Proof";
 
 export default function Home() {
   return (
     <>
-      {/* 要約版：何者か → 実績の数字 → サービス要約 → 制作実績の要約 → 各ページへの導線 */}
+      {/* 要約版：何者か → 実績の数字 → Business Impact 要点 → サービス要約 → 制作実績の要約 → 30秒動画 → 各ページへの導線 */}
       <Hero />
       <HeroBadges />
       <Proof />
+      <BusinessImpactHighlights />
       <ServicesSummary />
       <WorksSummary />
+      <ProfileVideo />
       <HomePageLinks />
     </>
   );
