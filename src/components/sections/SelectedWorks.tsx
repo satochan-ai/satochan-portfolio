@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { Section } from "@/components/ui/Section";
+import { StaggerList } from "@/components/ui/StaggerList";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Tag } from "@/components/ui/Tag";
 import {
@@ -363,7 +364,7 @@ function PublicTools() {
         営業・採用・AI活用の現場課題をもとに制作した、小規模な診断・チェックツールです。ブラウザ上で動作し、入力内容を外部へ送信しません。
       </p>
 
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+      <StaggerList className="mt-6 grid gap-4 sm:grid-cols-2">
         {publicTools.map((tool) => (
           <li key={tool.slug}>
             <article className="work-card flex h-full flex-col rounded-card border border-line bg-bg p-5 transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-[0_6px_16px_rgb(14_16_19/0.06)] sm:p-6">
@@ -405,7 +406,7 @@ function PublicTools() {
             </article>
           </li>
         ))}
-      </ul>
+      </StaggerList>
     </div>
   );
 }
@@ -434,11 +435,11 @@ export function CaseWorks() {
       eyebrowVariant="code"
       title="制作実績"
     >
-      <ol className="space-y-8">
+      <StaggerList as="ol" className="space-y-8">
         {getCaseWorks().map((work) => (
           <CaseWorkCard key={work.slug} work={work} />
         ))}
-      </ol>
+      </StaggerList>
     </Section>
   );
 }
@@ -454,7 +455,7 @@ export function WorksList() {
       eyebrowVariant="code"
       title="その他の制作物"
     >
-      <ul className="grid gap-6 sm:grid-cols-2">
+      <StaggerList className="grid gap-6 sm:grid-cols-2">
         {otherWorks.map((work) => (
           <WorkCard
             key={work.slug}
@@ -463,7 +464,7 @@ export function WorksList() {
             showAiUsage
           />
         ))}
-      </ul>
+      </StaggerList>
 
       <PublicTools />
 

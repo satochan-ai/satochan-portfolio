@@ -156,6 +156,92 @@
     }
   }
 
+  /* ---- 動き（prefers-reduced-motion: reduce では宣言しない＝無効） ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    /* CTA: 押した瞬間だけ少し沈む（hover の見た目・色は変えない） */
+    .btn-press {
+      transition:
+        color 150ms ease-out,
+        background-color 150ms ease-out,
+        transform 100ms ease-out;
+    }
+
+    .btn-press:active {
+      transform: scale(0.97);
+    }
+
+    /* スタッガー表示（StaggerList が data-reveal を付け外しする）。opacity / transform のみ */
+    [data-reveal] {
+      transition:
+        opacity 500ms ease-out,
+        transform 500ms ease-out,
+        border-color 200ms,
+        box-shadow 200ms;
+    }
+
+    [data-reveal="hidden"] {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    [data-reveal="shown"] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* FAQ アコーディオン: 高さは grid-template-rows の 0fr→1fr で開閉する（閉じている間は非表示） */
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+
+  .faq-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .faq-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .faq-icon {
+    display: inline-block;
+  }
+
+  .faq-trigger[aria-expanded="true"] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-panel {
+      transition:
+        grid-template-rows 250ms ease-out,
+        visibility 0s linear 250ms;
+    }
+
+    .faq-panel[data-open="true"] {
+      transition:
+        grid-template-rows 250ms ease-out,
+        visibility 0s;
+    }
+
+    .faq-panel-inner > * {
+      opacity: 0;
+      transition: opacity 200ms ease-out;
+    }
+
+    .faq-panel[data-open="true"] .faq-panel-inner > * {
+      opacity: 1;
+    }
+
+    .faq-icon {
+      transition: transform 200ms ease-out;
+    }
+  }
+
   @supports (animation-timeline: view()) {
     .workflow-step,
     .skill-tag,
