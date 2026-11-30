@@ -37,7 +37,7 @@ export function Header() {
           </ul>
           <Link
             href={headerCta.href}
-            className="ml-2 whitespace-nowrap rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-accent-hover"
+            className="btn-press ml-2 whitespace-nowrap rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg hover:bg-accent-hover"
           >
             {headerCta.label}
           </Link>

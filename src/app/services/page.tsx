@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AiWorkflow } from "@/components/sections/AiWorkflow";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { Section } from "@/components/ui/Section";
 import {
   serviceFaq,
@@ -172,18 +173,7 @@ export default function ServicesPage() {
         </Link>
       </Section>
       <Section id="service-faq" title="よくある質問">
-        <ul className="max-w-prose border-t border-line">
-          {serviceFaq.map(({ question, answer }) => (
-            <li key={question} className="border-b border-line py-6">
-              <h3 className="text-h3 font-bold [word-break:auto-phrase]">
-                <span className="mr-2 text-accent">Q.</span>{" "}{question}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted [word-break:auto-phrase]">
-                <span className="mr-2 font-medium text-accent">A.</span>{" "}{answer}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <FaqAccordion items={serviceFaq} />
       </Section>
     </>
   );
