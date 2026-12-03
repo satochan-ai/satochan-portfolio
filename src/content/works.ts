@@ -112,7 +112,7 @@ export const works: Work[] = [
     statusLabelJa: "デモ",
     statusKind: "development",
     summary:
-      "候補者・求人・企業・選考情報を横断し、採用ファネル、停滞、離脱理由、次回アクションを可視化する採用業務デモ。顧客へのデモ説明経験はありますが、受注・納品実績ではありません。",
+      "実際の人材紹介会社に要件をヒアリングし、その内容をもとに設計・試作した採用業務デモ。候補者・求人・企業・選考情報を横断し、採用ファネル、停滞、離脱理由、次回アクションを可視化します。顧客へのデモ説明経験はありますが、受注・納品実績ではありません。",
     highlights: [],
     // 公開Demoのcommit 463e255のpackage・lockfile・実装で確認。
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
