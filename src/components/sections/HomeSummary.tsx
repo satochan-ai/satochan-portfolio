@@ -4,11 +4,49 @@ import { getCaseWorks } from "@/components/sections/SelectedWorks";
 import { Section } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { services } from "@/content/services";
+import { coreValues } from "@/content/site";
 
 /**
  * トップページの要約セクション群。
- * 文言は services.ts / works.ts と既存セクションの見出しから抜粋し、ここで新しい説明文は作らない。
+ * 文言は content 配下のデータと既存セクションの見出しから抜粋し、ここで新しい説明文は作らない。
  */
+
+/** 提供できる3つの価値：能力の3領域を示し、関連する実績ページへ案内する。 */
+export function CoreValues() {
+  return (
+    <section
+      id="core-values"
+      aria-labelledby="core-values-title"
+      className="bg-bg py-14 sm:py-16"
+    >
+      <div className="mx-auto w-full max-w-page px-5 sm:px-8">
+        <h2 id="core-values-title" className="text-h3 font-bold">
+          提供できる3つの価値
+        </h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+          {coreValues.map((value) => (
+            <li key={value.title}>
+              <Link
+                href={value.href}
+                className="group flex h-full flex-col rounded-card border border-line bg-surface p-6 transition-colors duration-200 hover:border-gold"
+              >
+                <span className="text-h3 font-bold text-fg [word-break:auto-phrase]">
+                  {value.title}
+                </span>
+                <span className="mt-2 text-sm leading-relaxed text-muted [word-break:auto-phrase]">
+                  {value.body}
+                </span>
+                <span className="mt-auto pt-4 text-sm font-medium text-accent group-hover:underline">
+                  関連実績を見る <span aria-hidden>&rarr;</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 /** サービス要約：4件を相談例1行で示し、/services の該当項目へ案内する。 */
 export function ServicesSummary() {
