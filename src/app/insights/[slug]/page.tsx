@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { InsightBlocks } from "@/components/insights/InsightBlocks";
 import { InsightDiagram } from "@/components/insights/InsightDiagram";
-import { getVisibleInsightBySlug, getVisibleInsights, isPublishedInsight } from "@/content/insights";
+import { getInsightStaticParams, getVisibleInsightBySlug, isPublishedInsight } from "@/content/insights";
 import { getSiteUrl, site } from "@/content/site";
 import {
   formatInsightDate,
@@ -16,16 +16,8 @@ import {
 // generateStaticParams に含まれない slug（存在しない記事・本番での下書き）は 404 にする。
 export const dynamicParams = false;
 
-// static export（Cloudflare Backup）は空配列を受け付けないため、表示できる記事が0件のときだけ
-// 実在しない slug を1件返す。ページ側では見つからないので 404 として出力され、記事は公開されない。
-const EMPTY_EXPORT_PLACEHOLDER = "_none";
-
 export function generateStaticParams() {
-  const params = getVisibleInsights().map((insight) => ({ slug: insight.slug }));
-  if (params.length === 0 && process.env.CLOUDFLARE_STATIC_EXPORT === "1") {
-    return [{ slug: EMPTY_EXPORT_PLACEHOLDER }];
-  }
-  return params;
+  return getInsightStaticParams();
 }
 
 export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {
@@ -41,7 +33,8 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
     description: insight.description,
     authors: [{ name: insight.author }],
     // 下書き（Preview での検収用）は canonical を出さず、検索エンジンに登録させない。
-    ...(siteUrl && published ? { alternates: { canonical: path } } : {}),
+    // ルートの canonical（"/"）を引き継がないよう、下書きでは null にする。
+    alternates: { canonical: siteUrl && published ? path : null },
     ...(published ? {} : { robots: { index: false, follow: false } }),
     openGraph: {
       type: "article",

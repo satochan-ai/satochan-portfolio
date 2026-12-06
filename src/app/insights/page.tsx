@@ -21,7 +21,8 @@ export function generateMetadata(): Metadata {
   return {
     title: { absolute: title },
     description,
-    ...(siteUrl && hasPublished ? { alternates: { canonical: "/insights" } } : {}),
+    // canonical は公開済みの記事があるときだけ。ない間はルートの canonical（"/"）を引き継がないよう null にする。
+    alternates: { canonical: siteUrl && hasPublished ? "/insights" : null },
     ...(hasPublished ? {} : { robots: { index: false, follow: false } }),
     openGraph: { title, description, ...(siteUrl && hasPublished ? { url: `${siteUrl}/insights` } : {}) },
     twitter: { title, description },

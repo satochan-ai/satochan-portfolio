@@ -1227,20 +1227,26 @@ export const insights: Insight[] = [
 }
 ];
 
+/** 表示判定に使う環境変数（テストでは任意の組み合わせを渡す）。 */
+export type InsightEnv = Readonly<Record<string, string | undefined>>;
+
 /**
- * 下書きを表示してよい環境か。
- * - Vercel Production・Cloudflare Backup の static export では常に false
- * - Vercel Preview・`next dev` では true
- * - ローカルの production build で確認する場合だけ INSIGHTS_SHOW_DRAFTS=1 を付ける（サーバー専用。クライアントへ公開しない）
+ * 下書きを表示してよい環境か。判定は上から順に行い、迷う場合は表示しない（fail-closed）。
+ * 1. Vercel Production（VERCEL_ENV=production）では常に false
+ * 2. Cloudflare Backup の static export（CLOUDFLARE_STATIC_EXPORT=1）と Cloudflare Pages 上のビルド（CF_PAGES=1）では常に false
+ * 3. Vercel Preview（VERCEL_ENV=preview）では true
+ * 4. 上記以外の Vercel 上のビルド（VERCEL=1。VERCEL_ENV が不明な場合を含む）では false
+ * 5. `next dev`（NODE_ENV=development）では true
+ * 6. ローカルの production build だけ、INSIGHTS_SHOW_DRAFTS=1 で確認用に表示できる
+ *    （1・2・4 が先に判定されるため、本番系のビルドではこの変数を設定しても下書きは出ない）
  */
-export function canShowDraftInsights(): boolean {
-  if (process.env.VERCEL_ENV === "production") return false;
-  if (process.env.CLOUDFLARE_STATIC_EXPORT === "1") return false;
-  return (
-    process.env.VERCEL_ENV === "preview" ||
-    process.env.NODE_ENV === "development" ||
-    process.env.INSIGHTS_SHOW_DRAFTS === "1"
-  );
+export function canShowDraftInsights(env: InsightEnv = process.env): boolean {
+  if (env.VERCEL_ENV === "production") return false;
+  if (env.CLOUDFLARE_STATIC_EXPORT === "1" || env.CF_PAGES === "1") return false;
+  if (env.VERCEL_ENV === "preview") return true;
+  if (env.VERCEL === "1") return false;
+  if (env.NODE_ENV === "development") return true;
+  return env.INSIGHTS_SHOW_DRAFTS === "1";
 }
 
 function isPublished(insight: Insight): boolean {
@@ -1248,14 +1254,14 @@ function isPublished(insight: Insight): boolean {
 }
 
 /** 現在の環境で表示してよい記事（配列の順を保つ）。 */
-export function getVisibleInsights(): Insight[] {
-  const showDrafts = canShowDraftInsights();
-  return insights.filter((insight) => isPublished(insight) || showDrafts);
+export function getVisibleInsights(env: InsightEnv = process.env, list: Insight[] = insights): Insight[] {
+  const showDrafts = canShowDraftInsights(env);
+  return list.filter((insight) => isPublished(insight) || showDrafts);
 }
 
-/** sitemap・canonical の対象になる公開済みの記事だけ。 */
-export function getPublishedInsights(): Insight[] {
-  return insights.filter(isPublished);
+/** sitemap・canonical の対象になる公開済みの記事だけ。環境に関係なく下書きは含めない。 */
+export function getPublishedInsights(list: Insight[] = insights): Insight[] {
+  return list.filter(isPublished);
 }
 
 export function getVisibleInsightBySlug(slug: string): Insight | undefined {
@@ -1268,4 +1274,22 @@ export function hasVisibleInsights(): boolean {
 
 export function isPublishedInsight(insight: Insight): boolean {
   return isPublished(insight);
+}
+
+/**
+ * static export（Cloudflare Backup）は空の generateStaticParams を受け付けないため、
+ * 表示できる記事が0件のときだけ、実在しない slug を1件返す。ページ側では記事が見つからず 404 の内容になる。
+ * 表示できる記事が1件以上あるとき、または static export 以外では、この slug は生成しない。
+ */
+export const EMPTY_EXPORT_PLACEHOLDER_SLUG = "_none";
+
+export function getInsightStaticParams(
+  env: InsightEnv = process.env,
+  list: Insight[] = insights,
+): { slug: string }[] {
+  const params = getVisibleInsights(env, list).map((insight) => ({ slug: insight.slug }));
+  if (params.length === 0 && env.CLOUDFLARE_STATIC_EXPORT === "1") {
+    return [{ slug: EMPTY_EXPORT_PLACEHOLDER_SLUG }];
+  }
+  return params;
 }
