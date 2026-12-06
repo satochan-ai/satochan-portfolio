@@ -1,8 +1,19 @@
 import Link from "next/link";
 
-import { headerCta, navItems, site } from "@/content/site";
+import { hasVisibleInsights, insightsNavItem } from "@/content/insights";
+import { headerCta, navItems as baseNavItems, site, type NavItem } from "@/content/site";
+
+/** Insights は表示できる記事があるときだけ「制作実績」の後ろに入れる（本番で下書きしかない間は出さない）。 */
+function getNavItems(): NavItem[] {
+  if (!hasVisibleInsights()) return baseNavItems;
+  const index = baseNavItems.findIndex((item) => item.href === "/works");
+  const items = [...baseNavItems];
+  items.splice(index + 1, 0, { ...insightsNavItem });
+  return items;
+}
 
 export function Header() {
+  const navItems = getNavItems();
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur">
       <a

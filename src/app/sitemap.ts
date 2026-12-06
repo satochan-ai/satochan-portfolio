@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { getPublishedInsights } from "@/content/insights";
 import { getSiteUrl } from "@/content/site";
 
 export const dynamic = "force-static";
@@ -11,6 +12,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!siteUrl) {
     return [];
   }
+
+  // 公開済み（status: published かつ公開日あり）の記事だけを載せる。下書きは載せない。
+  const publishedInsights = getPublishedInsights();
+  const insightEntries: MetadataRoute.Sitemap =
+    publishedInsights.length > 0
+      ? [
+          {
+            url: `${siteUrl}/insights`,
+            lastModified: new Date(),
+            changeFrequency: "monthly",
+            priority: 0.7,
+          },
+          ...publishedInsights.map((insight) => ({
+            url: `${siteUrl}/insights/${insight.slug}`,
+            lastModified: new Date(insight.updatedAt ?? insight.publishedAt ?? Date.now()),
+            changeFrequency: "yearly" as const,
+            priority: 0.6,
+          })),
+        ]
+      : [];
 
   return [
     {
@@ -43,5 +64,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    ...insightEntries,
   ];
 }

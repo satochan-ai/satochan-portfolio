@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCaseWorks } from "@/components/sections/SelectedWorks";
 import { Section } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { hasVisibleInsights, insightsIntro, insightsNavItem } from "@/content/insights";
 import { services } from "@/content/services";
 import { coreValues } from "@/content/site";
 
@@ -131,14 +132,49 @@ export function WorksSummary() {
   );
 }
 
-const pageLinks = [
+const basePageLinks = [
   { href: "/services", label: "サービス" },
   { href: "/works", label: "制作実績" },
   { href: "/profile", label: "プロフィール" },
 ];
 
+/**
+ * Insights への短い案内。記事カードは並べず、説明と一覧へのリンクだけにする。
+ * 表示できる記事がない環境（本番で下書きしかない間）では何も出さない。
+ */
+export function InsightsTeaser() {
+  if (!hasVisibleInsights()) return null;
+  return (
+    <section
+      id="home-insights"
+      aria-labelledby="home-insights-title"
+      className="border-t border-line/70 bg-surface py-14 sm:py-16"
+    >
+      <div className="mx-auto flex w-full max-w-page flex-col gap-6 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+        <div className="max-w-prose">
+          <p className="text-eyebrow font-medium uppercase text-accent">{insightsIntro.eyebrow}</p>
+          <h2 id="home-insights-title" className="mt-3 text-h3 font-bold [word-break:auto-phrase]">
+            {insightsIntro.title}
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">{insightsIntro.description}</p>
+        </div>
+        <Link
+          href={insightsNavItem.href}
+          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-fg/20 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/50 lg:self-auto"
+        >
+          記事の一覧を見る
+          <span aria-hidden>&rarr;</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 /** 各ページへの導線と相談ボタン。 */
 export function HomePageLinks() {
+  const pageLinks = hasVisibleInsights()
+    ? [...basePageLinks.slice(0, 2), { ...insightsNavItem }, ...basePageLinks.slice(2)]
+    : basePageLinks;
   return (
     <Section
       id="home-contact"
