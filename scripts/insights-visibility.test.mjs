@@ -50,10 +50,15 @@ const expected = {
   empty: false,
 };
 
-/** 公開済みの記事が1件ある状態を、実データを変えずに作る。 */
+/**
+ * 公開済みの記事がちょうど1件の状態を、実データの公開状態に依存せずに作る
+ * （1件目だけ公開、残りは明示的に下書きにする）。
+ */
 function withOnePublished() {
   return insights.map((insight, index) =>
-    index === 0 ? { ...insight, status: "published", publishedAt: "2026-12-20" } : insight,
+    index === 0
+      ? { ...insight, status: "published", publishedAt: "2026-12-20" }
+      : { ...insight, status: "draft", publishedAt: null },
   );
 }
 
