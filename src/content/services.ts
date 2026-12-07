@@ -24,8 +24,8 @@ export const consultationProblems: ConsultationProblem[] = [
 
 export type RelatedWork = {
   name: string;
-  /** このServiceの根拠として何を示しているか。Works本文の転記はしない。 */
-  reason: string;
+  /** このServiceの根拠として何を示しているか。Works本文の転記はしない。確定した文案がない場合は省略する。 */
+  reason?: string;
   /** 未指定時は /#works。/works へ移した作品やSelected Works以外のSectionを指す場合に指定する。 */
   href?: string;
 };
@@ -56,6 +56,7 @@ export type Service = {
   after: string;
   /** AIと人の役割分担など、設計上の前提を明示したい場合のみ設定する。 */
   principle?: string;
+  /** 対応例。空配列の場合は表示しない。 */
   examples: string[];
   /** 依頼した場合の成果物の例。納品実績ではなく、対応範囲は相談内容により決める。 */
   deliverables: string[];
@@ -63,7 +64,10 @@ export type Service = {
   home: ServiceArea;
 };
 
-/** 表示順はトップの「対応できること」と /services で共通（SES → 採用 → AI → Web）。 */
+/**
+ * サービスの定義。no は /services のアンカー（#service-XX）と Insights の関連リンクに使うため、振り直さない。
+ * 表示順は配列の順ではなく、下の featuredServiceNos / otherServiceNos で決める。
+ */
 export const services: Service[] = [
   {
     no: "01",
@@ -182,7 +186,93 @@ export const services: Service[] = [
       ],
     },
   },
+  // 05・06 は 2026-12-07 の両軸化で新設（文案は承認済みの改訂指示 r2 のまま）。
+  {
+    no: "05",
+    title: "生成AI講座・研修",
+    problem:
+      "生成AIを使い始めたいが、何から手を付ければよいか分からない。社内や団体の中で、安全な使い方の共通理解ができていない。研修を受けても、自分の業務への当てはめ方が分からない。",
+    support:
+      "対象者のレベルと課題に合わせた講座・研修を実施します。入門編（基本的な使い方と、安全に使うための注意点）から、実践編（参加者自身の業務への当てはめ）まで、事前に課題を伺って内容を組み立てます。",
+    after:
+      "参加者が自分の業務でAIを使う最初の一歩を持ち帰れます。安全な利用の注意点を、参加者同士で共有できます。",
+    examples: [],
+    deliverables: ["講座・研修の実施", "講座資料"],
+    // 実施済みの講座（works.ts の ai-mini-seminar）。reason は確定文案がないため設定しない。
+    relatedWorks: [
+      {
+        name: "AI活用ミニ講座",
+        href: "/works#work-ai-mini-seminar",
+      },
+    ],
+    // トップの「対応できること」は、タイトルと problem の最初の一文をそのまま使う。
+    home: {
+      title: "生成AI講座・研修",
+      example: "生成AIを使い始めたいが、何から手を付ければよいか分からない。",
+      support:
+        "対象者のレベルと課題に合わせた講座・研修を実施します。入門編（基本的な使い方と、安全に使うための注意点）から、実践編（参加者自身の業務への当てはめ）まで、事前に課題を伺って内容を組み立てます。",
+      relatedLabel: "関連",
+      links: [{ label: "AI活用ミニ講座", href: "/works#work-ai-mini-seminar" }],
+    },
+  },
+  {
+    no: "06",
+    title: "HP制作・リニューアル",
+    problem:
+      "会社のホームページがない、または情報が古いままになっている。自社で更新できず、直したいときに直せない。問い合わせや申し込みにつながる形になっていない。",
+    support:
+      "ヒアリングをもとに、小規模なホームページの制作・リニューアルを行います。申込フォームや、公開後の更新のしやすさを含めた構成も相談できます。",
+    after: "公開して終わりではなく、軽微な修正や運用の相談に対応します。",
+    examples: [],
+    deliverables: ["ホームページの制作・公開"],
+    // 申込フォームを含むWebサイトを実運用している事例。reason はサービス04で使っている既存の文言を流用する。
+    relatedWorks: [
+      {
+        name: "SES営業交流会 申込サイト",
+        reason: "申込から当日運用までを実運用している事例。",
+        href: "/works#work-ses-meetup-site",
+      },
+    ],
+    home: {
+      title: "HP制作・リニューアル",
+      example: "会社のホームページがない、または情報が古いままになっている。",
+      support:
+        "ヒアリングをもとに、小規模なホームページの制作・リニューアルを行います。申込フォームや、公開後の更新のしやすさを含めた構成も相談できます。",
+      relatedLabel: "関連作品",
+      links: [{ label: "SES営業交流会 申込サイト（運用中）", href: "/works#work-ses-meetup-site" }],
+    },
+  },
 ];
+
+/** 主力・提供サービスの表示順（トップの「対応できること」と /services の「相談できること」で共通）。 */
+export const featuredServiceNos = ["03", "05", "06", "04"] as const;
+
+/** /services の「その他のご相談」に置くサービス（トップには出さない）。 */
+export const otherServiceNos = ["01", "02"] as const;
+
+function pickServices(nos: readonly string[]): Service[] {
+  return nos.map((no) => {
+    const service = services.find((s) => s.no === no);
+    if (!service) throw new Error(`service ${no} is not defined`);
+    return service;
+  });
+}
+
+export const featuredServices = pickServices(featuredServiceNos);
+export const otherServices = pickServices(otherServiceNos);
+
+/** /services の「その他のご相談」節のアンカー ID（トップからの導線に使う）。 */
+export const otherConsultationAnchorId = "service-other";
+
+/** 「その他のご相談」の導入文（承認済みの文案）。 */
+export const otherConsultation = {
+  heading: "SES営業・採用に関するご相談",
+  paragraphs: [
+    "SES営業16年、採用業務約10年の経験をもとに、営業体制づくり、若手営業の教育、採用業務の見直し、業務の標準化などについてもご相談いただけます。",
+    "現場の状況や課題を伺い、これまでの経験を踏まえて、どのようなお手伝いができるか一緒に整理します。",
+  ],
+  note: "※対応内容や支援範囲は、ご相談のうえ個別に判断します。現職の業務と利益相反や守秘義務に関わるご相談は、お受けできない場合があります。",
+} as const;
 
 export type UseCaseCategory = {
   no: string;

@@ -1,5 +1,7 @@
+import { BusinessProfileSummary } from "@/components/sections/BusinessProfile";
 import { Hero, HeroBadges } from "@/components/sections/Hero";
 import {
+  ConsultationFlow,
   CoreValues,
   HomePageLinks,
   InsightsTeaser,
@@ -12,16 +14,27 @@ import { BusinessImpactHighlights, Proof } from "@/components/sections/Proof";
 export default function Home() {
   return (
     <>
-      {/* 要約版：何者か → 実績の数字 → 提供できる3つの価値 → Business Impact 要点 → サービス要約 → 制作実績の要約 → Insights への案内 → 30秒動画 → 各ページへの導線 */}
+      {/*
+        構成順：ヒーロー → サービス概要 → 実績ハイライト → Insights → 事業者について（要約）→ 相談の流れ → CTA
+        - ヒーロー：Hero / HeroBadges
+        - サービス概要：ServicesSummary（03→05→06→04 と SES営業・採用の相談への導線）
+        - 実績ハイライト：Proof / CoreValues / BusinessImpactHighlights / WorksSummary / ProfileVideo
+        - Insights：InsightsTeaser
+        - 事業者について（要約）：BusinessProfileSummary
+        - 相談の流れ：ConsultationFlow
+        - CTA：HomePageLinks
+      */}
       <Hero />
       <HeroBadges />
+      <ServicesSummary />
       <Proof />
       <CoreValues />
       <BusinessImpactHighlights />
-      <ServicesSummary />
       <WorksSummary />
-      <InsightsTeaser />
       <ProfileVideo />
+      <InsightsTeaser />
+      <BusinessProfileSummary />
+      <ConsultationFlow />
       <HomePageLinks />
     </>
   );
