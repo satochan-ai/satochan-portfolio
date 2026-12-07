@@ -3,6 +3,7 @@ export const contactCategories = [
   { value: "ai", label: "AI活用について" },
   { value: "improvement", label: "業務改善について" },
   { value: "web", label: "Web・業務ツール制作について" },
+  { value: "ses", label: "SES営業・採用・営業組織づくり" },
   { value: "other", label: "その他" },
 ] as const;
 

@@ -4,8 +4,9 @@ export const site = {
   description:
     "SES営業・採用の現場経験をもとに、AI活用、業務改善、Web・業務ツール開発まで。課題整理から設計、実装、運用まで一貫して取り組んでいます。",
   hero: {
-    headline: "現場の課題を整理し、\nAIと仕組みで改善する。",
-    sub: "SES営業・採用・組織構築の現場経験をもとに、業務の課題整理から仕組みの設計、AI活用、小規模なWeb・業務ツール制作まで対応しています。営業情報の管理、採用状況の確認、申込受付や転記作業。日々の手間を整理し、必要な部分から改善します。",
+    // 改行は表示上の区切りのみ（文言は「現場の困りごとを、AIと仕組みで解決する。」）。
+    headline: "現場の困りごとを、\nAIと仕組みで解決する。",
+    sub: "営業・採用の現場経験をもとに、業務改善、生成AIの活用支援、研修、Web・業務ツールの制作まで。課題の整理から一緒に考えます。",
   },
 } as const;
 
@@ -47,12 +48,34 @@ export type NavItem = {
   label: string;
 };
 
+/** 並び：サービス／実績／（Insights）／事業者について／お問い合わせ。Insights は Header で /works の後ろに入れる。 */
 export const navItems: NavItem[] = [
-  { href: "/", label: "トップ" },
   { href: "/services", label: "サービス" },
-  { href: "/works", label: "制作実績" },
-  { href: "/profile", label: "プロフィール" },
+  { href: "/works", label: "実績" },
+  { href: "/profile", label: "事業者について" },
   { href: "/contact", label: "お問い合わせ" },
+];
+
+export type BusinessProfileRow = {
+  label: string;
+  value: string;
+  href?: string;
+};
+
+/**
+ * 事業者情報（/profile 冒頭とトップの要約で共通）。
+ * 屋号・会社組織を思わせる表記は使わない。所在地は市区町村まで、メールアドレスは公開せずフォームへ案内する。
+ * 「個人事業主」の表記は、事業開始・届出の状況を本人確認できるまで使わない。
+ */
+export const businessProfile: BusinessProfileRow[] = [
+  { label: "事業者", value: "本田 暁" },
+  { label: "所在地", value: "埼玉県さいたま市" },
+  {
+    label: "事業内容",
+    value: "AI導入・業務改善支援、生成AI講座・研修、Webサイト・業務ツールの制作、SES営業・採用に関する相談対応",
+  },
+  { label: "連絡方法", value: "お問い合わせフォーム", href: "/contact" },
+  { label: "活動形態", value: "個人で活動しています" },
 ];
 
 /** ヘッダーに常時表示する相談ボタン。 */
@@ -171,6 +194,7 @@ export const contactTopics = [
   "営業・採用まわりの業務改善",
   "Webサイト・業務ツールの開発",
   "AI活用に関する講座・勉強会の登壇",
+  "SES営業・採用・営業組織づくり",
 ];
 
 export const contactSteps = [

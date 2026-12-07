@@ -5,10 +5,14 @@ import { AiWorkflow } from "@/components/sections/AiWorkflow";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { Section } from "@/components/ui/Section";
 import {
+  featuredServices,
+  otherConsultation,
+  otherConsultationAnchorId,
+  otherServices,
   serviceFaq,
-  services,
   supportProcess,
   useCaseCategories,
+  type Service,
 } from "@/content/services";
 import { getSiteUrl } from "@/content/site";
 
@@ -24,6 +28,73 @@ export const metadata: Metadata = {
   openGraph: { title, description },
   twitter: { title, description },
 };
+
+/** サービスの一覧。番号とアンカー（#service-XX）は services.ts の no をそのまま使う。 */
+function ServiceList({ services, headingAs: Heading = "h2" }: { services: Service[]; headingAs?: "h2" | "h3" }) {
+  return (
+    <ol className="border-t border-line">
+      {services.map((service) => (
+        <li key={service.no} id={`service-${service.no}`} className="scroll-mt-24 grid gap-5 border-b border-line py-8 lg:grid-cols-[5rem_minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-8">
+          <span className="font-mono text-sm text-accent">{service.no}</span>
+          <div>
+            <Heading className="text-h3 font-bold [word-break:auto-phrase]">{service.title}</Heading>
+            <p className="mt-3 text-sm font-medium leading-relaxed text-fg">{service.problem}</p>
+          </div>
+          <div>
+            <p className="text-sm leading-relaxed text-muted">{service.support}</p>
+
+            <div className="mt-3.5">
+              <span className="font-mono text-xs text-accent">OUTCOME</span>
+              <p className="mt-1 text-sm font-medium leading-relaxed text-fg [word-break:auto-phrase]">
+                {service.after}
+              </p>
+            </div>
+
+            <div className="mt-3.5">
+              <span className="font-mono text-xs text-accent">DELIVERABLES</span>
+              <p className="mt-1 text-xs leading-relaxed text-muted">成果物の例（範囲はご相談内容に応じて決めます）</p>
+              <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-fg">
+                {service.deliverables.map((item) => (
+                  <li key={item} className="[word-break:auto-phrase]">{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            {service.principle && (
+              <p className="mt-3 text-xs leading-relaxed text-muted [word-break:auto-phrase]">
+                {service.principle}
+              </p>
+            )}
+
+            {service.examples.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4 text-sm text-fg">
+                {service.examples.map((example) => <li key={example}>{example}</li>)}
+              </ul>
+            )}
+            <div className="mt-4">
+              <span className="font-mono text-xs text-muted">RELATED</span>
+              <ul className="mt-2 space-y-1.5">
+                {service.relatedWorks.map((work) => (
+                  <li key={work.name} className="text-xs leading-relaxed text-muted [word-break:auto-phrase]">
+                    <Link href={work.href ?? "/works"} className="font-medium text-accent hover:text-accent-hover hover:underline">
+                      {work.name}
+                    </Link>
+                    {work.reason && (
+                      <>
+                        <span className="mx-1.5 text-line" aria-hidden>/</span>
+                        {work.reason}
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export default function ServicesPage() {
   return (
@@ -48,61 +119,7 @@ export default function ServicesPage() {
         lead="困りごとを起点に、現場で続けられる形を考えます。"
         tone="surface"
       >
-        <ol className="border-t border-line">
-          {services.map((service) => (
-            <li key={service.no} id={`service-${service.no}`} className="scroll-mt-24 grid gap-5 border-b border-line py-8 lg:grid-cols-[5rem_minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-8">
-              <span className="font-mono text-sm text-accent">{service.no}</span>
-              <div>
-                <h2 className="text-h3 font-bold [word-break:auto-phrase]">{service.title}</h2>
-                <p className="mt-3 text-sm font-medium leading-relaxed text-fg">{service.problem}</p>
-              </div>
-              <div>
-                <p className="text-sm leading-relaxed text-muted">{service.support}</p>
-
-                <div className="mt-3.5">
-                  <span className="font-mono text-xs text-accent">OUTCOME</span>
-                  <p className="mt-1 text-sm font-medium leading-relaxed text-fg [word-break:auto-phrase]">
-                    {service.after}
-                  </p>
-                </div>
-
-                <div className="mt-3.5">
-                  <span className="font-mono text-xs text-accent">DELIVERABLES</span>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">成果物の例（範囲はご相談内容に応じて決めます）</p>
-                  <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-fg">
-                    {service.deliverables.map((item) => (
-                      <li key={item} className="[word-break:auto-phrase]">{item}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                {service.principle && (
-                  <p className="mt-3 text-xs leading-relaxed text-muted [word-break:auto-phrase]">
-                    {service.principle}
-                  </p>
-                )}
-
-                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4 text-sm text-fg">
-                  {service.examples.map((example) => <li key={example}>{example}</li>)}
-                </ul>
-                <div className="mt-4">
-                  <span className="font-mono text-xs text-muted">RELATED</span>
-                  <ul className="mt-2 space-y-1.5">
-                    {service.relatedWorks.map((work) => (
-                      <li key={work.name} className="text-xs leading-relaxed text-muted [word-break:auto-phrase]">
-                        <Link href={work.href ?? "/works"} className="font-medium text-accent hover:text-accent-hover hover:underline">
-                          {work.name}
-                        </Link>
-                        <span className="mx-1.5 text-line" aria-hidden>/</span>
-                        {work.reason}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <ServiceList services={featuredServices} />
 
         <div className="mt-10 border-l-2 border-accent pl-5">
           <h2 className="text-h3 font-bold">研修・勉強会のご相談にも対応しています。</h2>
@@ -110,6 +127,23 @@ export default function ServicesPage() {
           <Link href="/profile#speaking" className="mt-4 inline-flex text-sm font-medium text-accent hover:text-accent-hover hover:underline">
             登壇実績を見る →
           </Link>
+        </div>
+      </Section>
+
+      <Section
+        id={otherConsultationAnchorId}
+        eyebrow="Other Consultation"
+        title="その他のご相談"
+      >
+        <div className="max-w-prose border-l-2 border-accent pl-5">
+          <h3 className="text-h3 font-bold [word-break:auto-phrase]">{otherConsultation.heading}</h3>
+          {otherConsultation.paragraphs.map((text) => (
+            <p key={text} className="mt-3 text-sm leading-relaxed text-fg">{text}</p>
+          ))}
+          <p className="mt-3 text-xs leading-relaxed text-muted">{otherConsultation.note}</p>
+        </div>
+        <div className="mt-10">
+          <ServiceList services={otherServices} headingAs="h3" />
         </div>
       </Section>
 

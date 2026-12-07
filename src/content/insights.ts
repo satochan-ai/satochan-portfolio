@@ -1216,8 +1216,7 @@ export const insights: Insight[] = [
     },
     {
       "type": "service",
-      "no": "03",
-      "labelSuffix": "（社内向けの講座・勉強会を含む）"
+      "no": "05"
     }
   ],
   "relatedArticles": [

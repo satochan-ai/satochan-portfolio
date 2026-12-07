@@ -4,8 +4,8 @@ import { getCaseWorks } from "@/components/sections/SelectedWorks";
 import { Section } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { hasVisibleInsights, insightsIntro, insightsNavItem } from "@/content/insights";
-import { services } from "@/content/services";
-import { coreValues } from "@/content/site";
+import { featuredServices, otherConsultationAnchorId } from "@/content/services";
+import { contactSteps, coreValues } from "@/content/site";
 
 /**
  * トップページの要約セクション群。
@@ -49,7 +49,10 @@ export function CoreValues() {
   );
 }
 
-/** サービス要約：4件を相談例1行で示し、/services の該当項目へ案内する。 */
+/**
+ * サービス要約：主力・提供サービス4件（03→05→06→04）を相談例1行で示し、/services の該当項目へ案内する。
+ * SES営業・採用（01・02）はここに出さず、末尾の導線から /services の「その他のご相談」へつなぐ。
+ */
 export function ServicesSummary() {
   return (
     <Section
@@ -60,7 +63,7 @@ export function ServicesSummary() {
       tone="surface"
     >
       <ul className="grid gap-4 sm:grid-cols-2">
-        {services.map((service) => (
+        {featuredServices.map((service) => (
           <li key={service.no}>
             <Link
               href={`/services#service-${service.no}`}
@@ -80,6 +83,15 @@ export function ServicesSummary() {
           </li>
         ))}
       </ul>
+
+      <p className="mt-8 border-l-2 border-accent pl-5">
+        <Link
+          href={`/services#${otherConsultationAnchorId}`}
+          className="text-sm font-medium text-accent hover:text-accent-hover hover:underline [word-break:auto-phrase]"
+        >
+          SES営業・採用分野のご相談にも対応しています <span aria-hidden>&rarr;</span>
+        </Link>
+      </p>
     </Section>
   );
 }
@@ -132,11 +144,31 @@ export function WorksSummary() {
   );
 }
 
+/** ナビゲーションと同じラベル・並びにする（Insights は表示できる記事があるときだけ /works の後ろに入れる）。 */
 const basePageLinks = [
   { href: "/services", label: "サービス" },
-  { href: "/works", label: "制作実績" },
-  { href: "/profile", label: "プロフィール" },
+  { href: "/works", label: "実績" },
+  { href: "/profile", label: "事業者について" },
 ];
+
+/** 相談の流れ：/contact の「問い合わせ後の流れ」と同じ contactSteps を表示する。 */
+export function ConsultationFlow() {
+  return (
+    <Section id="home-flow" eyebrow="Flow" title="相談の流れ" tone="surface">
+      <ol className="grid gap-x-6 gap-y-6 sm:grid-cols-3">
+        {contactSteps.map((step, index) => (
+          <li key={step.title} className="border-t border-line pt-4">
+            <span className="font-mono text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
+            <h3 className="mt-3 text-h3 font-bold [word-break:auto-phrase]">{step.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted [word-break:auto-phrase]">
+              {step.description}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
 
 /**
  * Insights への短い案内。記事カードは並べず、説明と一覧へのリンクだけにする。

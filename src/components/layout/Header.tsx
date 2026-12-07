@@ -3,7 +3,7 @@ import Link from "next/link";
 import { hasVisibleInsights, insightsNavItem } from "@/content/insights";
 import { headerCta, navItems as baseNavItems, site, type NavItem } from "@/content/site";
 
-/** Insights は表示できる記事があるときだけ「制作実績」の後ろに入れる（本番で下書きしかない間は出さない）。 */
+/** Insights は表示できる記事があるときだけ「実績」（/works）の後ろに入れる（本番で下書きしかない間は出さない）。 */
 function getNavItems(): NavItem[] {
   if (!hasVisibleInsights()) return baseNavItems;
   const index = baseNavItems.findIndex((item) => item.href === "/works");
