@@ -249,8 +249,9 @@ export const works: Work[] = [
     ],
     // ローカルリポジトリのpackage.json・requirements.txt・READMEで確認。
     stack: ["Next.js", "FastAPI", "SQLite", "Claude Code Hooks"],
-    image: null,
-    imageAlt: null,
+    image: "/images/works/ai-development-hub.png",
+    imageAlt:
+      "AI Development Hubのダッシュボード画面。管理中のプロジェクト数と未コミットの変更がある件数、未取り込みコミットの確認候補、プロジェクトごとに最終作業日時・最新の作業内容・最新のコミット・現在のGitの状態を示すカードが並んでいる。一部の情報は黒塗りで隠している。",
     miniCase: {
       problem:
         "複数のプロジェクトをAIエージェントと並行して進めると、どこで作業が止まっているか、未コミットの変更が残っているかを一つずつ確認する必要がある。",
