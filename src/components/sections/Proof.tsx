@@ -98,6 +98,10 @@ export function BusinessImpact() {
             </div>
           ))}
         </dl>
+
+        <p className="mt-8 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
+          営業組織の立ち上げ、人材育成、KPI管理に携わってきた経験をもとに、AIを活用した業務改善や仕組みづくりに取り組んでいます。個人の業務で実践・検証した仕組みを、営業・採用業務の標準化や組織全体の業務改善につなげていくことを目指しています。
+        </p>
       </div>
     </section>
   );
