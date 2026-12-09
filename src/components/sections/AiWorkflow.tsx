@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Section } from "@/components/ui/Section";
-import { qualityCheckCase } from "@/content/site";
+import { aiWorkflowPractice, qualityCheckCase } from "@/content/site";
 
 import { AiRoleDiagram } from "./AiRoleDiagram";
 
@@ -178,6 +178,29 @@ export function AiWorkflow() {
         </Link>
       </aside>
 
+      {/* 実践の進め方。見出し・本文・リストは既存の「仕事の進め方」・品質管理の実践例と同じ体裁に合わせる。 */}
+      <div className="mt-12 border-t border-inverse-fg/15 pt-8 sm:mt-16 sm:pt-10">
+        <h3 className="text-h3 font-bold text-inverse-fg">
+          {aiWorkflowPractice.title}
+        </h3>
+        <p className="mt-3 max-w-prose text-sm leading-relaxed text-inverse-fg/75 sm:text-base">
+          {aiWorkflowPractice.lead}
+        </p>
+        <ol className="mt-6 max-w-prose space-y-3">
+          {aiWorkflowPractice.steps.map((step, index) => (
+            <li key={step.label} className="flex gap-3 text-sm leading-relaxed sm:text-base">
+              <span className="font-mono text-accent-on-dark/85">{index + 1}.</span>
+              <p className="text-inverse-fg/75">
+                <span className="font-medium text-inverse-fg/90">{step.label}</span>：
+                {step.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 max-w-prose text-sm leading-relaxed text-inverse-fg/75 sm:text-base">
+          {aiWorkflowPractice.closing}
+        </p>
+      </div>
     </Section>
   );
 }
