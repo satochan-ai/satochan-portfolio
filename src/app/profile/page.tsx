@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { About } from "@/components/sections/About";
 import { ClaudeCodeSkills } from "@/components/sections/AiWorkflow";
 import { BusinessProfile } from "@/components/sections/BusinessProfile";
+import { CurrentActivities } from "@/components/sections/CurrentActivities";
 import { BusinessImpact } from "@/components/sections/Proof";
 import { Speaking } from "@/components/sections/Speaking";
 import { Technology } from "@/components/sections/Technology";
@@ -31,6 +32,7 @@ export default function ProfilePage() {
       <About />
       <BusinessImpact />
       <Speaking />
+      <CurrentActivities />
       <ClaudeCodeSkills />
       <Technology />
     </>

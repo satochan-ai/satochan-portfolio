@@ -78,6 +78,21 @@ export const businessProfile: BusinessProfileRow[] = [
   { label: "活動形態", value: "個人で活動しています" },
 ];
 
+/**
+ * /profile の「現在の取り組み」。Speaking の直後、Skills の前に表示する。
+ * 文言は承認済みの文案をそのまま掲載する。数値（16年）は本ファイルの proofPoints と同じ事実。
+ */
+export const currentActivities: { label: string; body: string }[] = [
+  {
+    label: "AIのスキル整備",
+    body: "業務手順や判断基準を、AIが再現できる「スキル」の形に整理しています。資料作成の型や図解の点検基準など、日常の業務で実際に使うものを中心に、作成と検証を続けています。",
+  },
+  {
+    label: "SES営業の体系化",
+    body: "16年の実践をもとに、営業の判断基準や人材育成の考え方を体系化する取り組みを進めています。現場で使える形にすることを目指しています。",
+  },
+];
+
 /** ヘッダーに常時表示する相談ボタン。 */
 export const headerCta: NavItem = { href: "/contact", label: "ご相談はこちら" };
 
