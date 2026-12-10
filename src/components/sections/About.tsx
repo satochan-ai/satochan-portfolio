@@ -48,21 +48,27 @@ export function About({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
             <h3 className="text-eyebrow font-medium uppercase text-muted">
               Career
             </h3>
-            <ul className="mt-4 border-t border-line">
-              {about.career.map((item) => (
-                <li
-                  key={item.title}
-                  className="grid grid-cols-[4.5rem_1fr] gap-4 border-b border-line py-5"
-                >
-                  <span className="font-mono text-sm text-muted">
+            <ul className="mt-5">
+              {about.career.map((item, index) => (
+                <li key={item.title} className="relative pb-8 pl-8 last:pb-0">
+                  {/* この点から次の点までの縦線。最後のブロックには引かない。 */}
+                  {index < about.career.length - 1 && (
+                    <span
+                      aria-hidden
+                      className="absolute -bottom-2.5 left-[5px] top-2.5 w-0.5 bg-line"
+                    />
+                  )}
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-1 size-3 rounded-full bg-accent"
+                  />
+                  <p className="text-sm font-medium leading-5 text-accent">
                     {item.period}
-                  </span>
-                  <div>
-                    <p className="font-bold">{item.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">
-                      {item.body}
-                    </p>
-                  </div>
+                  </p>
+                  <p className="mt-1 font-bold">{item.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    {item.body}
+                  </p>
                 </li>
               ))}
             </ul>
