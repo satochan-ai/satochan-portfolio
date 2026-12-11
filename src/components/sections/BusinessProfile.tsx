@@ -31,16 +31,16 @@ function BusinessProfileTable() {
 /** /profile 冒頭の事業者情報。ページの見出し（h1）を兼ねる。 */
 export function BusinessProfile() {
   return (
-    <Section id="business-profile" eyebrow="Profile" title="事業者について" titleAs="h1">
+    <Section id="business-profile" eyebrow="Profile" title="プロフィール" titleAs="h1">
       <BusinessProfileTable />
     </Section>
   );
 }
 
-/** トップの「事業者について」要約。/profile と同じ表を置き、詳細ページへ案内する。 */
+/** トップの「プロフィール」要約。/profile と同じ表を置き、詳細ページへ案内する。 */
 export function BusinessProfileSummary() {
   return (
-    <Section id="home-business-profile" eyebrow="Profile" title="事業者について">
+    <Section id="home-business-profile" eyebrow="Profile" title="プロフィール">
       <BusinessProfileTable />
       <Link
         href="/profile"

@@ -4,7 +4,7 @@ import { getCaseWorks } from "@/components/sections/SelectedWorks";
 import { Section } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { hasVisibleInsights, insightsIntro, insightsNavItem } from "@/content/insights";
-import { featuredServices, otherConsultationAnchorId } from "@/content/services";
+import { featuredServices, formatServiceNumber, otherConsultationAnchorId } from "@/content/services";
 import { contactSteps, coreValues } from "@/content/site";
 
 /**
@@ -12,7 +12,7 @@ import { contactSteps, coreValues } from "@/content/site";
  * 文言は content 配下のデータと既存セクションの見出しから抜粋し、ここで新しい説明文は作らない。
  */
 
-/** 提供できる3つの価値：能力の3領域を示し、関連する実績ページへ案内する。 */
+/** これまでの経験と専門領域：能力の3領域を示し、関連する実績ページへ案内する。 */
 export function CoreValues() {
   return (
     <section
@@ -22,7 +22,7 @@ export function CoreValues() {
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         <h2 id="core-values-title" className="text-h3 font-bold">
-          提供できる3つの価値
+          これまでの経験と専門領域
         </h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-3">
           {coreValues.map((value) => (
@@ -58,18 +58,18 @@ export function ServicesSummary() {
     <Section
       id="what-i-do"
       eyebrow="What I Do"
-      title="対応できること"
+      title="ご相談いただけるサービス"
       lead="SES営業と採用の実務経験をもとに、次の4つの領域でご相談を受けています。まず今の業務の進め方を伺い、そのうえで何から手を付けるかを一緒に決めます。"
       tone="surface"
     >
       <ul className="grid gap-4 sm:grid-cols-2">
-        {featuredServices.map((service) => (
+        {featuredServices.map((service, index) => (
           <li key={service.no}>
             <Link
               href={`/services#service-${service.no}`}
               className="group flex h-full flex-col rounded-card border border-line bg-bg p-6 transition-colors duration-200 hover:border-gold"
             >
-              <span className="font-mono text-xs text-accent">{service.no}</span>
+              <span className="font-mono text-xs text-accent">{formatServiceNumber(index)}</span>
               <span className="mt-2 text-h3 font-bold text-fg [word-break:auto-phrase]">
                 {service.home.title}
               </span>
@@ -148,7 +148,7 @@ export function WorksSummary() {
 const basePageLinks = [
   { href: "/services", label: "サービス" },
   { href: "/works", label: "実績" },
-  { href: "/profile", label: "事業者について" },
+  { href: "/profile", label: "プロフィール" },
 ];
 
 /** 相談の流れ：/contact の「問い合わせ後の流れ」と同じ contactSteps を表示する。 */

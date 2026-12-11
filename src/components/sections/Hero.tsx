@@ -1,12 +1,6 @@
-import { heroBadges, site } from "@/content/site";
+import { heroBadges, heroStats, site } from "@/content/site";
 
 import { HeroBackground } from "./HeroBackground";
-
-const highlights: { label: string; href?: string }[] = [
-  { label: "SES営業・採用の現場経験" },
-  { label: "AI活用ミニ講座 登壇", href: "/profile#speaking" },
-  { label: "Web・業務ツール 実運用" },
-];
 
 export function Hero() {
   return (
@@ -49,20 +43,26 @@ export function Hero() {
           </a>
         </div>
 
-        <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-inverse-fg/15 pt-6 text-sm text-inverse-fg/75">
-          {highlights.map((item) => (
-            <li key={item.label} className="flex items-center gap-2">
-              <span
-                aria-hidden
-                className="inline-block size-1.5 rounded-full bg-accent-on-dark"
-              />
-              {item.href ? (
-                <a href={item.href} className="underline underline-offset-4 hover:text-inverse-fg">
-                  {item.label}
-                </a>
-              ) : (
-                item.label
-              )}
+        <p className="mt-4 text-xs text-inverse-fg/75">初回30分のご相談は無料</p>
+
+        <ul className="mt-12 grid max-w-xl grid-cols-3 gap-x-4 border-t border-inverse-fg/15 pt-6 sm:gap-x-8">
+          {heroStats.map((stat) => (
+            <li key={stat.label} className="flex min-w-0 flex-col gap-1">
+              <span className="text-2xl font-bold tracking-tight text-inverse-fg sm:text-3xl">
+                {stat.value}
+              </span>
+              <span className="text-xs text-inverse-fg/75 [word-break:auto-phrase]">
+                {stat.label}
+                {stat.footnoteLabel && (
+                  <a
+                    href="#proof-note"
+                    aria-label={`${stat.footnoteLabel} の注記へ`}
+                    className="ml-1 underline underline-offset-4 hover:text-inverse-fg"
+                  >
+                    {stat.footnoteLabel}
+                  </a>
+                )}
+              </span>
             </li>
           ))}
         </ul>
