@@ -164,7 +164,7 @@ export function CaseStudy() {
       id="case-study"
       eyebrow="事例紹介"
       title="何を課題と捉え、どう設計し、実際にどう使われているか。"
-      lead="実運用・Demo・Prototypeを区別し、設計の判断と確認できている状態、検証の限界を紹介します。"
+      lead="実運用・Demo・試作品（Prototype）を区別し、設計の判断と確認できている状態、検証の限界を紹介します。"
     >
       <div className="space-y-16">
         {caseStudies.map((study, index) => (

@@ -39,6 +39,9 @@ export function AiRoleDiagram() {
     <figure className="sm:rounded-card sm:border sm:border-inverse-fg/15 sm:p-6 lg:p-8">
       <figcaption>
         <h3 className="text-h3 font-bold text-inverse-fg">Human-led AI Workflow</h3>
+        <p className="mt-2 text-sm font-medium leading-relaxed text-inverse-fg/90">
+          自分自身のAI活用方法です。人の判断と承認を前提にしています。
+        </p>
         <p className="mt-1 text-sm leading-relaxed text-inverse-fg/70">
           人が判断し、複数のAIを使い分ける仕事の進め方
         </p>

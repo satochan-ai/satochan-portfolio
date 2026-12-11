@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Section } from "@/components/ui/Section";
-import { businessProfile } from "@/content/site";
+import { businessProfile, profileStatement } from "@/content/site";
 
 /** 事業者情報の表。文言は site.ts の businessProfile をそのまま表示する。 */
 function BusinessProfileTable() {
@@ -32,6 +32,13 @@ function BusinessProfileTable() {
 export function BusinessProfile() {
   return (
     <Section id="business-profile" eyebrow="プロフィール" title="プロフィール" titleAs="h1">
+      <div className="mb-10 max-w-prose">
+        {/* 氏名は事業者情報の表と同じデータを使う */}
+        <p className="text-h3 font-bold">{businessProfile.find((row) => row.label === "事業者")?.value}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted [word-break:auto-phrase] sm:text-base">
+          {profileStatement}
+        </p>
+      </div>
       <BusinessProfileTable />
     </Section>
   );

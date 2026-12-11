@@ -114,6 +114,9 @@ export function AiWorkflow() {
           {"// How I Work"}
         </p>
         <h3 className="mt-2 text-h3 font-bold text-inverse-fg">仕事の進め方</h3>
+        <p className="mt-3 text-sm font-medium leading-relaxed text-inverse-fg/90">
+          制作・改善を進める工程です。
+        </p>
       </div>
 
       <ol className="mt-6 grid gap-px overflow-hidden rounded-card bg-inverse-fg/15 sm:grid-cols-2 lg:grid-cols-3">
@@ -159,6 +162,9 @@ export function AiWorkflow() {
         >
           {qualityCheckCase.title}
         </h3>
+        <p className="mt-3 text-sm font-medium leading-relaxed text-inverse-fg/90">
+          品質管理の具体的な実践です。
+        </p>
         <p className="mt-3 max-w-prose text-sm leading-relaxed text-inverse-fg/75 sm:text-base">
           {qualityCheckCase.body}
         </p>
@@ -183,6 +189,9 @@ export function AiWorkflow() {
         <h3 className="text-h3 font-bold text-inverse-fg">
           {aiWorkflowPractice.title}
         </h3>
+        <p className="mt-3 text-sm font-medium leading-relaxed text-inverse-fg/90">
+          このポートフォリオ自体の改良で実際に使っている進め方です。
+        </p>
         <p className="mt-3 max-w-prose text-sm leading-relaxed text-inverse-fg/75 sm:text-base">
           {aiWorkflowPractice.lead}
         </p>

@@ -12,6 +12,8 @@ type SectionProps = {
   id: string;
   eyebrow?: string;
   title?: ReactNode;
+  /** 見出し直下に置く、このブロックの位置づけを示す1文。lead より前に表示する。 */
+  note?: string;
   lead?: string;
   /** 導入文の段落に付けるid（旧アンカーの受け皿などに使う）。 */
   leadId?: string;
@@ -26,6 +28,7 @@ export function Section({
   id,
   eyebrow,
   title,
+  note,
   lead,
   leadId,
   tone = "default",
@@ -60,6 +63,15 @@ export function Section({
               >
                 {title}
               </Title>
+            )}
+            {note && (
+              <p
+                className={`mt-4 text-sm font-medium leading-relaxed ${
+                  tone === "dark" ? "text-inverse-fg/90" : "text-fg"
+                }`}
+              >
+                {note}
+              </p>
             )}
             {lead && (
               <p

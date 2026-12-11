@@ -194,6 +194,7 @@ export default function ServicesPage() {
         id="service-process"
         eyebrow="Process"
         title="進め方"
+        note="お客様との仕事の進め方です。"
         lead="いきなりツールを作るのではなく、現場の状況を整理するところから始めます。"
         tone="surface"
       >
