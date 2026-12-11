@@ -24,7 +24,7 @@ export function Proof() {
                 </span>
                 {point.label}
               </dt>
-              <dd className="mt-2 text-stat font-bold tracking-tight text-accent transition-colors duration-200 group-hover:text-gold">
+              <dd className="mt-2 text-stat font-bold tracking-tight text-accent transition-colors duration-200 group-hover:text-accent-hover">
                 {point.value}
                 {point.unit && (
                   <span className="ml-0.5 align-super text-[0.45em] font-semibold text-muted">
@@ -89,7 +89,7 @@ export function BusinessImpact() {
           {businessImpactMetrics.map((metric) => (
             <div key={metric.label} className="group min-w-0">
               <dt className="text-sm font-medium text-fg">{metric.label}</dt>
-              <dd className="mt-2 text-xl font-bold tracking-tight text-accent transition-colors duration-200 group-hover:text-gold sm:text-2xl">
+              <dd className="mt-2 text-xl font-bold tracking-tight text-accent transition-colors duration-200 group-hover:text-accent-hover sm:text-2xl">
                 {metric.value}
               </dd>
               <dd className="mt-2 text-xs leading-relaxed text-muted">
@@ -137,7 +137,7 @@ export function BusinessImpactHighlights() {
           {highlights.map((metric) => (
             <div key={metric.label} className="group min-w-0">
               <dt className="text-sm font-medium text-fg">{metric.label}</dt>
-              <dd className="mt-2 text-xl font-bold tracking-tight text-accent transition-colors duration-200 group-hover:text-gold sm:text-2xl">
+              <dd className="mt-2 text-xl font-bold tracking-tight text-accent transition-colors duration-200 group-hover:text-accent-hover sm:text-2xl">
                 {metric.value}
               </dd>
               <dd className="mt-2 text-xs leading-relaxed text-muted">
