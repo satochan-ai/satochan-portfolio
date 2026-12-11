@@ -6,6 +6,7 @@ import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { Section } from "@/components/ui/Section";
 import {
   featuredServices,
+  formatServiceNumber,
   otherConsultation,
   otherConsultationAnchorId,
   otherServices,
@@ -29,13 +30,26 @@ export const metadata: Metadata = {
   twitter: { title, description },
 };
 
-/** サービスの一覧。番号とアンカー（#service-XX）は services.ts の no をそのまま使う。 */
-function ServiceList({ services, headingAs: Heading = "h2" }: { services: Service[]; headingAs?: "h2" | "h3" }) {
+/** サービスの一覧。アンカー（#service-XX）は services.ts の no を使い、画面の番号は表示順から作る。 */
+function ServiceList({
+  services,
+  headingAs: Heading = "h2",
+  numbered = false,
+}: {
+  services: Service[];
+  headingAs?: "h2" | "h3";
+  numbered?: boolean;
+}) {
+  const columns = numbered
+    ? "lg:grid-cols-[5rem_minmax(0,0.8fr)_minmax(0,1.2fr)]"
+    : "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]";
+
+
   return (
     <ol className="border-t border-line">
-      {services.map((service) => (
-        <li key={service.no} id={`service-${service.no}`} className="scroll-mt-24 grid gap-5 border-b border-line py-8 lg:grid-cols-[5rem_minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-8">
-          <span className="font-mono text-sm text-accent">{service.no}</span>
+      {services.map((service, index) => (
+        <li key={service.no} id={`service-${service.no}`} className={`scroll-mt-24 grid gap-5 border-b border-line py-8 lg:gap-8 ${columns}`}>
+          {numbered && <span className="font-mono text-sm text-accent">{formatServiceNumber(index)}</span>}
           <div>
             <Heading className="text-h3 font-bold [word-break:auto-phrase]">{service.title}</Heading>
             <p className="mt-3 text-sm font-medium leading-relaxed text-fg">{service.problem}</p>
@@ -115,11 +129,11 @@ export default function ServicesPage() {
       <Section
         id="service-areas"
         eyebrow="Service Areas"
-        title="相談できること"
+        title="ご相談いただけるサービス"
         lead="困りごとを起点に、現場で続けられる形を考えます。"
         tone="surface"
       >
-        <ServiceList services={featuredServices} />
+        <ServiceList services={featuredServices} numbered />
 
         <div className="mt-10 border-l-2 border-accent pl-5">
           <h2 className="text-h3 font-bold">研修・勉強会のご相談にも対応しています。</h2>

@@ -258,6 +258,11 @@ function pickServices(nos: readonly string[]): Service[] {
   });
 }
 
+/** 画面に出す番号。no（アンカー用）ではなく、表示順（0始まりの index）から作る。 */
+export function formatServiceNumber(index: number): string {
+  return String(index + 1).padStart(2, "0");
+}
+
 export const featuredServices = pickServices(featuredServiceNos);
 export const otherServices = pickServices(otherServiceNos);
 

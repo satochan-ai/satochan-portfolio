@@ -48,11 +48,11 @@ export type NavItem = {
   label: string;
 };
 
-/** 並び：サービス／実績／（Insights）／事業者について／お問い合わせ。Insights は Header で /works の後ろに入れる。 */
+/** 並び：サービス／実績／（Insights）／プロフィール／お問い合わせ。Insights は Header で /works の後ろに入れる。 */
 export const navItems: NavItem[] = [
   { href: "/services", label: "サービス" },
   { href: "/works", label: "実績" },
-  { href: "/profile", label: "事業者について" },
+  { href: "/profile", label: "プロフィール" },
   { href: "/contact", label: "お問い合わせ" },
 ];
 
@@ -156,6 +156,16 @@ export const proofPoints: ProofPoint[] = [
     note: "企業・技術者との打ち合わせ・商談の累計",
     footnote: "長期間保存している営業・打ち合わせ記録をもとにした概算です。",
   },
+];
+
+/**
+ * ファーストビューの実績表示。数値は上の proofPoints と同じ事実。
+ * footnoteLabel がある項目は概算のため、proofPoints の注記（トップの #proof-note）へ案内する。
+ */
+export const heroStats: { value: string; label: string; footnoteLabel?: string }[] = [
+  { value: "16年", label: "SES営業" },
+  { value: "約10年", label: "採用業務" },
+  { value: "1,500+", label: "営業・商談接点", footnoteLabel: "※1" },
 ];
 
 export type BusinessImpactMetric = {
