@@ -286,7 +286,7 @@ export const aiWorkflowLayers: AiWorkflowLayer[] = [
   },
   {
     no: "04",
-    label: "品質管理",
+    label: "品質保証",
     jp: "品質管理",
     actor: "both",
     summary: "事実確認・レビュー・テスト・修正・停止",
@@ -341,7 +341,7 @@ export const qualityCheckCase = {
     { actor: "ChatGPT", role: "掲載設計・作業指示・レビュー支援" },
     { actor: "開発担当AI", role: "事実確認・実装・テスト" },
   ],
-  link: { label: "関連するCase Study：SES営業交流会 申込サイト", href: "/works#case-ses-meetup" },
+  link: { label: "関連する事例：SES営業交流会 申込サイト", href: "/works#case-ses-meetup" },
 };
 
 /**

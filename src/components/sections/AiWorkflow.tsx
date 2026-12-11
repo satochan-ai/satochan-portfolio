@@ -116,10 +116,7 @@ export function AiWorkflow() {
       <AiRoleDiagram />
 
       <div className="mt-12 border-t border-inverse-fg/15 pt-8 sm:mt-16 sm:pt-10">
-        <p className="font-mono text-eyebrow font-medium uppercase text-gold">
-          仕事の進め方
-        </p>
-        <h3 className="mt-2 text-h3 font-bold text-inverse-fg">仕事の進め方</h3>
+        <h3 className="text-h3 font-bold text-inverse-fg">仕事の進め方</h3>
         <p className="mt-3 text-sm font-medium leading-relaxed text-inverse-fg/90">
           制作・改善を進める工程です。
         </p>

@@ -154,7 +154,7 @@ const basePageLinks = [
 /** 相談の流れ：/contact の「問い合わせ後の流れ」と同じ contactSteps を表示する。 */
 export function ConsultationFlow() {
   return (
-    <Section id="home-flow" eyebrow="相談の流れ" title="相談の流れ" tone="surface">
+    <Section id="home-flow" title="相談の流れ" tone="surface">
       <ol className="grid gap-x-6 gap-y-6 sm:grid-cols-3">
         {contactSteps.map((step, index) => (
           <li key={step.title} className="border-t border-line pt-4">
