@@ -78,6 +78,10 @@ export const businessProfile: BusinessProfileRow[] = [
   { label: "活動形態", value: "個人で活動しています" },
 ];
 
+/** /profile 冒頭で氏名の下に表示する立ち位置（承認済みの文案）。 */
+export const profileStatement =
+  "SES営業16年・採用約10年の現場経験をもとに、営業組織づくりとAI活用による業務改善に取り組んでいます。";
+
 /**
  * /profile の「現在の取り組み」。Speaking の直後、Skills の前に表示する。
  * 文言は承認済みの文案をそのまま掲載する。数値（16年）は本ファイルの proofPoints と同じ事実。

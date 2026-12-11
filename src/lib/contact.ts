@@ -4,6 +4,7 @@ export const contactCategories = [
   { value: "improvement", label: "業務改善について" },
   { value: "web", label: "Web・業務ツール制作について" },
   { value: "ses", label: "SES営業・採用・営業組織づくり" },
+  { value: "lecture", label: "講師・研修について" },
   { value: "other", label: "その他" },
 ] as const;
 

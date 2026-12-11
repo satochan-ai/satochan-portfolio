@@ -96,7 +96,7 @@ export function ContactForm() {
       setValues(initialValues);
       setStatus("success");
       setFormMessage(
-        "お問い合わせを送信しました。ありがとうございます。内容を確認のうえ、返信可能な場合はご連絡します。",
+        "お問い合わせを送信しました。ありがとうございます。内容を確認のうえ、原則3営業日以内に返信します。",
       );
     } catch {
       setStatus("error");
@@ -130,7 +130,7 @@ export function ContactForm() {
     <form ref={formRef} noValidate onSubmit={submit} className="rounded-card bg-inverse-fg p-6 text-fg sm:p-7">
       <h3 className="text-h3 font-bold">お問い合わせ</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        内容を確認のうえ、返信可能なものについてご連絡します。
+        内容を確認のうえ、原則3営業日以内に返信します。
       </p>
 
       <div className="mt-6 space-y-5">

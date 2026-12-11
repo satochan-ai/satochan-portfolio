@@ -22,18 +22,18 @@ export const metadata: Metadata = {
 export default function WorksPage() {
   return (
     <>
-      <section aria-labelledby="works-page-title" className="border-t border-line/70 bg-bg py-20 sm:py-28">
+      <section aria-labelledby="works-page-title" className="border-t border-line/70 bg-bg py-10 sm:py-12">
         <div className="mx-auto w-full max-w-page px-5 sm:px-8">
           <p className="text-eyebrow font-medium uppercase text-accent">Works / Case Study</p>
-          <h1 id="works-page-title" className="mt-5 max-w-[19ch] text-display font-bold [text-wrap:balance] [word-break:auto-phrase]">
+          <h1 id="works-page-title" className="mt-3 max-w-[19ch] text-display font-bold [text-wrap:balance] [word-break:auto-phrase]">
             制作物・取り組み事例
           </h1>
-          <p className="mt-7 max-w-prose text-base leading-loose text-muted sm:text-lg">
+          <p className="mt-4 max-w-prose text-base leading-loose text-muted sm:text-lg">
             SES営業・採用の経験をもとに、業務ツールやWebサイトを制作しています。実際に運用しているものから、検証中の試作まで掲載しています。
           </p>
 
-          <nav aria-label="ページ内目次" className="mt-10 max-w-prose border-t border-line pt-6">
-            <ul className="space-y-3 text-sm">
+          <nav aria-label="ページ内目次" className="mt-6 max-w-prose border-t border-line pt-4">
+            <ul className="space-y-2 text-sm">
               <li>
                 <a href="#case-works" className="font-medium text-accent hover:underline">
                   制作実績
