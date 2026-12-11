@@ -3,13 +3,22 @@ import Link from "next/link";
 
 import { CaseStudy } from "@/components/sections/CaseStudy";
 import { CaseWorks, WorksList } from "@/components/sections/SelectedWorks";
+import { WorksFilter } from "@/components/sections/WorksFilter";
 import { caseStudies } from "@/content/caseStudies";
 import { getSiteUrl } from "@/content/site";
+import { publicTools, workFilters, works } from "@/content/works";
 
 const title = "制作物・取り組み事例｜Portfolio";
 const description =
   "SES営業・採用の経験をもとに制作した業務ツールやWebサイト、公開ツール、詳しい取り組み事例を、運用中・デモ・試作といった公開状況とともに掲載しています。";
 const siteUrl = getSiteUrl();
+
+// 絞り込みの対象は、制作物と公開ツール。詳しい取り組み事例は常に表示する。
+const filterTargets = [...works, ...publicTools];
+const filterOptions = workFilters.map((filter) => ({
+  ...filter,
+  count: filterTargets.filter((item) => item.filters.includes(filter.value)).length,
+}));
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -63,9 +72,11 @@ export default function WorksPage() {
         </div>
       </section>
 
-      <CaseWorks />
+      <WorksFilter options={filterOptions} total={filterTargets.length}>
+        <CaseWorks />
 
-      <WorksList />
+        <WorksList />
+      </WorksFilter>
 
       <CaseStudy />
 

@@ -127,6 +127,7 @@ function WorkCard({
   return (
     <li
       id={anchorId}
+      data-work-categories={work.filters.join(" ")}
       className="work-card flex h-full flex-col overflow-hidden rounded-card border border-line bg-bg transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-[0_6px_16px_rgb(14_16_19/0.06)]"
     >
       <WorkThumb work={work} />
@@ -227,7 +228,7 @@ function CaseWorkCard({ work }: { work: Work }) {
   const linkLabel = work.hrefLabel?.includes("Demo") ? "デモを見る" : "サイトを見る";
 
   return (
-    <li id={`work-${work.slug}`} className="scroll-mt-24">
+    <li id={`work-${work.slug}`} data-work-categories={work.filters.join(" ")} className="scroll-mt-24">
       <article className="work-card grid overflow-hidden rounded-card border border-line bg-bg transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-[0_6px_16px_rgb(14_16_19/0.06)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="relative aspect-16/10 w-full overflow-hidden border-b border-line bg-surface lg:aspect-auto lg:min-h-full lg:border-b-0 lg:border-r">
           {work.image ? (
@@ -342,7 +343,7 @@ function CaseWorkCard({ work }: { work: Work }) {
  */
 function PublicTools() {
   return (
-    <div className="mt-14 border-t border-line pt-10 sm:mt-16">
+    <div data-work-group className="mt-14 border-t border-line pt-10 sm:mt-16">
       <h3 className="font-mono text-eyebrow font-medium uppercase text-accent">
         {"// Public Tools"}
       </h3>
@@ -352,7 +353,7 @@ function PublicTools() {
 
       <StaggerList className="mt-6 grid gap-4 sm:grid-cols-2">
         {publicTools.map((tool) => (
-          <li key={tool.slug}>
+          <li key={tool.slug} data-work-categories={tool.filters.join(" ")}>
             <article className="work-card flex h-full flex-col rounded-card border border-line bg-bg p-5 transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-[0_6px_16px_rgb(14_16_19/0.06)] sm:p-6">
               <p className="text-xs font-medium text-accent [word-break:auto-phrase]">
                 {tool.usedFor}
@@ -415,18 +416,20 @@ function PublicScopeNote() {
 /** /works 上部：CASE 01〜 の制作実績。 */
 export function CaseWorks() {
   return (
-    <Section
-      id="case-works"
-      eyebrow="事例"
-      eyebrowVariant="code"
-      title="制作実績"
-    >
-      <StaggerList as="ol" className="space-y-8">
-        {getCaseWorks().map((work) => (
-          <CaseWorkCard key={work.slug} work={work} />
-        ))}
-      </StaggerList>
-    </Section>
+    <div data-work-group>
+      <Section
+        id="case-works"
+        eyebrow="事例"
+        eyebrowVariant="code"
+        title="制作実績"
+      >
+        <StaggerList as="ol" className="space-y-8">
+          {getCaseWorks().map((work) => (
+            <CaseWorkCard key={work.slug} work={work} />
+          ))}
+        </StaggerList>
+      </Section>
+    </div>
   );
 }
 
@@ -435,26 +438,30 @@ export function WorksList() {
   const otherWorks = works.filter((work) => !work.caseNo);
 
   return (
-    <Section
-      id="works"
-      eyebrow="制作物"
-      eyebrowVariant="code"
-      title="その他の制作物"
-    >
-      <StaggerList className="grid gap-6 sm:grid-cols-2">
-        {otherWorks.map((work) => (
-          <WorkCard
-            key={work.slug}
-            work={work}
-            anchorId={`work-${work.slug}`}
-            showAiUsage
-          />
-        ))}
-      </StaggerList>
+    <div data-work-group>
+      <Section
+        id="works"
+        eyebrow="制作物"
+        eyebrowVariant="code"
+        title="その他の制作物"
+      >
+        <div data-work-group>
+          <StaggerList className="grid gap-6 sm:grid-cols-2">
+            {otherWorks.map((work) => (
+              <WorkCard
+                key={work.slug}
+                work={work}
+                anchorId={`work-${work.slug}`}
+                showAiUsage
+              />
+            ))}
+          </StaggerList>
+        </div>
 
-      <PublicTools />
+        <PublicTools />
 
-      <PublicScopeNote />
-    </Section>
+        <PublicScopeNote />
+      </Section>
+    </div>
   );
 }

@@ -11,8 +11,22 @@ export const portfolioVideo = {
   posterAlt: "satochan｜業務改善 × AI活用。課題整理から、制作・検証・公開まで。",
 } as const;
 
+/** /works の絞り込みの分類（表示順）。「すべて」は含めない。 */
+export const workFilters = [
+  { value: "live", label: "実運用中" },
+  { value: "prototype", label: "デモ・試作" },
+  { value: "ai", label: "AI業務改善" },
+  { value: "sales-hr", label: "営業・採用" },
+  { value: "tool", label: "公開ツール" },
+  { value: "speaking", label: "講師・登壇" },
+] as const;
+
+export type WorkFilterValue = (typeof workFilters)[number]["value"];
+
 export type Work = {
   slug: string;
+  /** /works の絞り込みで該当する分類。複数指定できる。 */
+  filters: WorkFilterValue[];
   title: string;
   /** 分類の表示（Webアプリ／イベント運営 など）。未設定の作品は表示しない。 */
   category?: string;
@@ -74,6 +88,7 @@ export type MiniCase = {
 export const works: Work[] = [
   {
     slug: "ses-meetup-site",
+    filters: ["live", "sales-hr"],
     caseNo: "01",
     title: "SES営業交流会 申込サイト",
     category: "Webアプリ／イベント運営",
@@ -105,6 +120,7 @@ export const works: Work[] = [
   },
   {
     slug: "recruitment-insight",
+    filters: ["prototype", "sales-hr"],
     caseNo: "02",
     title: "Recruitment Insight",
     category: "採用業務",
@@ -128,6 +144,7 @@ export const works: Work[] = [
   },
   {
     slug: "matchpilot",
+    filters: ["prototype", "sales-hr"],
     caseNo: "03",
     title: "MatchPilot CRM",
     category: "営業業務／CRM",
@@ -148,6 +165,7 @@ export const works: Work[] = [
     // 掲載文言は指示書 #26 の指定どおり。数値は載せない。
     // Python の実装と、起動しなかった日の補完処理はローカルリポジトリ（AI Automation Lab）で確認。
     slug: "ai-automation-lab",
+    filters: ["live", "ai"],
     caseNo: "04",
     title: "AI Automation Lab｜日次集計の自動化",
     category: "自動化／運用",
@@ -175,6 +193,7 @@ export const works: Work[] = [
   },
   {
     slug: "ai-mini-seminar",
+    filters: ["speaking"],
     title: "AI活用ミニ講座",
     category: "AI活用支援／研修",
     statusLabel: "Speaking",
@@ -192,6 +211,7 @@ export const works: Work[] = [
   },
   {
     slug: "obsidian-ai-knowledge",
+    filters: ["ai"],
     title: "Obsidian × AI ナレッジ活用",
     category: "ナレッジ管理／AI活用",
     statusLabel: "Personal Knowledge System",
@@ -210,6 +230,7 @@ export const works: Work[] = [
   },
   {
     slug: "receipt-generator",
+    filters: ["live"],
     title: "領収証生成ツール",
     category: "業務ツール／自動化",
     statusLabel: "Live",
@@ -237,6 +258,7 @@ export const works: Work[] = [
   },
   {
     slug: "ai-development-hub",
+    filters: ["ai"],
     title: "AI Development Hub",
     category: "開発支援／AI活用",
     statusLabel: "Personal / Local Tool",
@@ -274,6 +296,7 @@ export const works: Work[] = [
   },
   {
     slug: "verdy-match-lab",
+    filters: ["live", "tool"],
     title: "Verdy Match Lab",
     category: "個人制作／スポーツデータ",
     statusLabel: "Personal / Live（β）",
@@ -307,6 +330,8 @@ export const works: Work[] = [
 
 export type PublicTool = {
   slug: string;
+  /** /works の絞り込みで該当する分類。複数指定できる。 */
+  filters: WorkFilterValue[];
   title: string;
   /** 何の業務で使えるか。技術より先に見せる。 */
   usedFor: string;
@@ -326,6 +351,7 @@ export type PublicTool = {
 export const publicTools: PublicTool[] = [
   {
     slug: "ses-check-lite",
+    filters: ["sales-hr", "tool"],
     title: "SES案件・人材チェックLite",
     usedFor: "SES営業 / 提案前の案件・人材確認",
     description:
@@ -336,6 +362,7 @@ export const publicTools: PublicTool[] = [
   },
   {
     slug: "sales-hearing-check",
+    filters: ["sales-hr", "tool"],
     title: "SES案件ヒアリングチェック",
     usedFor: "SES営業 / 案件ヒアリング後の確認",
     description:
@@ -346,6 +373,7 @@ export const publicTools: PublicTool[] = [
   },
   {
     slug: "ai-before-after-diagnosis",
+    filters: ["ai", "tool"],
     title: "AI活用 Before / After 診断",
     usedFor: "業務改善 / AI活用効果の試算",
     description:
@@ -356,6 +384,7 @@ export const publicTools: PublicTool[] = [
   },
   {
     slug: "job-posting-checker",
+    filters: ["sales-hr", "tool"],
     title: "求人票改善チェッカー",
     usedFor: "採用 / 求人票の公開前確認",
     description:
