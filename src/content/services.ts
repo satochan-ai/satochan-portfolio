@@ -324,7 +324,7 @@ export const useCaseCategories: UseCaseCategory[] = [
     cases: [
       "申込受付や日程調整を管理する",
       "同じ入力・確認・転記を減らす",
-      "PDF・帳票やDashboardを小さく試す",
+      "PDF・帳票やダッシュボードを小さく試す",
     ],
     homeCaseIndex: 0,
   },
