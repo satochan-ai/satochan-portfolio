@@ -58,14 +58,14 @@ function ServiceList({
             <p className="text-sm leading-relaxed text-muted">{service.support}</p>
 
             <div className="mt-3.5">
-              <span className="font-mono text-xs text-accent">OUTCOME</span>
+              <span className="font-mono text-xs text-accent">目指す状態</span>
               <p className="mt-1 text-sm font-medium leading-relaxed text-fg [word-break:auto-phrase]">
                 {service.after}
               </p>
             </div>
 
             <div className="mt-3.5">
-              <span className="font-mono text-xs text-accent">DELIVERABLES</span>
+              <span className="font-mono text-xs text-accent">成果物の例</span>
               <p className="mt-1 text-xs leading-relaxed text-muted">成果物の例（範囲はご相談内容に応じて決めます）</p>
               <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-fg">
                 {service.deliverables.map((item) => (
@@ -86,7 +86,7 @@ function ServiceList({
               </ul>
             )}
             <div className="mt-4">
-              <span className="font-mono text-xs text-muted">RELATED</span>
+              <span className="font-mono text-xs text-muted">関連実績</span>
               <ul className="mt-2 space-y-1.5">
                 {service.relatedWorks.map((work) => (
                   <li key={work.name} className="text-xs leading-relaxed text-muted [word-break:auto-phrase]">
@@ -128,7 +128,7 @@ export default function ServicesPage() {
 
       <Section
         id="service-areas"
-        eyebrow="Service Areas"
+        eyebrow="サービス"
         title="ご相談いただけるサービス"
         lead="困りごとを起点に、現場で続けられる形を考えます。"
         tone="surface"
@@ -146,7 +146,7 @@ export default function ServicesPage() {
 
       <Section
         id={otherConsultationAnchorId}
-        eyebrow="Other Consultation"
+        eyebrow="その他の相談"
         title="その他のご相談"
       >
         <div className="max-w-prose border-l-2 border-accent pl-5">

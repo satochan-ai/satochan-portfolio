@@ -12,7 +12,7 @@ export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
     <Section
       titleAs={titleAs}
       id="contact"
-      eyebrow="// Contact"
+      eyebrow="お問い合わせ"
       eyebrowVariant="code"
       title={
         <>

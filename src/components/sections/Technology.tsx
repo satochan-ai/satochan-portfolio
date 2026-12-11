@@ -15,17 +15,17 @@ const groups: TechGroup[] = [
     items: ["ChatGPT / GPTs", "Claude Code / Skills", "Gemini / Gem"],
   },
   {
-    label: "Development",
+    label: "開発",
     note: "Web・業務ツールの実装と、PDFの寸法・採番の検証",
     items: ["Next.js", "Vite", "TypeScript", "JavaScript", "Python", "GAS"],
   },
   {
-    label: "Data / Operations",
+    label: "データ・運用",
     note: "データの置き場と、日々の運用まわり",
     items: ["Google Sheets", "Supabase", "Obsidian"],
   },
   {
-    label: "Platform / Workflow",
+    label: "基盤・ワークフロー",
     note: "Webサイト・公開ツールの公開と、ソースの管理",
     items: ["GitHub", "Vercel", "Cloudflare Pages"],
   },
@@ -35,7 +35,7 @@ export function Technology() {
   return (
     <Section
       id="technology"
-      eyebrow="// Technology"
+      eyebrow="使用技術"
       eyebrowVariant="code"
       title="実際に使っている技術"
       lead="スキルレベルを並べるのではなく、実際に手を動かして使っているものを記載しています。"

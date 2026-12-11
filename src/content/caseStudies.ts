@@ -8,6 +8,8 @@ export type CaseStudy = {
   title: string;
   category: string;
   statusLabel: string;
+  /** 画面に表示する日本語の状態。 */
+  statusLabelJa: string;
   lead: string;
   problem: string[];
   approach: string[];
@@ -28,8 +30,9 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "case-ses-meetup",
     title: "SES営業交流会 申込サイト",
-    category: "Web Application / Event Operations",
+    category: "Webアプリ／イベント運営",
     statusLabel: "Live / Production",
+    statusLabelJa: "運用中",
     lead: "自分が主催するSES営業交流会で、申込受付から当日運用までを実際に動かしているサイトです。",
     problem: [
       "イベント運営では、申込受付・定員管理・受付連絡・キャンセル対応・残席管理・イベントごとの情報公開といった業務が同時に発生する。",
@@ -76,8 +79,9 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "case-recruitment-insight",
     title: "Recruitment Insight",
-    category: "Recruiting Operations",
+    category: "採用業務",
     statusLabel: "Demo / Recruiting Operations",
+    statusLabelJa: "デモ",
     lead: "候補者・求人・企業・選考を横断して確認する業務設計を、公開Demoとして検討できる形にしています。",
     problem: ["採用情報が分散すると、選考がどこで、なぜ止まり、次に誰が動くべきかを追いにくい。この課題は、実際の人材紹介会社の現場で聞いた話が起点になっています。"],
     approach: [
@@ -96,8 +100,9 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "case-matchpilot",
     title: "MatchPilot CRM",
-    category: "Sales Operations / CRM",
+    category: "営業業務／CRM",
     statusLabel: "Prototype / In Development",
+    statusLabelJa: "試作",
     lead: "SES営業の接点・関係値・次回アクションの管理項目を、触って検討できる試作として具体化した事例です。",
     problem: ["営業状況が感覚や記憶に依存し、フォロー対象や次の一手が見えにくい。"],
     approach: [
@@ -122,8 +127,9 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "case-obsidian-ai",
     title: "Obsidian × AI ナレッジ活用",
-    category: "Knowledge Management / AI Workflow",
+    category: "ナレッジ管理／AI活用",
     statusLabel: "Personal Knowledge System",
+    statusLabelJa: "個人利用",
     lead: "2019年から蓄積している営業・打ち合わせ記録を、あとから使えるナレッジへ変えるための個人運用です。",
     problem: [
       "営業記録は、蓄積しても後から検索・比較・活用できなければ、記録しただけで終わる。",

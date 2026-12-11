@@ -69,7 +69,7 @@ function CaseStudyArticle({
           </span>
           <span className="font-medium text-accent">{study.category}</span>
           <span aria-hidden className="h-3 w-px bg-line" />
-          <span className="text-muted">{study.statusLabel}</span>
+          <span className="text-muted">{study.statusLabelJa}</span>
         </div>
         <h3
           id={`${study.id}-title`}
@@ -162,7 +162,7 @@ export function CaseStudy() {
   return (
     <Section
       id="case-study"
-      eyebrow="Case Study"
+      eyebrow="事例紹介"
       title="何を課題と捉え、どう設計し、実際にどう使われているか。"
       lead="実運用・Demo・Prototypeを区別し、設計の判断と確認できている状態、検証の限界を紹介します。"
     >
@@ -185,7 +185,7 @@ export function CaseStudyIndex() {
   return (
     <Section
       id="case-study"
-      eyebrow="Case Study"
+      eyebrow="事例紹介"
       title="詳しい取り組み事例"
       lead="課題・判断・実装・確認できている状態と検証の限界は、制作物一覧のページに掲載しています。"
     >
@@ -202,7 +202,7 @@ export function CaseStudyIndex() {
               <span className="text-base font-bold text-fg group-hover:text-accent [word-break:auto-phrase]">
                 {study.title}
               </span>
-              <span className="text-xs text-muted">{study.statusLabel}</span>
+              <span className="text-xs text-muted">{study.statusLabelJa}</span>
               <span aria-hidden className="col-start-2 row-span-3 row-start-1 self-center text-sm text-accent sm:ml-auto sm:self-auto">
                 &rarr;
               </span>

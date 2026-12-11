@@ -15,7 +15,7 @@ const talks: Talk[] = [
   {
     date: "2025.01.16",
     title: "SES営業勉強会",
-    category: "SES Sales Training",
+    category: "SES営業研修",
     audience: "社外向け / SES営業経験 約1年",
     topics: [
       "新規開拓・営業フロー",
@@ -26,7 +26,7 @@ const talks: Talk[] = [
   {
     date: "2026.08.18",
     title: "明日から仕事で使える生成AI活用入門",
-    category: "Generative AI Training",
+    category: "生成AI研修",
     audience: "生成AI初心者向けミニ講座",
     topics: [
       "商談メモの整理",
@@ -37,7 +37,7 @@ const talks: Talk[] = [
   {
     date: "2026.09.15",
     title: "AI活用質問会",
-    category: "Generative AI Q&A",
+    category: "生成AI質問会",
     audience: "参加者からの事前質問に回答",
     topics: [
       "生成AI・業務活用の質問対応",
@@ -48,7 +48,7 @@ const talks: Talk[] = [
   {
     date: "2026.10.20",
     title: "仕事で使える生成AI活用 実践編",
-    category: "Generative AI Training",
+    category: "生成AI研修",
     audience: "つなぐ会 第2回 / 入門編（第1回）に続く実践編・約30分",
     topics: [
       "プロンプトとコンテキストの基本",
@@ -65,7 +65,7 @@ export function Speaking() {
   return (
     <Section
       id="speaking"
-      eyebrow="Speaking / Writing"
+      eyebrow="講師・登壇"
       title={
         <>
           使えるだけでなく、

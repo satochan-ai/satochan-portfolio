@@ -57,7 +57,7 @@ export function ServicesSummary() {
   return (
     <Section
       id="what-i-do"
-      eyebrow="What I Do"
+      eyebrow="サービス"
       title="ご相談いただけるサービス"
       lead="SES営業と採用の実務経験をもとに、次の4つの領域でご相談を受けています。まず今の業務の進め方を伺い、そのうえで何から手を付けるかを一緒に決めます。"
       tone="surface"
@@ -101,7 +101,7 @@ export function WorksSummary() {
   return (
     <Section
       id="works"
-      eyebrow="// Selected Works"
+      eyebrow="制作実績"
       eyebrowVariant="code"
       title="営業・採用の課題を、運用と試作で具体化。"
     >
@@ -118,7 +118,7 @@ export function WorksSummary() {
               </span>
               <StatusBadge
                 kind={work.statusKind}
-                label={work.statusLabelJa ?? work.statusLabel}
+                label={work.statusLabelJa}
               />
               <span
                 aria-hidden
