@@ -192,7 +192,6 @@ export default function ServicesPage() {
 
       <Section
         id="service-process"
-        eyebrow="進め方"
         title="進め方"
         note="お客様との仕事の進め方です。"
         lead="いきなりツールを作るのではなく、現場の状況を整理するところから始めます。"
@@ -212,7 +211,7 @@ export default function ServicesPage() {
 
       <Section
         id="service-contact"
-        eyebrow="Contact"
+        eyebrow="お問い合わせ"
         title="まずは、課題整理からご相談ください。"
         lead="「何をAI化すべきか分からない」「ツールにするべきか判断できない」といった段階でも構いません。"
         tone="dark"

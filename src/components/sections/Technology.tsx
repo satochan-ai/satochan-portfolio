@@ -12,7 +12,7 @@ const groups: TechGroup[] = [
   {
     label: "AI",
     note: "業務のどの工程で使うかを決めたうえで使い分けています",
-    items: ["ChatGPT / GPTs", "Claude Code / Skills", "Gemini / Gem"],
+    items: ["ChatGPT / GPTs", "Claude Code スキル", "Gemini / Gem"],
   },
   {
     label: "開発",

@@ -137,7 +137,7 @@ export const services: Service[] = [
         href: "/works#work-obsidian-ai-knowledge",
       },
       {
-        name: "AI Workflow / Claude Code Skills",
+        name: "AI活用／Claude Code スキル",
         reason: "業務手順と判断基準をAI向けに整理した取り組み。",
         href: "/services#ai-workflow",
       },
@@ -161,7 +161,7 @@ export const services: Service[] = [
     support:
       "課題と必要機能を整理し、フォーム、ダッシュボード（状況を一覧できる画面）、管理ツールなどを試作品 / MVP（必要最低限の機能で試す仕組み）として小さく形にします。たとえば、申込フォームと管理表の連携、営業・採用情報の整理、簡易ダッシュボード、繰り返し作業の効率化などをご相談いただけます。",
     after: "必要な機能だけを小さく試し、本格的に作るべきか判断できる。",
-    examples: ["申込 / 入力フォーム", "Dashboard", "管理画面", "小規模業務ツール", "Prototype / MVP"],
+    examples: ["申込 / 入力フォーム", "ダッシュボード", "管理画面", "小規模業務ツール", "試作品／MVP"],
     deliverables: ["申込フォーム", "管理表との連携", "簡易ダッシュボード"],
     relatedWorks: [
       {
