@@ -263,14 +263,14 @@ export type AiWorkflowLayer = {
 export const aiWorkflowLayers: AiWorkflowLayer[] = [
   {
     no: "01",
-    label: "Human Director",
+    label: "人の責任者",
     jp: "課題設定・意思決定",
     actor: "human",
     summary: "目的・要件・優先順位・最終責任",
   },
   {
     no: "02",
-    label: "AI Strategic Partner",
+    label: "AI戦略パートナー",
     jp: "調査・設計・計画",
     actor: "ai",
     summary: "課題整理・要件定義支援・作業指示",
@@ -278,7 +278,7 @@ export const aiWorkflowLayers: AiWorkflowLayer[] = [
   },
   {
     no: "03",
-    label: "AI Development Agents",
+    label: "AI開発エージェント",
     jp: "制作・実装・検証",
     actor: "ai",
     summary: "技術設計・実装・テスト・動作検証",
@@ -286,7 +286,7 @@ export const aiWorkflowLayers: AiWorkflowLayer[] = [
   },
   {
     no: "04",
-    label: "Quality Assurance",
+    label: "品質管理",
     jp: "品質管理",
     actor: "both",
     summary: "事実確認・レビュー・テスト・修正・停止",
@@ -294,7 +294,7 @@ export const aiWorkflowLayers: AiWorkflowLayer[] = [
   },
   {
     no: "05",
-    label: "Human Approval",
+    label: "人の最終承認",
     jp: "最終承認・運用・改善",
     actor: "human",
     summary: "成果物の確認・公開判断・継続改善",

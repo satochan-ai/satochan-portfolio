@@ -21,7 +21,7 @@ const notoSansJp = Noto_Sans_JP({
 
 const siteUrl = getSiteUrl();
 
-const title = "現場を知っているから、AIを実務に変えられる。｜Portfolio";
+const title = "現場を知っているから、AIを実務に変えられる。｜ポートフォリオ";
 const description =
   "SES営業16年・採用10年の現場経験をもとに、AI活用、業務改善、Web・業務ツール開発に取り組む個人ポートフォリオ。実運用のWebサイトや営業支援ツール、AI活用講座などを紹介しています。";
 

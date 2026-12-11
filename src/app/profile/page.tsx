@@ -10,7 +10,7 @@ import { Technology } from "@/components/sections/Technology";
 import { getSiteUrl } from "@/content/site";
 
 // URL は /profile のまま、ページの見出しを「プロフィール」にする。
-const title = "プロフィール｜Portfolio";
+const title = "プロフィール｜ポートフォリオ";
 // 説明文は About セクションの導入文を流用する（新しい文言は作らない）。
 const description =
   "これまでの中心的な経験、最近取り組み始めた業務、個人での活動を分けて紹介します。";

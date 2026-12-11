@@ -263,7 +263,7 @@ export function InsightDiagram({ diagram, title }: { diagram: InsightDiagramData
   const note = diagramNotes[diagram.kind];
   return (
     <figure className="my-10 rounded-card border border-line bg-surface p-4 sm:p-6" aria-label={`図解：${title}`}>
-      <p className="mb-4 text-eyebrow font-medium uppercase text-accent">Diagram</p>
+      <p className="mb-4 text-eyebrow font-medium uppercase text-accent">図解</p>
       <Diagram />
       <figcaption className="mt-5 border-t border-line pt-4 text-sm leading-relaxed text-fg">
         {diagram.caption}

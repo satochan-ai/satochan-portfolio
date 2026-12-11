@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Contact } from "@/components/sections/Contact";
 import { getSiteUrl } from "@/content/site";
 
-const title = "お問い合わせ｜Portfolio";
+const title = "お問い合わせ｜ポートフォリオ";
 const description =
   "採用、営業・業務改善、AI活用、Web・業務ツール制作についてのご相談を受け付けています。課題がまだ整理できていない段階でも構いません。";
 const siteUrl = getSiteUrl();

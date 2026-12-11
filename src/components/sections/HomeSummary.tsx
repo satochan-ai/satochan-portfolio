@@ -112,7 +112,7 @@ export function WorksSummary() {
               href={`/works#work-${work.slug}`}
               className="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 py-5 sm:flex sm:items-baseline sm:gap-6"
             >
-              <span className="font-mono text-xs text-muted">CASE {work.caseNo}</span>
+              <span className="font-mono text-xs text-muted">事例 {work.caseNo}</span>
               <span className="text-base font-bold text-fg group-hover:text-accent [word-break:auto-phrase]">
                 {work.title}
               </span>
@@ -154,7 +154,7 @@ const basePageLinks = [
 /** 相談の流れ：/contact の「問い合わせ後の流れ」と同じ contactSteps を表示する。 */
 export function ConsultationFlow() {
   return (
-    <Section id="home-flow" eyebrow="Flow" title="相談の流れ" tone="surface">
+    <Section id="home-flow" eyebrow="相談の流れ" title="相談の流れ" tone="surface">
       <ol className="grid gap-x-6 gap-y-6 sm:grid-cols-3">
         {contactSteps.map((step, index) => (
           <li key={step.title} className="border-t border-line pt-4">
@@ -210,7 +210,7 @@ export function HomePageLinks() {
   return (
     <Section
       id="home-contact"
-      eyebrow="Contact"
+      eyebrow="お問い合わせ"
       title="まずは、課題整理からご相談ください。"
       lead="「何をAI化すべきか分からない」「ツールにするべきか判断できない」といった段階でも構いません。"
       tone="dark"

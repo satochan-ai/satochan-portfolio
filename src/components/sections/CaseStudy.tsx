@@ -86,15 +86,15 @@ function CaseStudyArticle({
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="space-y-8 border-l-2 border-line pl-6 sm:pl-8">
-          <Block index={1} label={study.evidence ? "課題" : "Problem"}>
+          <Block index={1} label={"課題"}>
             <Paragraphs items={study.problem} />
           </Block>
 
-          <Block index={2} label={study.evidence ? "判断" : "Approach"}>
+          <Block index={2} label={study.evidence ? "判断" : "取り組み"}>
             <Paragraphs items={study.approach} />
           </Block>
 
-          <Block index={3} label={study.evidence ? "実装" : "Solution"}>
+          <Block index={3} label={study.evidence ? "実装" : "解決策"}>
             <ul className="grid gap-x-6 gap-y-2.5 text-sm text-fg sm:grid-cols-2">
               {study.solution.map((item) => (
                 <li key={item} className="flex gap-2.5">
@@ -108,7 +108,7 @@ function CaseStudyArticle({
             </ul>
           </Block>
 
-          <Block index={4} label={study.evidence ? "現在確認できている変化" : "Impact"} emphasis>
+          <Block index={4} label={study.evidence ? "現在確認できている変化" : "成果"} emphasis>
             <Paragraphs items={study.impact.body} />
             {study.impact.metrics.length > 0 && (
               <dl className="mt-5 grid grid-cols-2 gap-6 border-t border-line pt-5 sm:grid-cols-3">
@@ -128,7 +128,7 @@ function CaseStudyArticle({
             {study.evidence && (
               <dl className="space-y-5 text-sm leading-relaxed">
                 {[
-                  ["検証方法 / Evidence", study.evidence.basis],
+                  ["検証方法", study.evidence.basis],
                   ["限界", study.evidence.limitation],
                   ["次に測ること（未計測）", study.evidence.nextMeasure],
                 ].map(([label, body]) => (
@@ -141,7 +141,7 @@ function CaseStudyArticle({
             )}
             {study.stack.length > 0 && <div className={study.evidence ? "mt-6 border-t border-line pt-5" : undefined}>
             <h4 className="text-eyebrow font-medium uppercase text-muted">
-              Stack
+              使用技術
             </h4>
             <ul className="mt-4 flex flex-wrap gap-2">
               {study.stack.map((item) => (
@@ -164,7 +164,7 @@ export function CaseStudy() {
       id="case-study"
       eyebrow="事例紹介"
       title="何を課題と捉え、どう設計し、実際にどう使われているか。"
-      lead="実運用・Demo・試作品（Prototype）を区別し、設計の判断と確認できている状態、検証の限界を紹介します。"
+      lead="実運用・Demo・試作品を区別し、設計の判断と確認できている状態、検証の限界を紹介します。"
     >
       <div className="space-y-16">
         {caseStudies.map((study, index) => (

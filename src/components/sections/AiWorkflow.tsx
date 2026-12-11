@@ -13,45 +13,51 @@ type Step = {
   role: "AI assist" | "Human decision";
 };
 
+/** role の画面表示名。 */
+const roleLabels: Record<Step["role"], string> = {
+  "AI assist": "AIの支援",
+  "Human decision": "人の判断",
+};
+
 const steps: Step[] = [
   {
     key: "research",
-    label: "Research",
+    label: "調査",
     jp: "情報収集・現状把握",
     body: "前提を揃えるために調べる。ここを短くして、判断に使う時間を残す。",
     role: "AI assist",
   },
   {
     key: "think",
-    label: "Think",
+    label: "設計",
     jp: "課題整理・仮説・質問設計",
     body: "AIに論点を出させ、抜けている観点を確認する。",
     role: "Human decision",
   },
   {
     key: "build",
-    label: "Build",
+    label: "制作",
     jp: "資料・仕組み・ツールへ形にする",
     body: "たたき台を早く出して、検討そのものの回数を増やす。",
     role: "AI assist",
   },
   {
     key: "verify",
-    label: "Verify",
+    label: "検証",
     jp: "事実確認・テスト・レビュー",
     body: "出てきたものを点検する。事実か、整合しているか、抜けはないか。",
     role: "Human decision",
   },
   {
     key: "operate",
-    label: "Operate",
+    label: "運用",
     jp: "実際の業務で使う",
     body: "自分の業務で実際に使い、不便な点を記録する。",
     role: "Human decision",
   },
   {
     key: "improve",
-    label: "Improve",
+    label: "改善",
     jp: "記録と結果を振り返り改善する",
     body: "記録した不便をもとに、手順やツールを直す。",
     role: "Human decision",
@@ -76,7 +82,7 @@ const skillBreakdown: SkillStat[] = [
 const skillTotal = skillBreakdown.reduce((sum, item) => sum + Number(item.value), 0);
 
 const skillStats: SkillStat[] = [
-  { value: String(skillTotal), label: "Claude Code Skills" },
+  { value: String(skillTotal), label: "Claude Code スキル" },
   { value: "12", label: "分類" },
 ];
 
@@ -100,7 +106,7 @@ export function AiWorkflow() {
   return (
     <Section
       id="ai-workflow"
-      eyebrow="// AI Workflow"
+      eyebrow="AI活用の進め方"
       eyebrowVariant="code"
       title="AIを使うこと自体は、目的にしない。"
       lead="情報整理や資料の下書きから、業務ツールの設計・実装・テスト・レビューまで、作業内容に応じて複数のAIを使い分けています。課題設定と品質基準の決定、出力の確認、合意形成、公開の判断と最終責任は人が担います。"
@@ -111,7 +117,7 @@ export function AiWorkflow() {
 
       <div className="mt-12 border-t border-inverse-fg/15 pt-8 sm:mt-16 sm:pt-10">
         <p className="font-mono text-eyebrow font-medium uppercase text-gold">
-          {"// How I Work"}
+          仕事の進め方
         </p>
         <h3 className="mt-2 text-h3 font-bold text-inverse-fg">仕事の進め方</h3>
         <p className="mt-3 text-sm font-medium leading-relaxed text-inverse-fg/90">
@@ -136,7 +142,7 @@ export function AiWorkflow() {
                 </h3>
               </div>
               <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-gold">
-                {step.role}
+                {roleLabels[step.role]}
               </span>
             </div>
             <p className="mt-2 text-sm font-medium text-inverse-fg/85">
@@ -154,7 +160,7 @@ export function AiWorkflow() {
         className="mt-8 rounded-card border border-gold/40 p-5 sm:p-7"
       >
         <p className="font-mono text-eyebrow font-medium uppercase text-gold">
-          {"// Quality Check｜品質管理の実践例"}
+          品質管理の実践例
         </p>
         <h3
           id="quality-check-title"
@@ -220,7 +226,7 @@ export function ClaudeCodeSkills() {
     <Section id="claude-code-skills" tone="dark">
       <div>
         <p className="font-mono text-eyebrow font-medium uppercase text-gold">
-          {"// Claude Code Skills"}
+          Claude Code スキル
         </p>
 
         <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-16">
