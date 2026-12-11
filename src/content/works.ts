@@ -14,11 +14,11 @@ export const portfolioVideo = {
 export type Work = {
   slug: string;
   title: string;
-  /** 英語のカテゴリ表記（Web Application / Event Operations など）。未設定の作品は表示しない。 */
+  /** 分類の表示（Webアプリ／イベント運営 など）。未設定の作品は表示しない。 */
   category?: string;
   statusLabel: string;
-  /** /works の CASE 形式で英語ラベルに併記する日本語の状態（運用中・デモ・試作）。 */
-  statusLabelJa?: string;
+  /** 画面に表示する日本語の状態（運用中・デモ・試作 など）。 */
+  statusLabelJa: string;
   statusKind: WorkStatusKind;
   /** カードに出す2〜3行の説明 */
   summary: string;
@@ -76,7 +76,7 @@ export const works: Work[] = [
     slug: "ses-meetup-site",
     caseNo: "01",
     title: "SES営業交流会 申込サイト",
-    category: "Web Application / Event Operations",
+    category: "Webアプリ／イベント運営",
     statusLabel: "Live / Production",
     statusLabelJa: "運用中",
     statusKind: "live",
@@ -107,7 +107,7 @@ export const works: Work[] = [
     slug: "recruitment-insight",
     caseNo: "02",
     title: "Recruitment Insight",
-    category: "Recruiting Operations",
+    category: "採用業務",
     statusLabel: "Demo / Recruiting Operations",
     statusLabelJa: "デモ",
     statusKind: "development",
@@ -130,7 +130,7 @@ export const works: Work[] = [
     slug: "matchpilot",
     caseNo: "03",
     title: "MatchPilot CRM",
-    category: "Sales Operations / CRM",
+    category: "営業業務／CRM",
     statusLabel: "Prototype / In Development",
     statusLabelJa: "試作",
     statusKind: "development",
@@ -150,8 +150,9 @@ export const works: Work[] = [
     slug: "ai-automation-lab",
     caseNo: "04",
     title: "AI Automation Lab｜日次集計の自動化",
-    category: "Automation / Operations",
+    category: "自動化／運用",
     statusLabel: "運用中",
+    statusLabelJa: "運用中",
     statusKind: "live",
     summary:
       "AIツールの利用量と、GitHubのコミット・PRの集計を毎朝自動で実行し、前日の数字を『朝ブリーフ』にまとめて、朝の業務ダッシュボードへ自動で届ける仕組み。週次サマリーの自動生成まで含め、追加費用をかけずに既存の契約とPCのタスクスケジューラだけで運用しています。いまは指示を出さなくても、毎日自動で回り続けています。",
@@ -175,8 +176,9 @@ export const works: Work[] = [
   {
     slug: "ai-mini-seminar",
     title: "AI活用ミニ講座",
-    category: "AI Enablement / Training",
+    category: "AI活用支援／研修",
     statusLabel: "Speaking",
+    statusLabelJa: "講師・登壇",
     statusKind: "speaking",
     summary:
       "2026年8月18日に、生成AI初心者向けの約30分のミニ講座を実施。翌日から業務で試せる入門内容に絞って構成しました。続いて10月20日には、ChatGPTによる初回商談準備の実演を含む実践編を実施しました。",
@@ -191,8 +193,9 @@ export const works: Work[] = [
   {
     slug: "obsidian-ai-knowledge",
     title: "Obsidian × AI ナレッジ活用",
-    category: "Knowledge Management / AI Workflow",
+    category: "ナレッジ管理／AI活用",
     statusLabel: "Personal Knowledge System",
+    statusLabelJa: "個人利用",
     statusKind: "personal",
     summary:
       "2019年からの営業・打ち合わせ記録をObsidianへ集約し、AIで横断分析できる形にした個人運用の仕組み。記録の原文は非公開です。",
@@ -208,8 +211,9 @@ export const works: Work[] = [
   {
     slug: "receipt-generator",
     title: "領収証生成ツール",
-    category: "Business Tool / Automation",
+    category: "業務ツール／自動化",
     statusLabel: "Live",
+    statusLabelJa: "運用中",
     statusKind: "live",
     summary:
       "交流会の領収証発行業務を、必要な範囲で小さく形にして実装・公開したWebツール。",
@@ -234,8 +238,9 @@ export const works: Work[] = [
   {
     slug: "ai-development-hub",
     title: "AI Development Hub",
-    category: "Developer Tooling / AI Workflow",
+    category: "開発支援／AI活用",
     statusLabel: "Personal / Local Tool",
+    statusLabelJa: "個人利用",
     statusKind: "personal",
     summary:
       "Claude CodeとCodexを併用する個人開発で、複数プロジェクトの作業状況を一元的に確認するために制作したローカルツール。Gitの変更状況やAIの活動記録を確認し、次に対応する作業の判断に活用しています。一般公開のサービスではありません。",
@@ -270,8 +275,9 @@ export const works: Work[] = [
   {
     slug: "verdy-match-lab",
     title: "Verdy Match Lab",
-    category: "Personal Project / Sports Data",
+    category: "個人制作／スポーツデータ",
     statusLabel: "Personal / Live（β）",
+    statusLabelJa: "個人運用中（β）",
     statusKind: "personal",
     summary:
       "東京ヴェルディのTOPチーム・U-21と、日テレ・東京ヴェルディベレーザの試合情報をまとめた非公式ファンサイト。クラブ・リーグとは関係のない個人開発です。",

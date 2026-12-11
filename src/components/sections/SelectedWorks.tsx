@@ -136,7 +136,7 @@ function WorkCard({
           <p className="mb-2 text-xs font-medium text-accent">{work.category}</p>
         )}
         <div>
-          <StatusBadge kind={work.statusKind} label={work.statusLabel} />
+          <StatusBadge kind={work.statusKind} label={work.statusLabelJa} />
         </div>
 
         <h3 className="mt-3 text-h3 font-bold">{work.title}</h3>
@@ -219,20 +219,6 @@ function WorkCard({
   );
 }
 
-/** CASE 形式の状態表示。英語ラベルに日本語の状態を併記する。 */
-function CaseStatus({ work }: { work: Work }) {
-  return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-      <StatusBadge kind={work.statusKind} label={work.statusLabel} />
-      {work.statusLabelJa && (
-        <span className="inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-fg">
-          {work.statusLabelJa}
-        </span>
-      )}
-    </div>
-  );
-}
-
 /**
  * /works の CASE 形式。大きめの画像・制作内容の箇条書き・技術タグ・状態ラベルを1件ずつ表示する。
  */
@@ -275,7 +261,7 @@ function CaseWorkCard({ work }: { work: Work }) {
             <p className="mt-3 text-xs font-medium text-accent">{work.category}</p>
           )}
           <div className="mt-2">
-            <CaseStatus work={work} />
+            <StatusBadge kind={work.statusKind} label={work.statusLabelJa} />
           </div>
 
           <h3 className="mt-3 text-h3 font-bold [word-break:auto-phrase] lg:text-h2">{work.title}</h3>
@@ -431,7 +417,7 @@ export function CaseWorks() {
   return (
     <Section
       id="case-works"
-      eyebrow="// Case"
+      eyebrow="事例"
       eyebrowVariant="code"
       title="制作実績"
     >
@@ -451,7 +437,7 @@ export function WorksList() {
   return (
     <Section
       id="works"
-      eyebrow="// Works"
+      eyebrow="制作物"
       eyebrowVariant="code"
       title="その他の制作物"
     >

@@ -7,6 +7,8 @@ export type InsightListItem = {
   slug: string;
   title: string;
   category: string;
+  /** 画面に表示するカテゴリ名 */
+  categoryLabel: string;
   summary: string;
   /** 公開日（YYYY-MM-DD）と表示用の文字列。未公開（下書き）は null */
   publishedAt: string | null;
@@ -21,10 +23,16 @@ const ALL = "all";
  * 絞り込みは button（aria-pressed）で、Tab と Enter / Space で操作できる。
  * 受け取るのは、現在の環境で表示してよい記事の要約だけ。
  */
-export function InsightList({ items, categories }: { items: InsightListItem[]; categories: string[] }) {
+export function InsightList({
+  items,
+  categories,
+}: {
+  items: InsightListItem[];
+  categories: { value: string; label: string }[];
+}) {
   const [selected, setSelected] = useState<string>(ALL);
   const filtered = selected === ALL ? items : items.filter((item) => item.category === selected);
-  const options = [{ value: ALL, label: "すべて" }, ...categories.map((c) => ({ value: c, label: c }))];
+  const options = [{ value: ALL, label: "すべて" }, ...categories];
 
   return (
     <div>
@@ -60,7 +68,7 @@ export function InsightList({ items, categories }: { items: InsightListItem[]; c
           <li key={item.slug} className="border-b border-line">
             <article className="group relative grid gap-2 py-7 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-8">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted sm:flex-col sm:items-start sm:gap-y-2">
-                <span className="font-mono text-accent">{item.category}</span>
+                <span className="font-mono text-accent">{item.categoryLabel}</span>
                 <span>
                   {item.publishedAt && item.publishedLabel ? (
                     <time dateTime={item.publishedAt}>{item.publishedLabel}</time>

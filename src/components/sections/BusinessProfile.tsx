@@ -31,7 +31,7 @@ function BusinessProfileTable() {
 /** /profile 冒頭の事業者情報。ページの見出し（h1）を兼ねる。 */
 export function BusinessProfile() {
   return (
-    <Section id="business-profile" eyebrow="Profile" title="プロフィール" titleAs="h1">
+    <Section id="business-profile" eyebrow="プロフィール" title="プロフィール" titleAs="h1">
       <BusinessProfileTable />
     </Section>
   );
@@ -40,7 +40,7 @@ export function BusinessProfile() {
 /** トップの「プロフィール」要約。/profile と同じ表を置き、詳細ページへ案内する。 */
 export function BusinessProfileSummary() {
   return (
-    <Section id="home-business-profile" eyebrow="Profile" title="プロフィール">
+    <Section id="home-business-profile" eyebrow="プロフィール" title="プロフィール">
       <BusinessProfileTable />
       <Link
         href="/profile"

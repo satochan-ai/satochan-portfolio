@@ -29,7 +29,7 @@ export function resolveRelatedLinks(related: InsightRelated[]): ResolvedRelatedL
             kindLabel: "制作物",
             label: work.title,
             href: `/works#work-${work.slug}`,
-            status: work.statusLabelJa ?? work.statusLabel,
+            status: work.statusLabelJa,
             external: false,
           });
         }
@@ -55,7 +55,7 @@ export function resolveRelatedLinks(related: InsightRelated[]): ResolvedRelatedL
             kindLabel: "取り組み事例",
             label: study.title,
             href: `/works#${study.id}`,
-            status: study.statusLabel,
+            status: study.statusLabelJa,
             external: false,
           });
         }

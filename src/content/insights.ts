@@ -94,6 +94,15 @@ export type Insight = {
   relatedArticles: string[];
 };
 
+/** カテゴリの画面表示名。内部の値（InsightCategory）は変えず、表示にだけ使う。 */
+export const insightCategoryLabels: Record<InsightCategory, string> = {
+  "SES Sales & Management": "SES営業・マネジメント",
+  "Recruitment & HR": "採用・人事",
+  "AI Workflow & Governance": "AI活用・品質管理",
+  "Automation & Knowledge": "自動化・ナレッジ管理",
+  "AI Education": "AI教育・研修",
+};
+
 /** 一覧ページの説明文 */
 export const insightsIntro = {
   eyebrow: "Insights",

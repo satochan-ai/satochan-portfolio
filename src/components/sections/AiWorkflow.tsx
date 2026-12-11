@@ -77,7 +77,7 @@ const skillTotal = skillBreakdown.reduce((sum, item) => sum + Number(item.value)
 
 const skillStats: SkillStat[] = [
   { value: String(skillTotal), label: "Claude Code Skills" },
-  { value: "12", label: "Categories" },
+  { value: "12", label: "分類" },
 ];
 
 /** 代表例として一部のみ表示。カテゴリ全12件は列挙しない。名称は台帳と一致させる。 */
@@ -225,7 +225,7 @@ export function ClaudeCodeSkills() {
 
             <div className="mt-5">
               <p className="font-mono text-xs uppercase tracking-wide text-inverse-fg/50">
-                Skill Examples
+                スキルの例
               </p>
               <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-inverse-fg/80">
                 {skillExamples.map((example) => (

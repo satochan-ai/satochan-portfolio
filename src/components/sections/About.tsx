@@ -11,7 +11,7 @@ export function About({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
     <Section
       titleAs={titleAs}
       id="about"
-      eyebrow="About"
+      eyebrow="自己紹介"
       title={
         <>
           SES営業・採用の経験を、
@@ -46,7 +46,7 @@ export function About({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
 
           <div>
             <h3 className="text-eyebrow font-medium uppercase text-muted">
-              Career
+              経歴
             </h3>
             <ul className="mt-5">
               {about.career.map((item, index) => (

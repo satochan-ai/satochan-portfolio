@@ -5,6 +5,7 @@ import { InsightList, type InsightListItem } from "@/components/insights/Insight
 import {
   getPublishedInsights,
   getVisibleInsights,
+  insightCategoryLabels,
   insightCategoryOrder,
   insightsIntro,
 } from "@/content/insights";
@@ -39,14 +40,15 @@ export default function InsightsPage() {
     slug: insight.slug,
     title: insight.title,
     category: insight.category,
+    categoryLabel: insightCategoryLabels[insight.category],
     summary: insight.summary,
     publishedAt: insight.publishedAt,
     publishedLabel: formatInsightDate(insight.publishedAt),
     isDraft: insight.status === "draft",
   }));
-  const categories = insightCategoryOrder.filter((category) =>
-    visible.some((insight) => insight.category === category),
-  );
+  const categories = insightCategoryOrder
+    .filter((category) => visible.some((insight) => insight.category === category))
+    .map((category) => ({ value: category, label: insightCategoryLabels[category] }));
 
   const siteUrl = getSiteUrl();
   const breadcrumbJsonLd = siteUrl

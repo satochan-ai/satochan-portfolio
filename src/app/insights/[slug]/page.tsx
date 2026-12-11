@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 
 import { InsightBlocks } from "@/components/insights/InsightBlocks";
 import { InsightDiagram } from "@/components/insights/InsightDiagram";
-import { getInsightStaticParams, getVisibleInsightBySlug, isPublishedInsight } from "@/content/insights";
+import {
+  getInsightStaticParams,
+  getVisibleInsightBySlug,
+  insightCategoryLabels,
+  isPublishedInsight,
+} from "@/content/insights";
 import { getSiteUrl, site } from "@/content/site";
 import {
   formatInsightDate,
@@ -120,7 +125,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
           </nav>
 
           <header className="mt-10">
-            <p className="font-mono text-xs text-accent">{insight.category}</p>
+            <p className="font-mono text-xs text-accent">{insightCategoryLabels[insight.category]}</p>
             <h1 id="insight-title" className="mt-4 text-h2 font-bold [text-wrap:balance] [word-break:auto-phrase]">
               {insight.title}
             </h1>
@@ -232,7 +237,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
                       href={`/insights/${related.slug}`}
                       className="flex h-full flex-col rounded-card border border-line bg-bg p-5 transition-colors hover:border-gold"
                     >
-                      <span className="font-mono text-xs text-accent">{related.category}</span>
+                      <span className="font-mono text-xs text-accent">{insightCategoryLabels[related.category]}</span>
                       <span className="mt-2 font-bold text-fg [word-break:auto-phrase]">{related.title}</span>
                     </Link>
                   </li>

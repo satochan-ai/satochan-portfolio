@@ -74,7 +74,7 @@ export function BusinessImpact() {
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         <p className="text-eyebrow font-medium uppercase text-accent">
-          Business Impact
+          営業実績
         </p>
         <h2 id="business-impact-title" className="mt-3 text-h3 font-bold">
           営業チームの立ち上げから、
@@ -125,7 +125,7 @@ export function BusinessImpactHighlights() {
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         <p className="text-eyebrow font-medium uppercase text-accent">
-          Business Impact
+          営業実績
         </p>
         <h2 id="business-impact-summary-title" className="mt-3 text-h3 font-bold">
           営業チームの立ち上げから、
