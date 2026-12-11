@@ -17,7 +17,7 @@ import {
 } from "@/content/services";
 import { getSiteUrl } from "@/content/site";
 
-const title = "営業・採用のAI活用・業務改善支援｜Portfolio";
+const title = "営業・採用のAI活用・業務改善支援｜ポートフォリオ";
 const description =
   "SES営業・採用の現場経験をもとに、AI活用、業務フロー整理、営業・採用業務の仕組み化、小規模な業務ツール試作について個人でのご相談・協業を受け付けています。";
 const siteUrl = getSiteUrl();
@@ -66,7 +66,7 @@ function ServiceList({
 
             <div className="mt-3.5">
               <span className="font-mono text-xs text-accent">成果物の例</span>
-              <p className="mt-1 text-xs leading-relaxed text-muted">成果物の例（範囲はご相談内容に応じて決めます）</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted">範囲はご相談内容に応じて決めます</p>
               <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-fg">
                 {service.deliverables.map((item) => (
                   <li key={item} className="[word-break:auto-phrase]">{item}</li>
@@ -115,7 +115,7 @@ export default function ServicesPage() {
     <>
       <section aria-labelledby="services-title" className="border-t border-line/70 bg-bg py-20 sm:py-28">
         <div className="mx-auto w-full max-w-page px-5 sm:px-8">
-          <p className="text-eyebrow font-medium uppercase text-accent">Services / Consultation</p>
+          <p className="text-eyebrow font-medium uppercase text-accent">サービス／相談</p>
           <h1 id="services-title" className="mt-5 max-w-[19ch] text-display font-bold [text-wrap:balance] [word-break:auto-phrase]">
             現場業務の整理から、<br />AI活用・仕組み化・小さな実装まで。
           </h1>
@@ -163,7 +163,7 @@ export default function ServicesPage() {
 
       <Section
         id="use-cases"
-        eyebrow="Use Case"
+        eyebrow="活用事例"
         title="業務のこんな場面から、改善できます。"
         lead="「AIを導入したい」から考えるのではなく、日々の業務で手間や属人化が起きている場面から整理します。"
       >
@@ -192,7 +192,7 @@ export default function ServicesPage() {
 
       <Section
         id="service-process"
-        eyebrow="Process"
+        eyebrow="進め方"
         title="進め方"
         note="お客様との仕事の進め方です。"
         lead="いきなりツールを作るのではなく、現場の状況を整理するところから始めます。"

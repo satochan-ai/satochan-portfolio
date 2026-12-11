@@ -72,7 +72,7 @@ export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
           {availableChannels.length > 0 && (
             <div className="rounded-card border border-inverse-fg/15 p-7">
               <h3 className="text-eyebrow font-medium uppercase text-gold">
-                Works / Code
+                制作物／コード
               </h3>
               <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-4">
                 {availableChannels.map((channel) => (

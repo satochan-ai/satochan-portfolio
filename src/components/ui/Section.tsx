@@ -21,6 +21,8 @@ type SectionProps = {
   eyebrowVariant?: "default" | "code";
   /** ページの最初のセクションでは h1 にする。既定は h2。 */
   titleAs?: "h1" | "h2";
+  /** 上の余白と見出し下の余白を詰める。最初の内容を早く見せたいセクションで使う。 */
+  compactTop?: boolean;
   children: ReactNode;
 };
 
@@ -34,13 +36,16 @@ export function Section({
   tone = "default",
   eyebrowVariant = "default",
   titleAs: Title = "h2",
+  compactTop = false,
   children,
 }: SectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={title ? `${id}-title` : undefined}
-      className={`${toneClass[tone]} border-t border-line/70 py-20 sm:py-28`}
+      className={`${toneClass[tone]} border-t border-line/70 ${
+        compactTop ? "pb-20 pt-4 sm:pb-28" : "py-20 sm:py-28"
+      }`}
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         {(eyebrow || title || lead) && (
@@ -85,7 +90,7 @@ export function Section({
             )}
           </header>
         )}
-        <div className={eyebrow || title || lead ? "mt-12 sm:mt-16" : ""}>
+        <div className={eyebrow || title || lead ? (compactTop ? "mt-4" : "mt-12 sm:mt-16") : ""}>
           {children}
         </div>
       </div>

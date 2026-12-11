@@ -207,7 +207,7 @@ function WorkCard({
                   href={`${caseBase}${work.caseStudyHref}`}
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
                 >
-                  {work.caseStudyLabel ?? "Case Study を見る"}
+                  {work.caseStudyLabel ?? "事例を見る"}
                   <span className="sr-only">（{work.title}）</span>
                   <span aria-hidden className="work-card-arrow">&rarr;</span>
                 </a>
@@ -255,7 +255,7 @@ function CaseWorkCard({ work }: { work: Work }) {
 
         <div className="flex flex-col p-6 sm:p-7 lg:p-10">
           <p className="font-mono text-sm font-medium tracking-[0.14em] text-accent">
-            CASE {work.caseNo}
+            事例 {work.caseNo}
           </p>
 
           {work.category && (
@@ -323,7 +323,7 @@ function CaseWorkCard({ work }: { work: Work }) {
                     href={work.caseStudyHref}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
                   >
-                    {work.caseStudyLabel ?? "Case Study を見る"}
+                    {work.caseStudyLabel ?? "事例を見る"}
                     <span className="sr-only">（{work.title}）</span>
                     <span aria-hidden className="work-card-arrow">&rarr;</span>
                   </a>
@@ -345,7 +345,7 @@ function PublicTools() {
   return (
     <div data-work-group className="mt-14 border-t border-line pt-10 sm:mt-16">
       <h3 className="font-mono text-eyebrow font-medium uppercase text-accent">
-        {"// Public Tools"}
+        公開ツール
       </h3>
       <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted [word-break:auto-phrase]">
         営業・採用・AI活用の現場課題をもとに制作した、小規模な診断・チェックツールです。ブラウザ上で動作し、入力内容を外部へ送信しません。
@@ -422,6 +422,7 @@ export function CaseWorks() {
         eyebrow="事例"
         eyebrowVariant="code"
         title="制作実績"
+        compactTop
       >
         <StaggerList as="ol" className="space-y-8">
           {getCaseWorks().map((work) => (

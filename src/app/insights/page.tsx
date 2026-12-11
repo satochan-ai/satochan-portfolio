@@ -12,7 +12,7 @@ import {
 import { getSiteUrl, site } from "@/content/site";
 import { formatInsightDate, toJsonLd } from "@/lib/insights";
 
-const title = "Insights（実務から考えたこと）｜Portfolio";
+const title = "Insights（実務から考えたこと）｜ポートフォリオ";
 const description = insightsIntro.description;
 
 export function generateMetadata(): Metadata {

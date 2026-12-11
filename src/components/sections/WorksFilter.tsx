@@ -56,7 +56,7 @@ export function WorksFilter({
         <style>{`#${SCOPE_ID} [data-work-categories]:not(${match}), #${SCOPE_ID} [data-work-group]:not(:has(${match})) { display: none; }`}</style>
       )}
 
-      <div className="border-t border-line/70 bg-bg py-5">
+      <div className="border-t border-line/70 bg-bg py-2.5">
         <div className="mx-auto w-full max-w-page px-5 sm:px-8">
           <div role="group" aria-label="制作物を分類で絞り込む" className="flex flex-wrap gap-2">
             {[{ value: ALL, label: "すべて" }, ...options].map((option) => {
