@@ -36,9 +36,9 @@ export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-10">
         <div className="space-y-6">
           <div className="rounded-card border border-inverse-fg/15 p-7">
-            <h3 className="text-h3 font-bold text-inverse-fg">
+            <h2 className="text-h3 font-bold text-inverse-fg">
               ご相談いただける内容
-            </h3>
+            </h2>
             <ul className="mt-5 space-y-2.5 text-sm text-inverse-fg/75">
               {contactTopics.map((topic) => (
                 <li key={topic} className="flex gap-2.5">
@@ -53,7 +53,7 @@ export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
           </div>
 
           <div className="rounded-card border border-inverse-fg/15 p-7">
-            <h3 className="text-h3 font-bold text-inverse-fg">進め方</h3>
+            <h2 className="text-h3 font-bold text-inverse-fg">進め方</h2>
             <p className="mt-4 text-sm leading-relaxed text-inverse-fg/70">
               現状のヒアリングから始めます。いきなりツールを作る前に、どこに手間がかかっているのか、AIに任せる工程と人が判断する工程をどう分けるのかを整理するところからご一緒します。
             </p>
@@ -63,13 +63,13 @@ export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
             aria-labelledby="contact-flow-title"
             className="rounded-card border border-inverse-fg/15 p-7"
           >
-            <h3 id="contact-flow-title" className="text-h3 font-bold text-inverse-fg">
+            <h2 id="contact-flow-title" className="text-h3 font-bold text-inverse-fg">
               問い合わせ後の流れ
-            </h3>
+            </h2>
             <ol className="mt-4 list-decimal space-y-4 pl-5 text-sm marker:font-mono marker:text-gold">
               {contactSteps.map(({ title, description }) => (
                 <li key={title} className="pl-1">
-                  <h4 className="font-medium text-inverse-fg">{title}</h4>
+                  <h3 className="font-medium text-inverse-fg">{title}</h3>
                   <p className="mt-1 leading-relaxed text-inverse-fg/70">
                     {description}
                   </p>
@@ -80,9 +80,9 @@ export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
 
           {availableChannels.length > 0 && (
             <div className="rounded-card border border-inverse-fg/15 p-7">
-              <h3 className="text-eyebrow font-medium uppercase text-gold">
+              <h2 className="text-eyebrow font-medium uppercase text-gold">
                 制作物／コード
-              </h3>
+              </h2>
               <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-4">
                 {availableChannels.map((channel) => (
                   <li key={channel.label}>
@@ -108,9 +108,9 @@ export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
 
         <div className="space-y-6">
           <div className="rounded-card border border-inverse-fg/15 p-7">
-            <h3 className="text-h3 font-bold text-inverse-fg">
+            <h2 className="text-h3 font-bold text-inverse-fg">
               初回30分のご相談は無料
-            </h3>
+            </h2>
             <p className="mt-4 text-sm leading-relaxed text-inverse-fg/70">
               調査・資料作成・ツール制作などの実作業は有料です。事前に内容とお見積もりをご提示し、合意いただいてから開始します。
             </p>

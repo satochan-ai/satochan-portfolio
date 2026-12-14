@@ -4,6 +4,7 @@ import { Inter, Noto_Sans_JP } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { getSiteUrl, site } from "@/content/site";
+import { sharedOpenGraph, sharedTwitter } from "@/lib/social-metadata";
 
 import "./globals.css";
 
@@ -38,15 +39,13 @@ export const metadata: Metadata = {
   applicationName: site.name,
   robots: { index: true, follow: true },
   openGraph: {
-    type: "website",
-    locale: "ja_JP",
-    siteName: site.name,
+    ...sharedOpenGraph,
     title,
     description,
     ...(siteUrl ? { url: siteUrl } : {}),
   },
   twitter: {
-    card: "summary_large_image",
+    ...sharedTwitter,
     title,
     description,
   },

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 
 import { About } from "@/components/sections/About";
 import { ClaudeCodeSkills } from "@/components/sections/AiWorkflow";
@@ -8,6 +8,7 @@ import { BusinessImpact } from "@/components/sections/Proof";
 import { Speaking } from "@/components/sections/Speaking";
 import { Technology } from "@/components/sections/Technology";
 import { getSiteUrl } from "@/content/site";
+import { socialMetadata } from "@/lib/social-metadata";
 
 // URL は /profile のまま、ページの見出しを「プロフィール」にする。
 const title = "プロフィール｜ポートフォリオ";
@@ -16,13 +17,14 @@ const description =
   "これまでの中心的な経験、最近取り組み始めた業務、個人での活動を分けて紹介します。";
 const siteUrl = getSiteUrl();
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  ...(siteUrl ? { alternates: { canonical: "/profile" } } : {}),
-  openGraph: { title, description },
-  twitter: { title, description },
-};
+export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+  return {
+    title: { absolute: title },
+    description,
+    ...(siteUrl ? { alternates: { canonical: "/profile" } } : {}),
+    ...(await socialMetadata(parent, { title, description, path: "/profile" })),
+  };
+}
 
 export default function ProfilePage() {
   return (

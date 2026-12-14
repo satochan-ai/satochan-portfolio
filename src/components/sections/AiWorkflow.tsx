@@ -159,12 +159,12 @@ export function AiWorkflow() {
         <p className="font-mono text-eyebrow font-medium uppercase text-gold">
           品質管理の実践例
         </p>
-        <h3
+        <p
           id="quality-check-title"
           className="mt-3 text-h3 font-bold text-inverse-fg [word-break:auto-phrase]"
         >
           {qualityCheckCase.title}
-        </h3>
+        </p>
         <p className="mt-3 text-sm font-medium leading-relaxed text-inverse-fg/90">
           品質管理の具体的な実践です。
         </p>

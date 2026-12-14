@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 
 import { CaseStudy } from "@/components/sections/CaseStudy";
@@ -6,6 +6,7 @@ import { CaseWorks, WorksList } from "@/components/sections/SelectedWorks";
 import { WorksFilter } from "@/components/sections/WorksFilter";
 import { caseStudies } from "@/content/caseStudies";
 import { getSiteUrl } from "@/content/site";
+import { socialMetadata } from "@/lib/social-metadata";
 import { publicTools, workFilters, works } from "@/content/works";
 
 const title = "制作物・取り組み事例｜ポートフォリオ";
@@ -20,13 +21,14 @@ const filterOptions = workFilters.map((filter) => ({
   count: filterTargets.filter((item) => item.filters.includes(filter.value)).length,
 }));
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  ...(siteUrl ? { alternates: { canonical: "/works" } } : {}),
-  openGraph: { title, description },
-  twitter: { title, description },
-};
+export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+  return {
+    title: { absolute: title },
+    description,
+    ...(siteUrl ? { alternates: { canonical: "/works" } } : {}),
+    ...(await socialMetadata(parent, { title, description, path: "/works" })),
+  };
+}
 
 export default function WorksPage() {
   return (
