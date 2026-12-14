@@ -24,6 +24,15 @@ export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
       lead="採用、営業・業務改善、AI活用、Web・業務ツール制作についてのご相談を受け付けています。課題がまだ整理できていない段階でも構いません。"
       tone="dark"
     >
+      <div className="-mt-4 mb-8 sm:-mt-8 sm:mb-10">
+        <a
+          href="#contact-form"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-on-dark px-6 py-3 text-sm font-medium text-fg transition-colors hover:bg-inverse-fg focus-visible:outline-accent-on-dark"
+        >
+          フォームへ進む
+        </a>
+      </div>
+
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-10">
         <div className="space-y-6">
           <div className="rounded-card border border-inverse-fg/15 p-7">

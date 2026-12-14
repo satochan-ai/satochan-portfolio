@@ -124,10 +124,10 @@ export function ContactForm() {
     );
   };
 
-  const inputClass = "min-h-11 w-full rounded-md border border-line bg-bg px-3 py-2.5 text-sm text-fg outline-none transition-colors placeholder:text-muted/70 focus:border-accent";
+  const inputClass = "min-h-11 w-full rounded-md border border-muted bg-bg px-3 py-2.5 text-sm text-fg outline-none transition-colors placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent";
 
   return (
-    <form ref={formRef} noValidate onSubmit={submit} className="rounded-card bg-inverse-fg p-6 text-fg sm:p-7">
+    <form id="contact-form" ref={formRef} noValidate onSubmit={submit} className="rounded-card bg-inverse-fg p-6 text-fg sm:p-7">
       <h3 className="text-h3 font-bold">お問い合わせ</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         内容を確認のうえ、原則3営業日以内に返信します。
