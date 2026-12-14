@@ -10,10 +10,21 @@ import {
 } from "@/components/sections/HomeSummary";
 import { ProfileVideo } from "@/components/sections/ProfileVideo";
 import { BusinessImpactHighlights, Proof } from "@/components/sections/Proof";
+import { getSiteUrl, site } from "@/content/site";
+import { toJsonLd } from "@/lib/insights";
 
 export default function Home() {
+  // 本番URLが解決できないときは出力しない（架空URLを作らない）
+  const siteUrl = getSiteUrl();
+  const websiteJsonLd = siteUrl
+    ? { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: `${siteUrl}/`, inLanguage: "ja" }
+    : null;
+
   return (
     <>
+      {websiteJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(websiteJsonLd) }} />
+      )}
       {/*
         構成順：ヒーロー → サービス概要 → 実績ハイライト → Insights → プロフィール（要約）→ 相談の流れ → CTA
         - ヒーロー：Hero / HeroBadges

@@ -53,7 +53,7 @@ export async function generateMetadata(
         ...(insight.publishedAt ? { publishedTime: insight.publishedAt } : {}),
         ...(insight.updatedAt ? { modifiedTime: insight.updatedAt } : {}),
         authors: [insight.author],
-        section: insight.category,
+        section: insightCategoryLabels[insight.category],
       },
     })),
   };
@@ -81,10 +81,11 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
     headline: insight.title,
     description: insight.description,
     inLanguage: "ja",
-    articleSection: insight.category,
+    articleSection: insightCategoryLabels[insight.category],
     author: { "@type": "Person", name: insight.author },
     ...(insight.publishedAt ? { datePublished: insight.publishedAt } : {}),
     ...(insight.updatedAt ? { dateModified: insight.updatedAt } : {}),
+    ...(siteUrl ? { image: `${siteUrl}/opengraph-image.png` } : {}),
     ...(siteUrl && published ? { url: `${siteUrl}${path}`, mainEntityOfPage: `${siteUrl}${path}` } : {}),
   };
   const breadcrumbJsonLd = siteUrl
