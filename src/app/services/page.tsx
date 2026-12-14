@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 
 import { AiWorkflow } from "@/components/sections/AiWorkflow";
@@ -16,28 +16,28 @@ import {
   type Service,
 } from "@/content/services";
 import { getSiteUrl } from "@/content/site";
+import { socialMetadata } from "@/lib/social-metadata";
 
 const title = "営業・採用のAI活用・業務改善支援｜ポートフォリオ";
 const description =
   "SES営業・採用の現場経験をもとに、AI活用、業務フロー整理、営業・採用業務の仕組み化、小規模な業務ツール試作について個人でのご相談・協業を受け付けています。";
 const siteUrl = getSiteUrl();
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  ...(siteUrl ? { alternates: { canonical: "/services" } } : {}),
-  openGraph: { title, description },
-  twitter: { title, description },
-};
+export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+  return {
+    title: { absolute: title },
+    description,
+    ...(siteUrl ? { alternates: { canonical: "/services" } } : {}),
+    ...(await socialMetadata(parent, { title, description, path: "/services" })),
+  };
+}
 
 /** サービスの一覧。アンカー（#service-XX）は services.ts の no を使い、画面の番号は表示順から作る。 */
 function ServiceList({
   services,
-  headingAs: Heading = "h2",
   numbered = false,
 }: {
   services: Service[];
-  headingAs?: "h2" | "h3";
   numbered?: boolean;
 }) {
   const columns = numbered
@@ -51,7 +51,7 @@ function ServiceList({
         <li key={service.no} id={`service-${service.no}`} className={`scroll-mt-24 grid gap-5 border-b border-line py-8 lg:gap-8 ${columns}`}>
           {numbered && <span className="font-mono text-sm text-accent">{formatServiceNumber(index)}</span>}
           <div>
-            <Heading className="text-h3 font-bold [word-break:auto-phrase]">{service.title}</Heading>
+            <h3 className="text-h3 font-bold [word-break:auto-phrase]">{service.title}</h3>
             <p className="mt-3 text-sm font-medium leading-relaxed text-fg">{service.problem}</p>
           </div>
           <div>
@@ -136,7 +136,7 @@ export default function ServicesPage() {
         <ServiceList services={featuredServices} numbered />
 
         <div className="mt-10 border-l-2 border-accent pl-5">
-          <h2 className="text-h3 font-bold">研修・勉強会のご相談にも対応しています。</h2>
+          <h3 className="text-h3 font-bold">研修・勉強会のご相談にも対応しています。</h3>
           <p className="mt-3 text-sm leading-relaxed text-muted">SES営業、生成AI活用、業務でのAI利用をテーマに、実務で使える形で共有します。</p>
           <Link href="/profile#speaking" className="mt-4 inline-flex text-sm font-medium text-accent hover:text-accent-hover hover:underline">
             登壇実績を見る →
@@ -157,7 +157,7 @@ export default function ServicesPage() {
           <p className="mt-3 text-xs leading-relaxed text-muted">{otherConsultation.note}</p>
         </div>
         <div className="mt-10">
-          <ServiceList services={otherServices} headingAs="h3" />
+          <ServiceList services={otherServices} />
         </div>
       </Section>
 
@@ -201,7 +201,7 @@ export default function ServicesPage() {
           {supportProcess.map((step, index) => (
             <li key={step} className="border-t border-line pt-4">
               <span className="font-mono text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
-              <h2 className="mt-3 text-h3 font-bold">{step}</h2>
+              <h3 className="mt-3 text-h3 font-bold">{step}</h3>
             </li>
           ))}
         </ol>

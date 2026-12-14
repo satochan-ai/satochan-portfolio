@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 
 import { InsightList, type InsightListItem } from "@/components/insights/InsightList";
@@ -11,11 +11,12 @@ import {
 } from "@/content/insights";
 import { getSiteUrl, site } from "@/content/site";
 import { formatInsightDate, toJsonLd } from "@/lib/insights";
+import { socialMetadata } from "@/lib/social-metadata";
 
 const title = "Insights（実務から考えたこと）｜ポートフォリオ";
 const description = insightsIntro.description;
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   // 公開済みの記事がない間（Preview で下書きだけを表示している間）は、検索エンジンに登録させない。
   const hasPublished = getPublishedInsights().length > 0;
@@ -25,8 +26,7 @@ export function generateMetadata(): Metadata {
     // canonical は公開済みの記事があるときだけ。ない間はルートの canonical（"/"）を引き継がないよう null にする。
     alternates: { canonical: siteUrl && hasPublished ? "/insights" : null },
     ...(hasPublished ? {} : { robots: { index: false, follow: false } }),
-    openGraph: { title, description, ...(siteUrl && hasPublished ? { url: `${siteUrl}/insights` } : {}) },
-    twitter: { title, description },
+    ...(await socialMetadata(parent, { title, description, path: hasPublished ? "/insights" : undefined })),
   };
 }
 

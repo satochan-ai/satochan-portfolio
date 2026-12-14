@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -17,6 +17,7 @@ import {
   resolveRelatedLinks,
   toJsonLd,
 } from "@/lib/insights";
+import { socialMetadata } from "@/lib/social-metadata";
 
 // generateStaticParams に含まれない slug（存在しない記事・本番での下書き）は 404 にする。
 export const dynamicParams = false;
@@ -25,7 +26,10 @@ export function generateStaticParams() {
   return getInsightStaticParams();
 }
 
-export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/insights/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const insight = getVisibleInsightBySlug(slug);
   if (!insight) return {};
@@ -41,17 +45,17 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
     // ルートの canonical（"/"）を引き継がないよう、下書きでは null にする。
     alternates: { canonical: siteUrl && published ? path : null },
     ...(published ? {} : { robots: { index: false, follow: false } }),
-    openGraph: {
-      type: "article",
+    ...(await socialMetadata(parent, {
       title: insight.seoTitle,
       description: insight.description,
-      ...(siteUrl && published ? { url: `${siteUrl}${path}` } : {}),
-      ...(insight.publishedAt ? { publishedTime: insight.publishedAt } : {}),
-      ...(insight.updatedAt ? { modifiedTime: insight.updatedAt } : {}),
-      authors: [insight.author],
-      section: insight.category,
-    },
-    twitter: { title: insight.seoTitle, description: insight.description },
+      path: published ? path : undefined,
+      article: {
+        ...(insight.publishedAt ? { publishedTime: insight.publishedAt } : {}),
+        ...(insight.updatedAt ? { modifiedTime: insight.updatedAt } : {}),
+        authors: [insight.author],
+        section: insight.category,
+      },
+    })),
   };
 }
 
