@@ -12,9 +12,9 @@ import { socialMetadata } from "@/lib/social-metadata";
 
 // URL は /profile のまま、ページの見出しを「プロフィール」にする。
 const title = "プロフィール｜ポートフォリオ";
-// 説明文は About セクションの導入文を流用する（新しい文言は作らない）。
+// 検索結果や共有カードで経験の中身がわかる説明文。ページ本文（About の導入文）とは別の文。
 const description =
-  "これまでの中心的な経験、最近取り組み始めた業務、個人での活動を分けて紹介します。";
+  "SES営業16年・採用約10年の現場経験をもとに、営業組織づくりとAI活用による業務改善に取り組んでいます。経歴・実績・登壇記録の紹介です。";
 const siteUrl = getSiteUrl();
 
 export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
