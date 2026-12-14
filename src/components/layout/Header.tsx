@@ -55,12 +55,13 @@ export function Header() {
         </nav>
       </div>
       <nav aria-label="サイト（モバイル）" className="overflow-x-auto border-t border-line/70 lg:hidden">
-        <ul className="flex w-max min-w-full items-center gap-1 px-5 sm:px-8">
+        {/* 640px 未満は全項目を画面幅に収める（文字は幅に応じて 12〜14px） */}
+        <ul className="flex w-full items-center px-2 sm:w-max sm:min-w-full sm:gap-1 sm:px-8">
           {navItems.map((item) => (
-            <li key={item.href}>
+            <li key={item.href} className="flex-auto sm:flex-none">
               <Link
                 href={item.href}
-                className="block whitespace-nowrap rounded-md px-3 py-3 text-sm text-muted decoration-gold decoration-2 underline-offset-[6px] transition-colors hover:text-fg hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                className="block whitespace-nowrap rounded-md px-1 py-3 text-center text-[clamp(0.75rem,3.7vw,0.875rem)] leading-5 text-muted sm:px-3 sm:text-smdecoration-gold decoration-2 underline-offset-[6px] transition-colors hover:text-fg hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
               >
                 {item.label}
               </Link>
