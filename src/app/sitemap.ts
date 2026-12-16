@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 const pageUpdatedAt = {
   home: "2026-12-12",
   services: "2026-12-12",
-  works: "2026-12-12",
+  works: "2026-12-16",
   profile: "2026-12-15",
   contact: "2026-12-14",
 };

@@ -326,6 +326,55 @@ export const works: Work[] = [
     aiUsage:
       "公式発表の本文を自分で貼り付け、Claude Code・Codexで試合データの形に整理。日付・HOME/AWAY・スコア・選手名は公式情報と照合し、テスト・型チェック・ビルドを通してから更新しています。",
   },
+  {
+    slug: "sample-hoshimado",
+    filters: ["prototype"],
+    title: "珈琲と焼き菓子 ほしまど",
+    category: "架空店舗の制作見本",
+    statusLabel: "制作見本",
+    statusLabelJa: "制作見本",
+    statusKind: "development",
+    summary:
+      "架空の純喫茶を題材にした店舗サイトの制作見本です。「朝8時、窓辺の席で焼きたてを。」という場面から入り、営業時間・席数・メニューと価格を早い段階で示して、初めての方が来店を想像できる構成にしています。メニューと時間帯のタブ切替、動きを止めるボタン、送信されない予約フォームまで含めています。",
+    highlights: [],
+    stack: [],
+    image: "/images/works/sample-hoshimado-202612.webp",
+    imageAlt: "珈琲と焼き菓子 ほしまどのトップ画面。架空の店舗の制作見本。",
+    href:
+      "https://muse.ai/s/jia-bei-toshao-kiguo-zi-90854fca-axd6zxhxk2r2ao/txsPArCo5GHNrL1mA56LX1ZXH8AThuUYm8aNt6dfQQo",
+  },
+  {
+    slug: "sample-tomoshibi",
+    filters: ["prototype"],
+    title: "炉端 灯火",
+    category: "架空店舗の制作見本",
+    statusLabel: "制作見本",
+    statusLabelJa: "制作見本",
+    statusKind: "development",
+    summary:
+      "架空の居酒屋を題材にした店舗サイトの制作見本です。本日の入荷、お品書きのタブ切替、今宵の一皿、こだわり、営業案内、予約フォームまで、来店前の不安を減らす順序で構成しています。店名・住所・料金はすべて見本です。",
+    highlights: [],
+    stack: [],
+    image: "/images/works/sample-tomoshibi-202612.webp",
+    imageAlt: "炉端 灯火のトップ画面。架空の店舗の制作見本。",
+  },
+  {
+    slug: "sample-northlight-digital",
+    filters: ["prototype"],
+    title: "株式会社ノースライト・デジタル",
+    category: "架空IT会社のサービスページ／制作見本",
+    statusLabel: "制作見本",
+    statusLabelJa: "制作見本",
+    statusKind: "development",
+    summary:
+      "架空のIT会社を題材にしたサービスページの制作見本です。AIコンサルティング、SES、受託開発、SaaSの4事業をタブで切り替え、対象・提供内容・進め方・料金目安まで1ページで比較できる構成にしています。実績数字・料金・導入事例はすべて架空の例であることを明記しています。",
+    highlights: [],
+    stack: [],
+    image: "/images/works/sample-northlight-digital-202612.webp",
+    imageAlt: "株式会社ノースライト・デジタルのトップ画面。架空の会社の制作見本。",
+    href:
+      "https://muse.ai/s/jia-kong-ithui-she-sabisupezi-xmz6zxs1xypuxnxm/dNZzNX25PxsnKCpAc-8itR8HSD5pC7vGQim4vJqOK08",
+  },
 ];
 
 export type PublicTool = {
