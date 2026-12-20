@@ -5,23 +5,30 @@ import type { CSSProperties, ReactNode } from "react";
 import { getCaseWorks } from "@/components/sections/SelectedWorks";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { homePricing, homeProblems, homeSampleSlugs, homeStrengths } from "@/content/home";
-import { hasVisibleInsights, insightsNavItem } from "@/content/insights";
+import {
+  homePricing,
+  homeProblems,
+  homeProcessBadges,
+  homeProcessIcons,
+  homeSampleSlugs,
+  homeStrengths,
+} from "@/content/home";
+import { hasVisibleInsights, insightsIntro, insightsNavItem } from "@/content/insights";
 import { serviceFaq } from "@/content/services";
 import {
   businessImpactMetrics,
+  businessProfile,
   contactSteps,
   coreValues,
-  proofPoints,
   proofRegistrations,
 } from "@/content/site";
 import { works } from "@/content/works";
 
-import { CountUp } from "./CountUp";
+import { LpIcon, type LpIconName } from "./LpIcon";
 
 /**
- * トップページ（LP）の各セクション。文言は content 配下のデータから取り、ここで新しい事実は作らない。
- * 見出し・導入文は、既存のトップ・/services で使っている文言を流用している。
+ * トップページ（LP）の各セクション。「見出し＋1行＋絵」を基本にし、詳しい説明はリンク先のページへ案内する。
+ * 文言は content 配下のデータから取り、ここで新しい事実は作らない。
  */
 
 type Tone = "white" | "surface" | "dark";
@@ -42,14 +49,18 @@ function LpSection({
   tone,
   eyebrow,
   title,
-  lead,
+  line,
+  more,
   children,
 }: {
   id: string;
   tone: Tone;
   eyebrow: string;
   title: ReactNode;
-  lead?: string;
+  /** 見出しの下の1行。 */
+  line?: ReactNode;
+  /** 詳しい説明への案内（見出しの右に置く）。 */
+  more?: { href: string; label: string };
   children: ReactNode;
 }) {
   const dark = tone === "dark";
@@ -57,217 +68,219 @@ function LpSection({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`${toneClass[tone]} scroll-mt-16 border-t border-line/70 py-24 sm:py-32`}
+      className={`${toneClass[tone]} scroll-mt-16 border-t border-line/70 py-28 sm:py-40`}
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
-        <header data-lp-reveal className="max-w-prose">
-          <p className={`text-eyebrow font-medium uppercase ${dark ? "text-gold" : "text-accent"}`}>{eyebrow}</p>
-          <h2 id={`${id}-title`} className="mt-4 text-h2 font-bold [word-break:auto-phrase]">
-            {title}
-          </h2>
-          {lead && (
-            <p className={`mt-5 text-base leading-relaxed sm:text-lg ${dark ? "text-inverse-fg/75" : "text-muted"}`}>
-              {lead}
-            </p>
+        <header data-lp-reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-prose">
+            <p className={`text-eyebrow font-medium uppercase ${dark ? "text-gold" : "text-accent"}`}>{eyebrow}</p>
+            <h2 id={`${id}-title`} className="mt-4 text-h2 font-bold [word-break:auto-phrase]">
+              {title}
+            </h2>
+            {line && (
+              <p className={`mt-4 text-base sm:text-lg ${dark ? "text-inverse-fg/75" : "text-muted"}`}>{line}</p>
+            )}
+          </div>
+          {more && (
+            <Link
+              href={more.href}
+              className={`inline-flex shrink-0 items-center gap-1.5 text-sm font-bold hover:underline ${
+                dark ? "text-accent-on-dark" : "text-accent"
+              }`}
+            >
+              {more.label} <span aria-hidden>&rarr;</span>
+            </Link>
           )}
         </header>
-        <div className="mt-12 sm:mt-16">{children}</div>
+        <div className="mt-14 sm:mt-20">{children}</div>
       </div>
     </section>
   );
 }
 
-/** 2. 困りごと */
+/** アイコンを丸い面に置く（装飾） */
+function IconBadge({ name, tone = "light" }: { name: LpIconName; tone?: "light" | "dark" }) {
+  return (
+    <span
+      aria-hidden
+      className={`flex size-12 shrink-0 items-center justify-center rounded-full ${
+        tone === "dark" ? "bg-inverse-fg/10 text-accent-on-dark" : "bg-accent-soft text-accent"
+      }`}
+    >
+      <LpIcon name={name} />
+    </span>
+  );
+}
+
+/** 2. 困りごと：短い一言のカード */
 export function HomeProblems() {
   return (
-    <LpSection id="problems" tone="white" eyebrow="お悩み" title="こんな困りごとはありませんか？">
+    <LpSection id="problems" tone="surface" eyebrow="お悩み" title="こんな困りごとはありませんか？">
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {homeProblems.map((problem, index) => (
           <li key={problem.text} data-lp-reveal style={delay(index)}>
-            <div className="lp-card flex h-full flex-col gap-3 border border-line bg-surface p-6">
-              <span className="self-start rounded-full bg-accent-soft px-3 py-1 text-xs font-bold text-accent">
-                {problem.tag}
-              </span>
-              <p className="text-base font-bold leading-relaxed text-fg [word-break:auto-phrase]">{problem.text}</p>
+            <div className="lp-card flex h-full items-center gap-5 border border-line bg-bg px-6 py-7">
+              <IconBadge name={problem.icon} />
+              <p className="min-w-0 text-base font-bold leading-snug text-fg [word-break:auto-phrase]">{problem.text}</p>
             </div>
           </li>
         ))}
       </ul>
-      {/* 出典：旧トップ「ご相談いただけるサービス」の導入文 */}
-      <p data-lp-reveal className="mt-12 flex items-center gap-3 text-base font-bold text-fg sm:text-lg">
-        <span aria-hidden className="h-px w-10 shrink-0 bg-gold" />
-        <span className="[word-break:auto-phrase]">
-          まず今の業務の進め方を伺い、そのうえで何から手を付けるかを一緒に決めます。
-        </span>
-      </p>
+      <div data-lp-reveal className="mt-14 flex justify-center">
+        <a href="#services" className="lp-cta inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-sm font-bold text-inverse-fg">
+          できることを見る <span aria-hidden>&darr;</span>
+        </a>
+      </div>
     </LpSection>
   );
 }
 
-/** 4. 強み（数字の実績・経験領域・営業実績を含む） */
+/** 4. 強み：記号と短い見出し、営業実績の数字、経験領域への導線 */
 export function HomeStrengths() {
-  const footnotes = proofPoints.filter((point) => point.footnote);
   const impactHighlights = businessImpactMetrics.filter((metric) =>
     ["営業立ち上げ", "打ち合わせ創出"].includes(metric.label),
   );
 
   return (
-    <LpSection id="strengths" tone="dark" eyebrow="強み" title="現場の経験を、仕組みと制作につなげます。">
-      {/* 数字の実績（正本：site.ts proofPoints） */}
-      <dl className="grid grid-cols-1 divide-y divide-inverse-fg/15 border-y border-inverse-fg/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {proofPoints.map((point, index) => (
-          <div key={point.label} data-lp-reveal style={delay(index)} className="flex min-w-0 flex-col py-7 sm:px-8 sm:py-10 sm:first:pl-0">
-            <dt className="mt-3 text-sm font-medium text-inverse-fg">{point.label}</dt>
-            <dd className="order-first text-[clamp(2.75rem,6vw,4.25rem)] font-bold leading-none tracking-tight text-accent-on-dark">
-              <CountUp value={point.value} />
-              {point.unit && (
-                <span className="ml-0.5 align-super text-[0.45em] font-semibold text-inverse-fg/75">{point.unit}</span>
-              )}
-              {point.footnote && (
-                <a
-                  href="#proof-note"
-                  aria-label={`※${footnotes.indexOf(point) + 1} の注記へ`}
-                  className="ml-1 align-super text-[0.3em] font-medium text-inverse-fg/75 hover:text-inverse-fg"
-                >
-                  ※{footnotes.indexOf(point) + 1}
-                </a>
-              )}
-            </dd>
-            {point.note && <dd className="mt-2 text-xs leading-relaxed text-inverse-fg/75">{point.note}</dd>}
-          </div>
-        ))}
-      </dl>
-      <ul className="mt-6 space-y-1">
-        {proofRegistrations.map((item) => (
-          <li key={item} className="flex gap-2 text-sm font-medium text-inverse-fg">
-            <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" />
-            {item}
+    <LpSection
+      id="strengths"
+      tone="dark"
+      eyebrow="強み"
+      title="現場の経験を、仕組みと制作につなげます。"
+      more={{ href: "/profile", label: "経歴を見る" }}
+    >
+      <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {homeStrengths.map((strength, index) => (
+          <li key={strength.title} data-lp-reveal style={delay(index)}>
+            <div className="lp-card flex h-full flex-col gap-5 border border-inverse-fg/15 bg-inverse-fg/[0.04] p-5 sm:p-7">
+              <IconBadge name={strength.icon} tone="dark" />
+              <p className="text-sm font-bold leading-snug text-inverse-fg sm:text-base [word-break:auto-phrase]">
+                {strength.title}
+              </p>
+            </div>
           </li>
         ))}
       </ul>
-      {footnotes.length > 0 && (
-        <ul id="proof-note" className="mt-3 scroll-mt-24 space-y-1">
-          {footnotes.map((point) => (
-            <li key={point.label} className="text-xs leading-relaxed text-inverse-fg/75">
-              ※{footnotes.indexOf(point) + 1} {point.footnote}
+
+      <div className="mt-16 grid gap-10 border-t border-inverse-fg/15 pt-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+        {/* 営業実績（数字）。出典：site.ts businessImpactMetrics */}
+        <dl data-lp-reveal className="grid gap-6 sm:grid-cols-2">
+          {impactHighlights.map((metric) => (
+            <div key={metric.label}>
+              <dt className="text-xs font-medium text-inverse-fg/75">{metric.label}</dt>
+              <dd className="mt-2 whitespace-nowrap text-[clamp(1.75rem,2.6vw,2.5rem)] font-bold leading-none tracking-tight text-accent-on-dark">
+                {metric.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {/* これまでの経験と専門領域（名前だけ。説明は各リンク先にある） */}
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {coreValues.map((value, index) => (
+            <li key={value.title} data-lp-reveal style={delay(index)}>
+              <Link
+                href={value.href}
+                className="lp-card group flex h-full items-center justify-between gap-3 border border-inverse-fg/15 bg-inverse-fg/[0.04] px-5 py-4 hover:border-gold"
+              >
+                <span className="text-sm font-bold text-inverse-fg [word-break:auto-phrase]">{value.title}</span>
+                <span aria-hidden className="text-accent-on-dark">&rarr;</span>
+              </Link>
             </li>
           ))}
         </ul>
-      )}
+      </div>
+    </LpSection>
+  );
+}
 
-      {/* 4つの強み */}
-      <ol className="mt-16 grid gap-4 sm:grid-cols-2">
-        {homeStrengths.map((strength, index) => (
-          <li key={strength.title} data-lp-reveal style={delay(index)}>
-            <div className="lp-card flex h-full gap-5 border border-inverse-fg/15 bg-inverse-fg/[0.04] p-6 sm:p-7">
-              <span aria-hidden className="font-mono text-sm font-bold text-gold">
-                {String(index + 1).padStart(2, "0")}
+/** 5. 進め方：3ステップの図 */
+export function HomeProcess() {
+  return (
+    <LpSection
+      id="home-flow"
+      tone="white"
+      eyebrow="進め方"
+      title="相談の流れ"
+      more={{ href: "/contact", label: "流れの詳細を見る" }}
+    >
+      <ol data-lp-reveal className="relative grid gap-10 sm:grid-cols-3 sm:gap-6">
+        {/* 3つの円をつなぐ線（装飾）。画面に入ると左から伸びる */}
+        <span aria-hidden className="lp-line absolute left-[16.6%] right-[16.6%] top-10 hidden h-0.5 bg-accent sm:block" />
+        {contactSteps.map((step, index) => (
+          <li key={step.title} className="relative flex items-center gap-5 sm:flex-col sm:text-center">
+            <span className="relative z-10 flex size-20 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-bg text-accent">
+              <LpIcon name={homeProcessIcons[index]} className="size-8" />
+              <span className="absolute -right-1 -top-1 flex size-7 items-center justify-center rounded-full bg-accent font-mono text-xs font-bold text-inverse-fg">
+                {index + 1}
               </span>
-              <div>
-                <h3 className="text-h3 font-bold text-inverse-fg [word-break:auto-phrase]">{strength.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-inverse-fg/75 [word-break:auto-phrase]">{strength.body}</p>
-              </div>
+            </span>
+            <div className="sm:mt-6">
+              <h3 className="text-h3 font-bold [word-break:auto-phrase]">{step.title}</h3>
+              <p className="mt-2 inline-flex rounded-full bg-accent-soft px-3 py-1 text-xs font-bold text-accent">
+                {homeProcessBadges[index]}
+              </p>
             </div>
           </li>
         ))}
       </ol>
+    </LpSection>
+  );
+}
 
-      {/* これまでの経験と専門領域（旧トップの CoreValues）と営業実績（旧トップの BusinessImpactHighlights） */}
-      <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div>
-          <h3 data-lp-reveal className="text-h3 font-bold text-inverse-fg">これまでの経験と専門領域</h3>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-3">
-            {coreValues.map((value, index) => (
-              <li key={value.title} data-lp-reveal style={delay(index)}>
-                <Link
-                  href={value.href}
-                  className="lp-card group flex h-full flex-col border border-inverse-fg/15 bg-inverse-fg/[0.04] p-5 hover:border-gold"
-                >
-                  <span className="font-bold text-inverse-fg [word-break:auto-phrase]">{value.title}</span>
-                  <span className="mt-2 text-xs leading-relaxed text-inverse-fg/75 [word-break:auto-phrase]">{value.body}</span>
-                  <span className="mt-auto pt-3 text-xs font-medium text-accent-on-dark group-hover:underline">
-                    関連実績を見る <span aria-hidden>&rarr;</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+/** 6. 料金の考え方：数字で見せる（固定料金は書かない） */
+export function HomePricing() {
+  const { free, quote, note } = homePricing;
+  return (
+    <LpSection id="pricing" tone="surface" eyebrow="料金" title="料金の考え方" line={note}>
+      <div className="grid items-stretch gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-6">
+        <div data-lp-reveal className="lp-card flex flex-col items-center justify-center border-2 border-accent bg-bg px-6 py-12 text-center">
+          <p className="text-sm font-bold text-muted">{free.label}</p>
+          <p className="mt-3 text-[clamp(3rem,7vw,5rem)] font-bold leading-none tracking-tight text-accent">{free.big}</p>
+          <p className="mt-3 rounded-full bg-accent px-4 py-1 text-sm font-bold text-inverse-fg">{free.unit}</p>
         </div>
-        <div>
-          <h3 data-lp-reveal className="text-h3 font-bold text-inverse-fg">営業実績</h3>
-          <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            {impactHighlights.map((metric, index) => (
-              <div key={metric.label} data-lp-reveal style={delay(index)} className="border-l-2 border-gold pl-4">
-                <dt className="text-xs font-medium text-inverse-fg/75">{metric.label}</dt>
-                <dd className="mt-1 text-xl font-bold text-accent-on-dark sm:text-2xl">{metric.value}</dd>
-                <dd className="mt-1 text-xs leading-relaxed text-inverse-fg/75">{metric.description}</dd>
-              </div>
-            ))}
-          </dl>
-          <Link
-            href="/profile#business-impact"
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent-on-dark hover:underline"
-          >
-            プロフィール <span aria-hidden>&rarr;</span>
-          </Link>
+        <span aria-hidden data-lp-reveal style={delay(1)} className="flex items-center justify-center text-3xl text-accent md:text-4xl">
+          <span className="md:hidden">&darr;</span>
+          <span className="hidden md:inline">&rarr;</span>
+        </span>
+        <div data-lp-reveal style={delay(2)} className="lp-card flex flex-col items-center justify-center border border-line bg-bg px-6 py-12 text-center">
+          <p className="text-sm font-bold text-muted">{quote.label}</p>
+          <p className="mt-3 text-[clamp(2rem,4.6vw,3.25rem)] font-bold leading-none tracking-tight text-fg">{quote.big}</p>
+          <p className="mt-3 text-sm font-bold text-muted">{quote.unit}</p>
         </div>
       </div>
     </LpSection>
   );
 }
 
-/** 5. 進め方（contactSteps は /contact の「問い合わせ後の流れ」と共通） */
-export function HomeProcess() {
-  return (
-    <LpSection id="home-flow" tone="white" eyebrow="進め方" title="相談の流れ">
-      <ol data-lp-reveal className="relative grid gap-8 sm:grid-cols-3 sm:gap-6">
-        {/* 3つの番号をつなぐ線（装飾）。画面に入ると左から伸びる */}
-        <span aria-hidden className="lp-line absolute left-6 right-6 top-6 hidden h-px bg-accent sm:block" />
-        {contactSteps.map((step, index) => (
-          <li key={step.title} className="relative flex gap-4 sm:block">
-            <span className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-bg font-mono text-sm font-bold text-accent">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div className="sm:mt-5">
-              <h3 className="text-h3 font-bold [word-break:auto-phrase]">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted [word-break:auto-phrase]">{step.description}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </LpSection>
-  );
-}
-
-/** 6. 料金の考え方（固定料金は書かない） */
-export function HomePricing() {
-  const items = [homePricing.free, homePricing.quote];
-  return (
-    <LpSection id="pricing" tone="surface" eyebrow="料金" title="料金の考え方">
-      <ul className="grid gap-4 md:grid-cols-2">
-        {items.map((item, index) => (
-          <li key={item.label} data-lp-reveal style={delay(index)}>
-            <div
-              className={`lp-card flex h-full flex-col border bg-bg p-7 sm:p-9 ${
-                index === 0 ? "border-accent" : "border-line"
-              }`}
-            >
-              <p className="text-sm font-medium text-muted">{item.label}</p>
-              <p className="mt-2 text-2xl font-bold text-accent sm:text-3xl [word-break:auto-phrase]">{item.value}</p>
-              <p className="mt-4 text-sm leading-relaxed text-muted [word-break:auto-phrase]">{item.body}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </LpSection>
-  );
-}
-
-/** 7. 実績・見本（制作見本3件・運用中/試作の制作物・講師登壇への導線）。id="works" は他ページからの /#works リンクの受け皿 */
+/** 7. 実績・見本：制作見本3件の画面を大きく見せる。id="works" は他ページからの /#works リンクの受け皿 */
 export function HomeShowcase() {
   const samples = homeSampleSlugs
     .map((slug) => works.find((work) => work.slug === slug))
     .filter((work): work is (typeof works)[number] => Boolean(work));
+  const [lead, ...rest] = samples;
+
+  const sampleCard = (work: (typeof samples)[number], big: boolean) => (
+    <Link
+      href={`/works#work-${work.slug}`}
+      className="lp-card group flex h-full flex-col overflow-hidden border border-line bg-bg hover:border-gold"
+    >
+      {work.image && (
+        <div className={`relative overflow-hidden border-b border-line bg-surface ${big ? "aspect-[16/10] lg:aspect-auto lg:flex-1" : "aspect-[16/10]"}`}>
+          <Image
+            src={work.image}
+            alt={work.imageAlt ?? ""}
+            fill
+            sizes={big ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"}
+            className="lp-zoom object-cover object-top"
+          />
+        </div>
+      )}
+      <div className="flex items-center justify-between gap-3 px-5 py-4">
+        <span className="min-w-0 truncate text-base font-bold text-fg">{work.title}</span>
+        <StatusBadge kind={work.statusKind} label={work.statusLabelJa} />
+      </div>
+    </Link>
+  );
 
   return (
     <LpSection
@@ -275,109 +288,139 @@ export function HomeShowcase() {
       tone="white"
       eyebrow="実績・見本"
       title="作ったものを、見て確かめられます。"
-      lead="制作見本は、いずれも架空の店舗・会社を題材にした見本です（受注実績ではありません）。"
+      line="制作見本は架空の題材です（受注実績ではありません）。"
+      more={{ href: "/works", label: "すべての制作物と事例を見る" }}
     >
-      <ul className="grid gap-5 md:grid-cols-3">
-        {samples.map((work, index) => (
-          <li key={work.slug} data-lp-reveal style={delay(index)}>
-            <Link
-              href={`/works#work-${work.slug}`}
-              className="lp-card group flex h-full flex-col overflow-hidden border border-line bg-bg hover:border-gold"
-            >
-              {work.image && (
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-surface">
-                  <Image
-                    src={work.image}
-                    alt={work.imageAlt ?? ""}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="lp-zoom object-cover object-top"
-                  />
-                </div>
-              )}
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex flex-wrap items-center gap-2">
-                  <StatusBadge kind={work.statusKind} label={work.statusLabelJa} />
-                  <span className="text-xs text-muted">{work.category}</span>
-                </div>
-                <h3 className="mt-3 text-h3 font-bold text-fg [word-break:auto-phrase]">{work.title}</h3>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{work.summary}</p>
-                <span className="mt-auto pt-4 text-sm font-medium text-accent group-hover:underline">
-                  詳しく見る <span aria-hidden>&rarr;</span>
-                </span>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      {/* 運用中・試作の制作物（旧トップの WorksSummary） */}
-      <div className="mt-20 grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div>
-          <h3 data-lp-reveal className="text-h3 font-bold [word-break:auto-phrase]">
-            営業・採用の課題を、運用と試作で具体化。
-          </h3>
-          <ol className="mt-5 grid gap-3">
-            {getCaseWorks().map((work, index) => (
-              <li key={work.slug} data-lp-reveal style={delay(index)}>
-                <Link
-                  href={`/works#work-${work.slug}`}
-                  className="lp-card group grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 border border-line bg-bg px-5 py-4 hover:border-gold sm:flex sm:items-baseline sm:gap-5"
-                >
-                  <span className="font-mono text-xs text-muted">事例 {work.caseNo}</span>
-                  <span className="text-base font-bold text-fg group-hover:text-accent [word-break:auto-phrase]">
-                    {work.title}
-                  </span>
-                  <StatusBadge kind={work.statusKind} label={work.statusLabelJa} />
-                  <span aria-hidden className="col-start-2 row-span-3 row-start-1 self-center text-sm text-accent sm:ml-auto sm:self-auto">
-                    &rarr;
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-          <Link
-            href="/works"
-            className="lp-cta mt-6 inline-flex items-center gap-2 rounded-full border border-fg/20 bg-bg px-5 py-3 text-sm font-medium text-fg hover:border-fg/50"
-          >
-            すべての制作物と事例を見る <span aria-hidden>&rarr;</span>
-          </Link>
-        </div>
-
-        {/* 講師・登壇（登録は実施実績ではないため「登録済み」と明記する） */}
-        <div data-lp-reveal>
-          <h3 className="text-h3 font-bold">講師・登壇</h3>
-          <div className="lp-card mt-5 border border-line bg-surface p-6">
-            <p className="text-sm leading-relaxed text-muted">
-              生成AI研修・SES営業研修などの登壇記録と、講師チームへの登録状況を掲載しています。
-            </p>
-            <ul className="mt-4 space-y-2">
-              {proofRegistrations.map((item) => (
-                <li key={item} className="flex flex-wrap items-center gap-2 text-sm font-medium text-fg">
-                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-accent">登録済み</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/profile#speaking"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-            >
-              講師・登壇の記録を見る <span aria-hidden>&rarr;</span>
-            </Link>
+      {lead && (
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-2">
+          <div data-lp-reveal className="min-w-0 lg:row-span-2">
+            {sampleCard(lead, true)}
           </div>
+          {rest.map((work, index) => (
+            <div key={work.slug} data-lp-reveal style={delay(index + 1)} className="min-w-0">
+              {sampleCard(work, false)}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* 運用中・試作の制作物と、講師・登壇（名前と状態だけ。詳細は /works・/profile） */}
+      <div className="mt-16 grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <ul className="flex flex-wrap gap-3">
+          {getCaseWorks().map((work, index) => (
+            <li key={work.slug} data-lp-reveal style={delay(index)}>
+              <Link
+                href={`/works#work-${work.slug}`}
+                className="lp-card inline-flex items-center gap-3 border border-line bg-bg px-4 py-3 hover:border-gold"
+              >
+                <span className="text-sm font-bold text-fg">{work.title}</span>
+                <StatusBadge kind={work.statusKind} label={work.statusLabelJa} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div data-lp-reveal>
+          <Link
+            href="/profile#speaking"
+            className="lp-card group flex items-center gap-4 border border-line bg-surface px-5 py-4 hover:border-gold"
+          >
+            <IconBadge name="book" />
+            <span className="min-w-0">
+              <span className="block text-sm font-bold text-fg">講師・登壇の記録</span>
+              {proofRegistrations.map((item) => (
+                <span key={item} className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
+                  <span className="rounded-full bg-accent-soft px-2 py-0.5 font-bold text-accent">登録済み</span>
+                  {item}
+                </span>
+              ))}
+            </span>
+            <span aria-hidden className="ml-auto text-accent">&rarr;</span>
+          </Link>
         </div>
       </div>
     </LpSection>
   );
 }
 
-/** 8. よくある質問（/services と同じ serviceFaq） */
-export function HomeFaq() {
+/** 事業者情報（要点だけ。全項目は /profile の表にある） */
+const profileKeys = ["事業者", "所在地", "活動形態"];
+
+export function HomeProfileStrip() {
+  const rows = businessProfile.filter((row) => profileKeys.includes(row.label));
   return (
-    <LpSection id="home-faq" tone="surface" eyebrow="よくある質問" title="ご相談の前に">
+    <section
+      id="home-business-profile"
+      aria-labelledby="home-business-profile-title"
+      className="border-t border-line/70 bg-bg py-16 sm:py-20"
+    >
+      <div data-lp-reveal className="mx-auto flex w-full max-w-page flex-col gap-6 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+        <h2 id="home-business-profile-title" className="text-eyebrow font-medium uppercase text-accent">
+          プロフィール
+        </h2>
+        <dl className="flex flex-wrap gap-x-10 gap-y-4">
+          {rows.map((row) => (
+            <div key={row.label}>
+              <dt className="text-xs text-muted">{row.label}</dt>
+              <dd className="mt-1 text-base font-bold text-fg">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link href="/profile" className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline">
+          経歴・実績を見る <span aria-hidden>&rarr;</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/** Insights への案内（見出しと一覧へのリンクだけ。説明文は /insights の冒頭にある）。表示できる記事がない環境では出さない */
+export function HomeInsightsStrip() {
+  if (!hasVisibleInsights()) return null;
+  return (
+    <section
+      id="home-insights"
+      aria-labelledby="home-insights-title"
+      className="border-t border-line/70 bg-surface py-16 sm:py-20"
+    >
+      <div data-lp-reveal className="mx-auto flex w-full max-w-page flex-col gap-6 px-5 sm:px-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-5">
+          <IconBadge name="book" />
+          <div>
+            <p className="text-eyebrow font-medium uppercase text-accent">{insightsIntro.eyebrow}</p>
+            <h2 id="home-insights-title" className="mt-2 text-h3 font-bold [word-break:auto-phrase]">
+              {insightsIntro.title}
+            </h2>
+          </div>
+        </div>
+        <Link
+          href={insightsNavItem.href}
+          className="lp-cta inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-fg/20 bg-bg px-5 py-3 text-sm font-medium text-fg hover:border-fg/50 sm:self-auto"
+        >
+          記事の一覧を見る <span aria-hidden>&rarr;</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * 8. よくある質問。/services と同じ serviceFaq から、相談前に特に聞かれる3件（相談だけ・小規模・費用）だけを置く。
+ * 全5件は /services にある。開くまで回答は表示しない。
+ */
+const homeFaqQuestions = ["相談だけでも大丈夫ですか？", "小規模な会社や個人事業主でも依頼できますか？", "どのくらいの費用がかかりますか？"];
+
+export function HomeFaq() {
+  const items = serviceFaq.filter((item) => homeFaqQuestions.includes(item.question));
+  return (
+    <LpSection
+      id="home-faq"
+      tone="surface"
+      eyebrow="よくある質問"
+      title="ご相談の前に"
+      more={{ href: "/services#service-faq", label: "質問をすべて見る" }}
+    >
       <div data-lp-reveal>
-        <FaqAccordion items={serviceFaq} />
+        <FaqAccordion items={items} />
       </div>
     </LpSection>
   );
@@ -398,7 +441,7 @@ export function HomeCta() {
     <section
       id="home-contact"
       aria-labelledby="home-contact-title"
-      className="relative isolate overflow-hidden bg-dark py-24 text-inverse-fg sm:py-32"
+      className="relative isolate overflow-hidden bg-dark py-28 text-inverse-fg sm:py-40"
     >
       <span aria-hidden className="lp-shape absolute -right-16 -top-16 -z-10 size-64 rounded-full" />
       <span

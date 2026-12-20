@@ -1,6 +1,6 @@
 import { HeroBackground } from "@/components/sections/HeroBackground";
-import { heroServiceNames } from "@/content/home";
-import { heroStats, proofRegistrations, site } from "@/content/site";
+import { heroSeminarStat, heroServiceNames } from "@/content/home";
+import { heroStats, proofPoints, proofRegistrations, site } from "@/content/site";
 
 import { CountUp } from "./CountUp";
 import { TypeRotator } from "./TypeRotator";
@@ -14,14 +14,16 @@ const shapes = [
 ];
 
 /**
- * LP のヒーロー。見出し・説明は site.ts の hero をそのまま使う。
+ * LP のヒーロー。見出しは site.ts の hero.headline をそのまま使い、説明文は置かずにサービス名の切替1行で見せる。
  * 実績の帯は heroStats（数値の正本）と proofRegistrations（講師チーム登録）から作る。
  */
 export function HomeHero() {
+  const footnotes = proofPoints.filter((point) => point.footnote);
+  const stats: { value: string; label: string; footnoteLabel?: string }[] = [...heroStats, heroSeminarStat];
   return (
     <section
       id="hero"
-      className="hero-surface relative isolate overflow-hidden"
+      className="hero-surface relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
     >
       <HeroBackground fade={false} />
       <div aria-hidden data-lp-parallax="0.18" className="pointer-events-none absolute inset-0 -z-10">
@@ -34,7 +36,7 @@ export function HomeHero() {
         ))}
       </div>
 
-      <div className="relative mx-auto w-full max-w-page px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-20">
+      <div className="relative mx-auto w-full max-w-page px-5 pb-14 pt-10 sm:px-8 sm:pb-16 sm:pt-16">
         <p className="relative text-eyebrow font-medium uppercase text-accent-on-dark">
           {site.tagline}
           <span aria-hidden className="absolute left-0 top-full mt-2.5 h-0.5 w-12 bg-gold" />
@@ -44,17 +46,13 @@ export function HomeHero() {
           {site.hero.headline}
         </h1>
 
-        {/* 何を相談できるかを1行で切り替えて見せる。高さは常に1行分 */}
-        <p className="mt-5 text-xs font-medium text-inverse-fg/75 sm:mt-7 sm:text-sm">ご相談いただけるサービス</p>
-        <p className="mt-1.5 min-h-[1.5em] text-base font-bold text-accent-on-dark sm:text-2xl">
+        {/* 何を相談できるかを1行で切り替えて見せる（この1行がヒーローの説明）。高さは常に1行分 */}
+        <p className="mt-6 text-xs font-medium text-inverse-fg/75 sm:mt-8 sm:text-sm">ご相談いただけるサービス</p>
+        <p className="mt-1.5 min-h-[1.5em] text-lg font-bold text-accent-on-dark sm:text-3xl">
           <TypeRotator items={heroServiceNames} />
         </p>
 
-        <p className="mt-4 max-w-prose text-base leading-relaxed text-inverse-fg/80 sm:mt-6 sm:text-lg sm:leading-loose">
-          {site.hero.sub}
-        </p>
-
-        <div className="mt-7 flex flex-col items-start gap-3 sm:mt-9 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start gap-3 sm:mt-10 sm:flex-row sm:items-center">
           {/* 金地に濃緑文字（5.81:1）。白枠ボタンは白文字（濃緑地 15.66:1） */}
           <a
             href="/contact"
@@ -71,12 +69,12 @@ export function HomeHero() {
         </div>
         <p className="mt-4 text-xs text-inverse-fg/75">初回30分のご相談は無料</p>
 
-        {/* 実績の帯：大きな数字（カウントアップ）＋小さいラベル、講師チーム登録 */}
-        <div className="mt-12 max-w-3xl rounded-card border border-inverse-fg/15 bg-inverse-fg/[0.04]">
-          <ul className="grid grid-cols-3 divide-x divide-inverse-fg/15 py-5 sm:py-7">
-            {heroStats.map((stat) => (
-              <li key={stat.label} className="flex min-w-0 flex-col gap-1.5 px-2.5 sm:px-8">
-                <span className="whitespace-nowrap text-[clamp(1.125rem,6vw,1.625rem)] font-bold leading-none tracking-tight text-inverse-fg sm:text-5xl">
+        {/* 実績の帯：大きな数字（カウントアップ）＋小さいラベル。講師チーム登録は数に入れず、別の行で「登録済み」と示す */}
+        <div className="mt-12 max-w-4xl rounded-card border border-inverse-fg/15 bg-inverse-fg/[0.04] sm:mt-16">
+          <ul className="grid grid-cols-2 gap-y-5 py-5 sm:grid-cols-4 sm:divide-x sm:divide-inverse-fg/15 sm:py-7">
+            {stats.map((stat) => (
+              <li key={stat.label} className="flex min-w-0 flex-col gap-1.5 px-4 sm:px-7">
+                <span className="whitespace-nowrap text-[1.75rem] font-bold leading-none tracking-tight text-inverse-fg sm:text-[clamp(2rem,3.6vw,3rem)]">
                   <CountUp value={stat.value} />
                 </span>
                 <span className="text-xs text-inverse-fg/75 [word-break:auto-phrase]">
@@ -94,14 +92,25 @@ export function HomeHero() {
               </li>
             ))}
           </ul>
-          <ul className="border-t border-inverse-fg/15 px-4 py-3 sm:px-8">
-            {proofRegistrations.map((item) => (
-              <li key={item} className="flex gap-2 text-xs font-medium text-inverse-fg/90 sm:text-sm">
-                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-gold" />
-                {item}
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col gap-2 border-t border-inverse-fg/15 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-7">
+            <ul>
+              {proofRegistrations.map((item) => (
+                <li key={item} className="flex flex-wrap items-center gap-2 text-xs font-medium text-inverse-fg/90 sm:text-sm">
+                  <span className="rounded-full border border-gold/60 px-2 py-0.5 text-[0.6875rem] font-bold text-gold">登録済み</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            {footnotes.length > 0 && (
+              <ul id="proof-note" className="scroll-mt-24">
+                {footnotes.map((point, index) => (
+                  <li key={point.label} className="text-[0.6875rem] leading-relaxed text-inverse-fg/75">
+                    ※{index + 1} {point.footnote}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       </div>
     </section>

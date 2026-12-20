@@ -5,17 +5,19 @@ import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 
 
 import { formatServiceNumber, otherConsultationAnchorId, type Service } from "@/content/services";
 
+import { LpIcon, type LpIconName } from "./LpIcon";
 import { useLpMotion } from "./LpMotion";
 
-type Product = { no: string; steps: string[]; service: Service };
+type Product = { no: string; icon: LpIconName; steps: string[]; service: Service };
 
 const staggerMs = [0, 70, 130, 180];
 
 /**
- * 3. できること：サービスを商品カードで見せ、選んだカードの詳細（対象・できること・進め方）を下に表示する。
+ * 3. できること：サービスを商品カード（アイコンと名前だけ）で見せ、選んだカードの詳細を下のパネルで切り替える。
+ * - パネルは「こんなときに（1行）」「進め方（3ステップの図）」「お渡しするものの例」と、/services への案内だけにする
+ *   （関連作品へのリンクは /services の各サービス欄にある）
  * - タブの操作（WAI-ARIA Tabs）：クリック・Enter/Space、左右キーで移動、Home/End で端へ
  * - 詳細パネルは全サービス分を HTML に出し、選んでいないものは hidden にする（JS なしでも1件目は読める）
- * - 文言は services.ts の home / support / after / deliverables をそのまま使う
  */
 export function HomeServices({ products }: { products: Product[] }) {
   const baseId = useId();
@@ -58,24 +60,26 @@ export function HomeServices({ products }: { products: Product[] }) {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="scroll-mt-16 border-t border-line/70 bg-surface py-24 text-fg sm:py-32"
+      className="scroll-mt-16 border-t border-line/70 bg-bg py-28 text-fg sm:py-40"
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
-        <header data-lp-reveal className="max-w-prose">
-          <p className="text-eyebrow font-medium uppercase text-accent">できること</p>
-          <h2 id="services-title" className="mt-4 text-h2 font-bold [word-break:auto-phrase]">
-            ご相談いただけるサービス
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            SES営業と採用の実務経験をもとに、次の4つの領域でご相談を受けています。カードを選ぶと、下に詳しい内容が切り替わります。
-          </p>
+        <header data-lp-reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-prose">
+            <p className="text-eyebrow font-medium uppercase text-accent">できること</p>
+            <h2 id="services-title" className="mt-4 text-h2 font-bold [word-break:auto-phrase]">
+              ご相談いただけるサービス
+            </h2>
+          </div>
+          <Link href="/services" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-accent hover:underline">
+            サービスの詳細を見る <span aria-hidden>&rarr;</span>
+          </Link>
         </header>
 
-        <div role="tablist" aria-label="サービス" className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
+        <div role="tablist" aria-label="サービス" className="mt-14 grid grid-cols-2 gap-4 sm:mt-20 lg:grid-cols-4">
           {products.map((product, index) => {
             const selected = index === active;
             return (
-              <div key={product.no} data-lp-reveal style={{ "--lp-delay": `${staggerMs[index] ?? 0}ms` } as CSSProperties}>
+              <div key={product.no} data-lp-reveal className="min-w-0" style={{ "--lp-delay": `${staggerMs[index] ?? 0}ms` } as CSSProperties}>
                 <button
                   ref={(el) => {
                     tabRefs.current[index] = el;
@@ -88,22 +92,20 @@ export function HomeServices({ products }: { products: Product[] }) {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => select(index)}
                   onKeyDown={(event) => onKeyDown(event, index)}
-                  className={`lp-card flex h-full w-full flex-col border-2 p-6 text-left ${
-                    selected ? "border-accent bg-bg" : "border-transparent bg-bg hover:border-gold"
+                  className={`lp-card flex h-full w-full flex-col items-start gap-5 border-2 p-4 text-left sm:gap-6 sm:p-7 ${
+                    selected ? "border-accent bg-accent-soft" : "border-line bg-bg hover:border-gold"
                   }`}
                 >
-                  <span className="font-mono text-xs font-bold text-accent">{formatServiceNumber(index)}</span>
-                  <span className="mt-2 text-h3 font-bold text-fg [word-break:auto-phrase]">
-                    {product.service.home.title}
-                  </span>
-                  <span className="mt-2 text-sm leading-relaxed text-muted [word-break:auto-phrase]">
-                    {product.service.home.example}
-                  </span>
                   <span
-                    className={`mt-auto pt-4 text-sm font-medium ${selected ? "text-accent" : "text-muted"}`}
                     aria-hidden
+                    className={`flex size-14 items-center justify-center rounded-2xl ${
+                      selected ? "bg-accent text-inverse-fg" : "bg-accent-soft text-accent"
+                    }`}
                   >
-                    {selected ? "表示中 ↓" : "詳しく見る"}
+                    <LpIcon name={product.icon} className="size-7" />
+                  </span>
+                  <span className="text-sm font-bold leading-snug text-fg [overflow-wrap:anywhere] [word-break:auto-phrase] sm:text-h3">
+                    {product.service.home.title}
                   </span>
                 </button>
               </div>
@@ -124,60 +126,44 @@ export function HomeServices({ products }: { products: Product[] }) {
               aria-labelledby={`${baseId}-tab-${index}`}
               hidden={index !== active}
               tabIndex={0}
-              className="mt-6 scroll-mt-24 rounded-card border border-line bg-bg p-6 sm:p-10"
+              className="mt-6 scroll-mt-24 rounded-card border border-line bg-surface p-6 sm:p-10"
             >
-              <div className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
+              <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
                 <div>
                   <p className="font-mono text-xs font-bold text-accent">{formatServiceNumber(index)}</p>
-                  <h3 className="mt-2 text-h2 font-bold [word-break:auto-phrase]">{service.home.title}</h3>
-
-                  <h4 className="mt-6 text-sm font-bold text-fg">こんなときに</h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted [word-break:auto-phrase]">{service.problem}</p>
-
-                  <h4 className="mt-5 text-sm font-bold text-fg">できること</h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted [word-break:auto-phrase]">{service.home.support}</p>
-
-                  <h4 className="mt-5 text-sm font-bold text-fg">目指す状態</h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted [word-break:auto-phrase]">{service.after}</p>
-                </div>
-
-                <div className="flex flex-col gap-6">
-                  <div>
-                    <h4 className="text-sm font-bold text-fg">進め方</h4>
-                    <ol className="mt-3 space-y-2">
-                      {product.steps.map((step, stepIndex) => (
-                        <li key={step} className="flex items-start gap-3 text-sm text-fg">
-                          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent font-mono text-xs font-bold text-inverse-fg">
-                            {stepIndex + 1}
-                          </span>
-                          <span className="pt-0.5 [word-break:auto-phrase]">{step}</span>
+                  <h3 className="mt-2 text-h3 font-bold [word-break:auto-phrase]">{service.home.title}</h3>
+                  <p className="mt-5 text-xs font-bold text-muted">こんなときに</p>
+                  <p className="mt-1.5 text-base font-bold leading-relaxed text-fg [word-break:auto-phrase]">
+                    {service.home.example}
+                  </p>
+                  {service.deliverables.length > 0 && (
+                    <ul className="mt-6 flex flex-wrap gap-2">
+                      {service.deliverables.map((item) => (
+                        <li key={item} className="rounded-full border border-accent/30 bg-bg px-3 py-1 text-xs font-medium text-accent">
+                          {item}
                         </li>
                       ))}
-                    </ol>
-                  </div>
-
-                  {service.deliverables.length > 0 && (
-                    <div>
-                      <h4 className="text-sm font-bold text-fg">お渡しするものの例</h4>
-                      <ul className="mt-2 flex flex-wrap gap-2">
-                        {service.deliverables.map((item) => (
-                          <li key={item} className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    </ul>
                   )}
+                </div>
 
-                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-5 text-sm">
-                    <Link href={`/services#service-${service.no}`} className="font-medium text-accent hover:underline">
+                <div className="flex flex-col justify-between gap-8">
+                  {/* 進め方の図：3つの点を線でつなぐ */}
+                  <ol className="relative grid grid-cols-3 gap-3">
+                    <span aria-hidden className="absolute left-[16.6%] right-[16.6%] top-5 h-0.5 bg-accent/40" />
+                    {product.steps.map((step, stepIndex) => (
+                      <li key={step} className="relative flex flex-col items-center text-center">
+                        <span className="relative z-10 flex size-10 items-center justify-center rounded-full bg-accent font-mono text-sm font-bold text-inverse-fg">
+                          {stepIndex + 1}
+                        </span>
+                        <span className="mt-3 text-xs font-bold leading-snug text-fg sm:text-sm [word-break:auto-phrase]">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-5 text-sm">
+                    <Link href={`/services#service-${service.no}`} className="font-bold text-accent hover:underline">
                       相談内容を見る <span aria-hidden>&rarr;</span>
                     </Link>
-                    {service.home.links.map((link) => (
-                      <Link key={link.href} href={link.href} className="text-muted hover:text-accent hover:underline">
-                        {service.home.relatedLabel}：{link.label}
-                      </Link>
-                    ))}
                   </div>
                 </div>
               </div>
