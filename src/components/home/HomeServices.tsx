@@ -7,7 +7,7 @@ import { otherConsultationAnchorId } from "@/content/services";
 /**
  * 4-3 できること（商品パッケージ）。4サービスを 01〜04 の番号付きパネルで1つずつ見せる（パネルは画面の約3分の2の高さ）。
  * 背景は 白 → 明るい緑 → Verdy Green → 濃緑 と切り替え、PC では前のパネルの上に次のパネルが重なって場面が変わる（CSS の sticky）。
- * 各パネル：「こんな方に」1行（services.ts の home.example）、できること3点、相談ボタン、/services への案内。
+ * 各パネル：「こんな方に」1行（services.ts の home.example）、できること3点、相談ボタン、/services への案内、根拠チップ1つ。
  */
 const panelTone = [
   { bg: "bg-bg text-fg", sub: "text-muted", rule: "border-line", num: "text-accent", cta: "bg-accent text-inverse-fg", link: "text-accent", dark: false },
@@ -64,6 +64,11 @@ export function HomeServices() {
                       詳しく見る <span aria-hidden>&rarr;</span>
                     </Link>
                   </div>
+                  {/* 根拠チップ：実績欄のカードと同じ事実を1つだけ示す（home.ts の evidence） */}
+                  <p className={`mt-6 inline-flex self-start rounded-full border px-3 py-1.5 text-xs font-bold leading-snug ${tone.rule} [word-break:auto-phrase]`}>
+                    <span className={`mr-1.5 ${tone.sub}`}>根拠：</span>
+                    {pkg.evidence}
+                  </p>
                 </div>
               </div>
             </article>

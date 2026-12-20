@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { homeFaq, homeFinal, homePricing, homeProblems, homeProblemsClosing, homeProcessBadges } from "@/content/home";
 import { hasVisibleInsights, insightsNavItem } from "@/content/insights";
-import { businessProfile, contactSteps, navItems, proofPoints, proofRegistrations } from "@/content/site";
+import { businessProfile, contactSteps, navItems, proofPoints } from "@/content/site";
 
 import { CountUp } from "./CountUp";
 import { LpDrift } from "./LpDrift";
@@ -102,12 +102,7 @@ export function HomeStrengths() {
           ))}
         </dl>
 
-        {/* 講師チーム登録は実施実績ではないため、小さな注記1行に留める */}
-        {proofRegistrations.map((item) => (
-          <p key={item} className="mt-6 text-xs text-muted">
-            登録済み：{item}
-          </p>
-        ))}
+        {/* 講師チーム登録は数字の直下に置かず、実績欄の講座カード内の小さな補足に置く */}
       </div>
     </section>
   );
