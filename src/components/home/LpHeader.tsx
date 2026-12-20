@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { homeHeaderCta } from "@/content/home";
+import { homeHeaderBrand, homeHeaderCta } from "@/content/home";
 import { hasVisibleInsights, insightsNavItem } from "@/content/insights";
 import { businessProfile, navItems as baseNavItems, type NavItem } from "@/content/site";
 
@@ -15,7 +15,7 @@ function getNavItems(): NavItem[] {
 
 /**
  * TOP（LP）専用の細い固定ヘッダー。共通の Header は TOP でだけ非表示にしている（globals.css）。
- * 氏名と「初回30分無料相談」ボタンを常に表示し、下端の金色の線がスクロール量に合わせて伸びる。
+ * 氏名（「本田 暁｜SATOCHAN」の表記）と「初回30分無料相談」ボタンを常に表示し、下端の金色の線がスクロール量に合わせて伸びる。
  */
 export function LpHeader() {
   const name = businessProfile.find((row) => row.label === "事業者")?.value;
@@ -28,9 +28,10 @@ export function LpHeader() {
       >
         本文へスキップ
       </a>
-      <div className="mx-auto flex h-14 w-full max-w-[75rem] items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" className="text-base font-bold tracking-tight text-fg">
-          {name}
+      <div className="mx-auto flex h-14 w-full max-w-[75rem] items-center justify-between gap-2 px-5 min-[360px]:gap-4 sm:px-8">
+        {/* 表記は「本田 暁｜SATOCHAN」。折り返さないように1行に固定し、幅360px未満だけ文字を一段小さくする */}
+        <Link href="/" className="whitespace-nowrap text-sm font-bold tracking-tight text-fg min-[360px]:text-base">
+          {name}｜{homeHeaderBrand}
         </Link>
         <nav aria-label="サイト" className="flex items-center gap-1">
           <ul className="hidden items-center gap-1 lg:flex">
@@ -47,7 +48,7 @@ export function LpHeader() {
           </ul>
           <Link
             href="/contact"
-            className="lp-cta ml-2 whitespace-nowrap rounded-full bg-accent px-4 py-2 text-xs font-bold text-inverse-fg sm:text-sm"
+            className="lp-cta ml-0 whitespace-nowrap rounded-full min-[360px]:ml-2 bg-accent px-4 py-2 text-xs font-bold text-inverse-fg sm:text-sm"
           >
             {homeHeaderCta}
           </Link>
