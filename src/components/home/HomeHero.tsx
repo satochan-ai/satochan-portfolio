@@ -1,117 +1,117 @@
-import { HeroBackground } from "@/components/sections/HeroBackground";
-import { heroSeminarStat, heroServiceNames } from "@/content/home";
-import { heroStats, proofPoints, proofRegistrations, site } from "@/content/site";
+import type { CSSProperties } from "react";
+
+import { homeHero } from "@/content/home";
+import { heroStats, proofPoints } from "@/content/site";
+import { portfolioVideo } from "@/content/works";
 
 import { CountUp } from "./CountUp";
-import { TypeRotator } from "./TypeRotator";
+import { HeroVideoPanel } from "./HomeVideo";
 
-/** 浮遊する図形（装飾）。位置・大きさ・速さを少しずつ変え、同時に揃って動かないようにする。 */
-const shapes = [
-  { className: "right-[8%] top-[14%] size-24 rounded-2xl sm:size-32", duration: "13s", delay: "0s" },
-  { className: "right-[30%] top-[58%] hidden size-16 rounded-full lg:block", duration: "11s", delay: "-4s" },
-  { className: "right-[-6%] top-[44%] size-40 rounded-full sm:size-56", duration: "16s", delay: "-7s" },
-  { className: "right-[42%] top-[10%] hidden size-10 rounded-lg xl:block", duration: "9s", delay: "-2s" },
-];
+/** 実績数字（大きな数字＋小さいラベル）。読み上げ順はラベル→数字、見た目は数字を上に置く */
+function HeroStats({ className, size }: { className: string; size: string }) {
+  return (
+    <dl className={className}>
+      {heroStats.map((stat) => (
+        <div key={stat.label} className="flex min-w-0 flex-col">
+          <dt className="mt-2 text-[0.6875rem] text-inverse-fg/75 sm:text-xs [word-break:auto-phrase]">
+            {stat.label}
+            {stat.footnoteLabel && (
+              <a href="#proof-note" aria-label={`${stat.footnoteLabel} の注記へ`} className="ml-1 underline underline-offset-4">
+                {stat.footnoteLabel}
+              </a>
+            )}
+          </dt>
+          <dd className={`order-first whitespace-nowrap font-bold leading-none tracking-tight text-inverse-fg ${size}`}>
+            <CountUp value={stat.value} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 /**
- * LP のヒーロー。見出しは site.ts の hero.headline をそのまま使い、説明文は置かずにサービス名の切替1行で見せる。
- * 実績の帯は heroStats（数値の正本）と proofRegistrations（講師チーム登録）から作る。
+ * 4-1 ヒーロー（濃緑・全画面）。
+ * 見出しは指示書の確定文案で、1行ずつマスク表示で下から現れる（読み込み時に一度だけ）。
+ * 主役の絵は既存の30秒動画。わずかに傾け、次のセクションへ食い込ませる。
+ * 実績数字は heroStats（正本は site.ts）。講師チーム登録はここに入れない。
  */
 export function HomeHero() {
   const footnotes = proofPoints.filter((point) => point.footnote);
-  const stats: { value: string; label: string; footnoteLabel?: string }[] = [...heroStats, heroSeminarStat];
   return (
     <section
       id="hero"
-      className="hero-surface relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
+      aria-labelledby="hero-title"
+      className="lp-on-dark relative isolate z-10 flex min-h-[calc(100svh-3.5rem)] flex-col overflow-x-clip bg-dark text-inverse-fg"
     >
-      <HeroBackground fade={false} />
-      <div aria-hidden data-lp-parallax="0.18" className="pointer-events-none absolute inset-0 -z-10">
-        {shapes.map((shape) => (
-          <span
-            key={shape.className}
-            className={`lp-shape absolute ${shape.className}`}
-            style={{ "--lp-float-duration": shape.duration, "--lp-float-delay": shape.delay } as React.CSSProperties}
-          />
-        ))}
+      {/* 背面の巨大な輪郭文字（装飾）。スクロールで最大24pxだけ横へ動く */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[6%] -z-10 select-none overflow-hidden">
+        <p
+          data-lp-parallax-x="-1"
+          className="lp-outline whitespace-nowrap text-center text-[clamp(7rem,24vw,22rem)] font-bold leading-none tracking-tight"
+        >
+          {homeHero.backdrop}
+        </p>
       </div>
 
-      <div className="relative mx-auto w-full max-w-page px-5 pb-14 pt-10 sm:px-8 sm:pb-16 sm:pt-16">
-        <p className="relative text-eyebrow font-medium uppercase text-accent-on-dark">
-          {site.tagline}
-          <span aria-hidden className="absolute left-0 top-full mt-2.5 h-0.5 w-12 bg-gold" />
-        </p>
-
-        <h1 className="mt-6 max-w-[19ch] whitespace-pre-line text-[clamp(2.25rem,6vw,5rem)] font-bold leading-[1.14] tracking-[-0.02em] text-inverse-fg [word-break:auto-phrase]">
-          {site.hero.headline}
+      <div className="mx-auto flex w-full max-w-[75rem] flex-1 flex-col justify-center px-5 pt-8 sm:px-8 sm:pt-16">
+        <h1
+          id="hero-title"
+          className="text-[clamp(2.5rem,5.6vw,5rem)] font-bold leading-[1.1] tracking-[-0.03em] [word-break:auto-phrase]"
+        >
+          {homeHero.headlineLines.map((line, index) => (
+            <span key={line} className="lp-mask lp-hero-line" style={{ "--lp-line": index } as CSSProperties}>
+              <span>{line}</span>
+            </span>
+          ))}
         </h1>
 
-        {/* 何を相談できるかを1行で切り替えて見せる（この1行がヒーローの説明）。高さは常に1行分 */}
-        <p className="mt-6 text-xs font-medium text-inverse-fg/75 sm:mt-8 sm:text-sm">ご相談いただけるサービス</p>
-        <p className="mt-1.5 min-h-[1.5em] text-lg font-bold text-accent-on-dark sm:text-3xl">
-          <TypeRotator items={heroServiceNames} />
-        </p>
+        <div className="mt-7 grid items-start gap-8 sm:mt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+          <div>
+            <p className="max-w-xl text-base leading-relaxed text-inverse-fg/85 sm:text-lg">{homeHero.lead}</p>
+            <div className="mt-6 flex flex-col items-stretch gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
+              {/* 金地に濃緑文字（5.81:1） */}
+              <a
+                href="/contact"
+                className="lp-cta inline-flex items-center justify-center rounded-full bg-gold px-7 py-4 text-sm font-bold text-dark sm:text-base"
+              >
+                {homeHero.primaryCta}
+              </a>
+              <a
+                href="#services"
+                className="lp-cta inline-flex items-center justify-center gap-2 rounded-full border border-inverse-fg/50 px-7 py-4 text-sm font-bold text-inverse-fg hover:bg-inverse-fg/10 sm:text-base"
+              >
+                {homeHero.secondaryCta} <span aria-hidden>&darr;</span>
+              </a>
+            </div>
+            <HeroStats
+              className="mt-12 hidden grid-cols-3 gap-6 border-t border-inverse-fg/15 pt-6 lg:grid"
+              size="text-[clamp(2rem,3.4vw,3rem)]"
+            />
+          </div>
 
-        <div className="mt-8 flex flex-col items-start gap-3 sm:mt-10 sm:flex-row sm:items-center">
-          {/* 金地に濃緑文字（5.81:1）。白枠ボタンは白文字（濃緑地 15.66:1） */}
-          <a
-            href="/contact"
-            className="lp-cta inline-flex items-center justify-center rounded-full bg-gold px-7 py-4 text-sm font-bold text-dark"
-          >
-            業務改善について相談する
-          </a>
-          <a
-            href="#services"
-            className="lp-cta inline-flex items-center justify-center gap-2 rounded-full border border-inverse-fg/40 px-7 py-4 text-sm font-bold text-inverse-fg hover:bg-inverse-fg/10"
-          >
-            サービスを見る <span aria-hidden>&darr;</span>
-          </a>
+          {/* 主役のパネル：わずかに傾け、次のセクションへ食い込ませる */}
+          <div className="relative z-10 lg:translate-y-36 lg:rotate-[-2deg]">
+            <HeroVideoPanel />
+            <p className="mt-3 text-[0.6875rem] leading-relaxed text-inverse-fg/75 lg:rotate-[2deg]">{portfolioVideo.note}</p>
+          </div>
         </div>
-        <p className="mt-4 text-xs text-inverse-fg/75">初回30分のご相談は無料</p>
 
-        {/* 実績の帯：大きな数字（カウントアップ）＋小さいラベル。講師チーム登録は数に入れず、別の行で「登録済み」と示す */}
-        <div className="mt-12 max-w-4xl rounded-card border border-inverse-fg/15 bg-inverse-fg/[0.04] sm:mt-16">
-          <ul className="grid grid-cols-2 gap-y-5 py-5 sm:grid-cols-4 sm:divide-x sm:divide-inverse-fg/15 sm:py-7">
-            {stats.map((stat) => (
-              <li key={stat.label} className="flex min-w-0 flex-col gap-1.5 px-4 sm:px-7">
-                <span className="whitespace-nowrap text-[1.75rem] font-bold leading-none tracking-tight text-inverse-fg sm:text-[clamp(2rem,3.6vw,3rem)]">
-                  <CountUp value={stat.value} />
-                </span>
-                <span className="text-xs text-inverse-fg/75 [word-break:auto-phrase]">
-                  {stat.label}
-                  {stat.footnoteLabel && (
-                    <a
-                      href="#proof-note"
-                      aria-label={`${stat.footnoteLabel} の注記へ`}
-                      className="ml-1 underline underline-offset-4 hover:text-inverse-fg"
-                    >
-                      {stat.footnoteLabel}
-                    </a>
-                  )}
-                </span>
+        {/* スマホ・タブレット：数字はパネルの下に並べる */}
+        <HeroStats
+          className="mt-10 grid grid-cols-3 gap-3 border-t border-inverse-fg/15 pt-6 lg:hidden"
+          size="text-[clamp(1.375rem,7vw,2.5rem)]"
+        />
+
+        {footnotes.length > 0 && (
+          <ul id="proof-note" className="scroll-mt-24 pb-12 pt-4 lg:pb-10">
+            {footnotes.map((point, index) => (
+              <li key={point.label} className="text-[0.6875rem] leading-relaxed text-inverse-fg/75">
+                ※{index + 1} {point.footnote}
               </li>
             ))}
           </ul>
-          <div className="flex flex-col gap-2 border-t border-inverse-fg/15 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-7">
-            <ul>
-              {proofRegistrations.map((item) => (
-                <li key={item} className="flex flex-wrap items-center gap-2 text-xs font-medium text-inverse-fg/90 sm:text-sm">
-                  <span className="rounded-full border border-gold/60 px-2 py-0.5 text-[0.6875rem] font-bold text-gold">登録済み</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            {footnotes.length > 0 && (
-              <ul id="proof-note" className="scroll-mt-24">
-                {footnotes.map((point, index) => (
-                  <li key={point.label} className="text-[0.6875rem] leading-relaxed text-inverse-fg/75">
-                    ※{index + 1} {point.footnote}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

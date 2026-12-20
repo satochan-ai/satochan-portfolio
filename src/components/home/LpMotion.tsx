@@ -14,8 +14,8 @@ import {
  * トップページ（LP）の動きをまとめて管理する。
  * - 動きを出すのは「JS が動いている」「動きを減らす設定がない」「動きを止めるボタンが押されていない」ときだけ。
  *   それ以外は data-motion="off" のままで、内容はすべて最初から表示される（globals.css の .lp を参照）
- * - 順次表示（[data-lp-reveal]）、数字のカウントアップ（[data-lp-count]）、背景の小さな視差（[data-lp-parallax]）、
- *   ページ上端の進み具合の線を、この1か所で扱う
+ * - 順次表示（[data-lp-reveal]）、数字のカウントアップ（[data-lp-count]）、背面の文字の横の視差（[data-lp-parallax-x]）、
+ *   ページを通る金色の線の長さ（--lp-progress。ヘッダーの横線と左端の縦線が使う）を、この1か所で扱う
  * - 停止ボタンは1つだけ。押した状態はこのタブを閉じるまで保持する（sessionStorage）
  */
 
@@ -73,7 +73,7 @@ function runCountUp(el: HTMLElement) {
   if (!Number.isFinite(target)) return;
   const prefix = el.dataset.lpPrefix ?? "";
   const suffix = el.dataset.lpSuffix ?? "";
-  const duration = 1400;
+  const duration = 1300;
   const start = performance.now();
   const format = (value: number) => `${prefix}${Math.round(value).toLocaleString("ja-JP")}${suffix}`;
   const step = (now: number) => {
@@ -87,7 +87,6 @@ function runCountUp(el: HTMLElement) {
 
 export function LpMotion({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
   const reduced = useSyncExternalStore(subscribeReduced, getReduced, getReducedOnServer);
   const paused = useSyncExternalStore(subscribePaused, getPaused, getPausedOnServer);
   const motionOn = !reduced && !paused;
@@ -131,25 +130,27 @@ export function LpMotion({ children }: { children: ReactNode }) {
     };
   }, [motionOn]);
 
-  // 視差と進み具合の線（スクロールは rAF で間引く）
+  // 進み具合（金色の線）と、背面の文字の横方向の視差（スクロールは rAF で間引く）
   useEffect(() => {
     const root = rootRef.current;
-    const progress = progressRef.current;
-    if (!root || !progress) return;
+    if (!root) return;
 
-    const layers = Array.from(root.querySelectorAll<HTMLElement>("[data-lp-parallax]"));
+    const layers = Array.from(root.querySelectorAll<HTMLElement>("[data-lp-parallax-x]"));
     let frame = 0;
     const update = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.setProperty("--lp-progress", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
+      root.style.setProperty("--lp-progress", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
       if (!motionOn) return;
-      const y = window.scrollY;
-      // ヒーローが見えている間だけ動かす
-      if (y > window.innerHeight * 1.5) return;
       for (const layer of layers) {
-        const factor = Number(layer.dataset.lpParallax) || 0;
-        layer.style.transform = `translate3d(0, ${(y * factor).toFixed(1)}px, 0)`;
+        // 自分のセクションが見えている間だけ、最大 ±24px の範囲でゆっくり横へ動かす
+        const section = layer.closest("section");
+        if (!section) continue;
+        const rect = section.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+        const ratio = Math.min(1, Math.max(-1, -rect.top / Math.max(rect.height, 1)));
+        const dir = Number(layer.dataset.lpParallaxX) || 1;
+        layer.style.transform = `translate3d(${(ratio * 24 * dir).toFixed(1)}px, 0, 0)`;
       }
     };
     const onScroll = () => {
@@ -173,10 +174,11 @@ export function LpMotion({ children }: { children: ReactNode }) {
   return (
     <MotionContext.Provider value={motionOn}>
       <div ref={rootRef} className="lp" data-motion={motionOn ? "on" : "off"}>
+        {/* ページ全体を通る金色の縦線（PC）。スクロール量に合わせて伸び、最後の CTA で完成する */}
         <div
-          ref={progressRef}
           aria-hidden
-          className="lp-progress pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 bg-gold"
+          className="lp-spine pointer-events-none fixed bottom-0 top-14 z-30 hidden w-0.5 bg-gold xl:block"
+          style={{ left: "max(1rem, calc((100vw - 75rem) / 2 - 2rem))" }}
         />
         {children}
         {/* 動きを減らす設定の環境では、そもそも動かないためボタンを出さない */}

@@ -4,7 +4,7 @@
  * すべて aria-hidden・pointer-events-none で、アクセシビリティツリーへ入れない。
  * 色は Hero 内で完結させ、全サイト向けの新規カラートークンは追加しない。
  */
-export function HeroBackground({ fade = true }: { fade?: boolean } = {}) {
+export function HeroBackground() {
   return (
     <div
       aria-hidden
@@ -65,7 +65,7 @@ export function HeroBackground({ fade = true }: { fade?: boolean } = {}) {
       </svg>
 
       {/* 下部フェード（次セクション Proof の bg-surface へ自然につなぐ） */}
-      {fade && <div className="hero-fade absolute inset-x-0 bottom-0 h-40" />}
+      <div className="hero-fade absolute inset-x-0 bottom-0 h-40" />
     </div>
   );
 }

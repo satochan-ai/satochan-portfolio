@@ -1,21 +1,46 @@
+import { HomeFlow } from "@/components/home/HomeFlow";
 import { HomeHero } from "@/components/home/HomeHero";
 import {
-  HomeCta,
+  HomeBusinessInfo,
   HomeFaq,
-  HomeInsightsStrip,
-  HomePricing,
+  HomeFinal,
   HomeProblems,
   HomeProcess,
-  HomeProfileStrip,
-  HomeShowcase,
   HomeStrengths,
 } from "@/components/home/HomeSections";
 import { HomeServices } from "@/components/home/HomeServices";
-import { HomeVideo } from "@/components/home/HomeVideo";
+import { HomeShowcase } from "@/components/home/HomeShowcase";
+import { LpHeader } from "@/components/home/LpHeader";
 import { LpMotion } from "@/components/home/LpMotion";
-import { getHomeProducts } from "@/content/home";
+import { homeFlowWorkSlug, homeSampleNotice, homeShowcaseSlugs } from "@/content/home";
 import { getSiteUrl, site } from "@/content/site";
+import { works } from "@/content/works";
 import { toJsonLd } from "@/lib/insights";
+
+/** 実績・制作見本の横スクロールに出す項目。画像がある制作物だけ。slug が sample- で始まるものは架空の制作見本 */
+function getShowcaseSlides() {
+  return homeShowcaseSlugs.flatMap((slug) => {
+    const work = works.find((item) => item.slug === slug);
+    if (!work?.image) return [];
+    return [
+      {
+        slug: work.slug,
+        title: work.title,
+        category: work.category ?? "",
+        image: work.image,
+        imageAlt: work.imageAlt ?? "",
+        status: work.statusLabelJa,
+        sample: work.slug.startsWith("sample-"),
+      },
+    ];
+  });
+}
+
+function getFlowWork() {
+  const work = works.find((item) => item.slug === homeFlowWorkSlug);
+  if (!work?.image) return null;
+  return { title: work.title, image: work.image, imageAlt: work.imageAlt ?? "", status: work.statusLabelJa };
+}
 
 export default function Home() {
   // 本番URLが解決できないときは出力しない（架空URLを作らない）
@@ -30,24 +55,23 @@ export default function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(websiteJsonLd) }} />
       )}
       {/*
-        LP 構成（商品説明の流れ。各セクションは「見出し＋1行＋絵」、詳しい説明はリンク先へ）：
-        1 ヒーロー → 30秒動画 → 2 困りごと → 3 できること → 4 強み → 5 進め方 → 6 料金の考え方
-        → 7 実績・見本 → Insights 案内 → 事業者情報（要点） → 8 よくある質問 → 9 CTA 帯
+        LP 構成：「仕事が止まる場所から、動き出すまでをスクロールで見せる」
+        ヘッダー（TOP専用）→ 1 ヒーロー → 2 困りごと → 3 解決の流れ（固定パネル）→ 4 できること（商品パッケージ）
+        → 5 強み → 6 実績・制作見本 → 7 進め方と料金 → 8 FAQ → 9 最終CTA → 事業者情報
         動きは LpMotion がまとめて管理する（動きを減らす設定・停止ボタンでは静止表示）。
       */}
       <LpMotion>
+        <LpHeader />
         <HomeHero />
-        <HomeVideo />
         <HomeProblems />
-        <HomeServices products={getHomeProducts()} />
+        <HomeFlow work={getFlowWork()} />
+        <HomeServices />
         <HomeStrengths />
+        <HomeShowcase slides={getShowcaseSlides()} sampleNotice={homeSampleNotice} />
         <HomeProcess />
-        <HomePricing />
-        <HomeShowcase />
-        <HomeInsightsStrip />
-        <HomeProfileStrip />
         <HomeFaq />
-        <HomeCta />
+        <HomeFinal />
+        <HomeBusinessInfo />
       </LpMotion>
     </>
   );

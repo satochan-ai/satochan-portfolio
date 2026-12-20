@@ -1,0 +1,60 @@
+import Link from "next/link";
+
+import { homeHeaderCta } from "@/content/home";
+import { hasVisibleInsights, insightsNavItem } from "@/content/insights";
+import { businessProfile, navItems as baseNavItems, type NavItem } from "@/content/site";
+
+/** 共通ヘッダーと同じ並び（Insights は表示できる記事があるときだけ /works の後ろ） */
+function getNavItems(): NavItem[] {
+  if (!hasVisibleInsights()) return baseNavItems;
+  const index = baseNavItems.findIndex((item) => item.href === "/works");
+  const items = [...baseNavItems];
+  items.splice(index + 1, 0, { ...insightsNavItem });
+  return items;
+}
+
+/**
+ * TOP（LP）専用の細い固定ヘッダー。共通の Header は TOP でだけ非表示にしている（globals.css）。
+ * 氏名と「初回30分無料相談」ボタンを常に表示し、下端の金色の線がスクロール量に合わせて伸びる。
+ */
+export function LpHeader() {
+  const name = businessProfile.find((row) => row.label === "事業者")?.value;
+  const navItems = getNavItems();
+  return (
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/90 backdrop-blur">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-fg focus:px-3 focus:py-2 focus:text-sm focus:text-bg"
+      >
+        本文へスキップ
+      </a>
+      <div className="mx-auto flex h-14 w-full max-w-[75rem] items-center justify-between gap-4 px-5 sm:px-8">
+        <Link href="/" className="text-base font-bold tracking-tight text-fg">
+          {name}
+        </Link>
+        <nav aria-label="サイト" className="flex items-center gap-1">
+          <ul className="hidden items-center gap-1 lg:flex">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="rounded-md px-3 py-2 text-sm text-muted decoration-gold decoration-2 underline-offset-[6px] transition-colors hover:text-fg hover:underline"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/contact"
+            className="lp-cta ml-2 whitespace-nowrap rounded-full bg-accent px-4 py-2 text-xs font-bold text-inverse-fg sm:text-sm"
+          >
+            {homeHeaderCta}
+          </Link>
+        </nav>
+      </div>
+      {/* ページ全体を通る金色の線の始まり。スクロール量に合わせて伸びる */}
+      <span aria-hidden className="lp-progress absolute inset-x-0 -bottom-px h-0.5 bg-gold" />
+    </header>
+  );
+}
