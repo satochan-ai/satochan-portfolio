@@ -7,7 +7,8 @@ const ALL = "all";
 const SCOPE_ID = "works-filter";
 
 /**
- * /works の制作物の絞り込み。見た目と操作は Insights のカテゴリ絞り込みに合わせる。
+ * /works の制作物の絞り込み。操作は Insights のカテゴリ絞り込みに合わせ、見た目は TOP のボタンの決まり
+ * （角丸の全幅ボタン、選んだものは Verdy Green の塗り＋太字＋影、押すと少し沈む）に揃える。
  * カードはサーバー側で全件描画し、ここでは CSS で出し分けるだけにする。
  * - カード：data-work-categories（空白区切りの分類）
  * - 見出しを含むまとまり：data-work-group（該当カードがなければまとまりごと隠す）
@@ -56,9 +57,9 @@ export function WorksFilter({
         <style>{`#${SCOPE_ID} [data-work-categories]:not(${match}), #${SCOPE_ID} [data-work-group]:not(:has(${match})) { display: none; }`}</style>
       )}
 
-      <div className="border-t border-line/70 bg-bg py-2.5">
+      <div className="border-y border-line/70 bg-bg py-5">
         <div className="mx-auto w-full max-w-page px-5 sm:px-8">
-          <div role="group" aria-label="制作物を分類で絞り込む" className="flex flex-wrap gap-2">
+          <div role="group" aria-label="制作物を分類で絞り込む" className="flex flex-wrap gap-2.5">
             {[{ value: ALL, label: "すべて" }, ...options].map((option) => {
               const active = option.value === selected;
               return (
@@ -67,10 +68,10 @@ export function WorksFilter({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelected(option.value)}
-                  className={`btn-press rounded-full border px-4 py-2 text-sm transition-colors ${
+                  className={`svc-press min-h-11 rounded-full border px-5 py-2.5 text-sm transition-colors ${
                     active
-                      ? "border-accent bg-accent text-bg"
-                      : "border-line bg-bg text-muted hover:border-fg/40 hover:text-fg"
+                      ? "border-accent bg-accent font-bold text-inverse-fg shadow-[0_8px_18px_-10px_color-mix(in_srgb,var(--color-dark)_60%,transparent)]"
+                      : "border-line bg-bg font-medium text-fg hover:border-accent hover:text-accent"
                   }`}
                 >
                   {option.label}
