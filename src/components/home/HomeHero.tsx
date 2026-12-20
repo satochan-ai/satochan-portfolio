@@ -6,6 +6,7 @@ import { portfolioVideo } from "@/content/works";
 
 import { CountUp } from "./CountUp";
 import { HeroVideoPanel } from "./HomeVideo";
+import { LpDrift } from "./LpDrift";
 
 /** 実績数字（大きな数字＋小さいラベル）。読み上げ順はラベル→数字、見た目は数字を上に置く */
 function HeroStats({ className, size }: { className: string; size: string }) {
@@ -45,6 +46,9 @@ export function HomeHero() {
       aria-labelledby="hero-title"
       className="lp-on-dark relative isolate z-10 flex min-h-[calc(100svh-3.5rem)] flex-col overflow-x-clip bg-dark text-inverse-fg"
     >
+      {/* 背景：金色の線と輪がゆっくり漂う（装飾） */}
+      <LpDrift />
+
       {/* 背面の輪郭文字（装飾）。小さく薄く置き、スクロールで最大24pxだけ横へ動く */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[8%] -z-10 select-none overflow-hidden">
         <p

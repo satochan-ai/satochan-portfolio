@@ -2,11 +2,12 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
-import { homeFaq, homeFinal, homePricing, homeProcessBadges } from "@/content/home";
+import { homeFaq, homeFinal, homePricing, homeProblems, homeProblemsClosing, homeProcessBadges } from "@/content/home";
 import { hasVisibleInsights, insightsNavItem } from "@/content/insights";
 import { businessProfile, contactSteps, navItems, proofPoints, proofRegistrations } from "@/content/site";
 
 import { CountUp } from "./CountUp";
+import { LpDrift } from "./LpDrift";
 
 /**
  * トップページ（LP）の各セクション（ヒーロー・解決の流れ・できること・実績は別ファイル）。
@@ -30,6 +31,44 @@ function MaskTitle({ id, lines, className }: { id: string; lines: string[]; clas
         </span>
       ))}
     </h2>
+  );
+}
+
+/** 付箋の静止時の角度（小さく傾けるだけ。動きを止めても付箋に見える） */
+const noteTilts = [-1.6, 1.2, -0.8, 1.6, -1.2, 0.8];
+
+/**
+ * 4-2 困りごと（白）：付箋のような短文カード6枚と、Verdy Green に反転した締めの1枚。
+ * スマート調整の大きさに合わせ、カードは低く・文字は一段小さく置く。傾きは内側の <p> に付け、順次表示の動きと分ける。
+ */
+export function HomeProblems() {
+  return (
+    <section id="problems" aria-labelledby="problems-title" className="border-t border-line/70 bg-bg py-16 sm:py-24 lg:py-28">
+      <div className="mx-auto w-full max-w-[75rem] px-5 sm:px-8">
+        <header data-lp-reveal className="lp-mask-host">
+          <p className="text-eyebrow font-medium uppercase text-accent">お悩み</p>
+          <MaskTitle id="problems-title" lines={["こんなところで、", "仕事が止まっていませんか？"]} className={sectionTitle} />
+        </header>
+        <ul className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+          {homeProblems.map((text, index) => (
+            <li key={text} data-lp-reveal style={delay(index)}>
+              <p
+                className="flex min-h-24 items-end rounded-card border border-line bg-surface p-5 text-base font-bold leading-snug text-fg shadow-[0_8px_20px_-14px_color-mix(in_srgb,var(--color-dark)_40%,transparent)] sm:min-h-28 sm:text-lg [word-break:auto-phrase]"
+                style={{ transform: `rotate(${noteTilts[index]}deg)` }}
+              >
+                {text}
+              </p>
+            </li>
+          ))}
+          <li data-lp-reveal className="sm:col-span-2" style={delay(homeProblems.length)}>
+            <p className="flex min-h-24 items-end rounded-card bg-accent p-5 text-xl font-bold leading-snug text-inverse-fg sm:min-h-28 sm:text-2xl [word-break:auto-phrase]">
+              {homeProblemsClosing}
+              <span aria-hidden className="ml-3 text-accent-on-dark">&rarr;</span>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -115,7 +154,7 @@ export function HomeProcess() {
   );
 }
 
-/** 4-7 FAQ（3問・各回答2行まで。開くまで回答は表示しない。全件は /services へ案内） */
+/** 4-8 FAQ（5問・各回答2行まで。開くまで回答は表示しない。全件は /services へ案内） */
 export function HomeFaq() {
   return (
     <section id="home-faq" aria-labelledby="home-faq-title" className="border-t border-line/70 bg-surface py-16 sm:py-24 lg:py-28">
@@ -135,11 +174,12 @@ export function HomeFaq() {
   );
 }
 
-/** 4-8 最終CTA（濃緑）。ページを通ってきた金色の線が、ここで横に伸びて完成する */
+/** 4-9 最終CTA（濃緑）。背景で金色の線が漂い、ページを通ってきた金色の線がここで横に伸びて完成する */
 export function HomeFinal() {
   const [first, second] = homeFinal.headline.split("、");
   return (
-    <section id="home-contact" aria-labelledby="home-contact-title" className="lp-on-dark border-t border-inverse-fg/10 bg-dark py-16 text-inverse-fg sm:py-24 lg:py-28">
+    <section id="home-contact" aria-labelledby="home-contact-title" className="lp-on-dark relative isolate overflow-hidden border-t border-inverse-fg/10 bg-dark py-16 text-inverse-fg sm:py-24 lg:py-28">
+      <LpDrift variant="b" />
       <div data-lp-reveal className="lp-mask-host mx-auto w-full max-w-[75rem] px-5 sm:px-8">
         <MaskTitle
           id="home-contact-title"
