@@ -171,6 +171,18 @@ export const proofRegistrations: string[] = [
 ];
 
 /**
+ * 交流会の開催実績（本人確認済みの確定値。基準日: 2026年12月）。
+ * /profile と /works の交流会申込サイトにだけ表示する。TOPには載せない。
+ * 過去時点の記録（Insights記事など）は当時の実績として維持するため、ここへ合わせて書き換えない。
+ */
+export const meetupRecord = {
+  /** /profile に置く統一表記 */
+  profileText: "SES・IT営業交流会を企画・主催。2026年12月までに全9回開催し、延べ306名が参加。",
+  /** /works の交流会申込サイトに添える短い表記 */
+  worksText: "全9回開催し、延べ306名が参加（2026年12月時点）",
+} as const;
+
+/**
  * ファーストビューの実績表示。数値は上の proofPoints と同じ事実。
  * footnoteLabel がある項目は概算のため、proofPoints の注記（トップの #proof-note）へ案内する。
  */
