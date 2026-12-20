@@ -1,6 +1,10 @@
 import Link from "next/link";
 
-import { businessImpactMetrics, proofPoints } from "@/content/site";
+import {
+  businessImpactMetrics,
+  proofPoints,
+  proofRegistrations,
+} from "@/content/site";
 
 export function Proof() {
   const footnotes = proofPoints.filter((point) => point.footnote);
@@ -49,6 +53,20 @@ export function Proof() {
             </div>
           ))}
         </dl>
+
+        {proofRegistrations.length > 0 && (
+          <ul className="mt-8 space-y-1">
+            {proofRegistrations.map((item) => (
+              <li key={item} className="flex gap-2 text-sm font-medium text-fg">
+                <span
+                  aria-hidden
+                  className="mt-2 size-1 shrink-0 rounded-full bg-accent"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {footnotes.length > 0 && (
           <ul id="proof-note" className="mt-8 space-y-1 scroll-mt-24">
