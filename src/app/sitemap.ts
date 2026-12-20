@@ -7,10 +7,10 @@ export const dynamic = "force-static";
 
 // 記事以外のページの最終更新日。ページに表示する内容を変えたときに、その日付へ更新する（ビルド時刻は使わない）。
 const pageUpdatedAt = {
-  home: "2026-12-12",
+  home: "2026-12-20",
   services: "2026-12-12",
   works: "2026-12-16",
-  profile: "2026-12-15",
+  profile: "2026-12-20",
   contact: "2026-12-14",
 };
 

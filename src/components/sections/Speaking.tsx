@@ -4,11 +4,17 @@ type Talk = {
   date: string;
   title: string;
   category: string;
-  audience: string;
+  /** 対象・形式。登録実績など、対象を持たない項目では省略する。 */
+  audience?: string;
   topics: string[];
   /** 補足説明。必要な実績のみ。 */
   summary?: string;
   upcoming: boolean;
+  /**
+   * 状態表示の上書き。登壇・研修の実施実績ではない項目（講師登録など）を
+   * 「実施済み」と区別して表示するために使う。
+   */
+  statusLabel?: string;
 };
 
 const talks: Talk[] = [
@@ -73,6 +79,17 @@ const talks: Talk[] = [
       "生成AIを安全に業務で活用する方法、AIへの指示の出し方、採用業務を題材にした操作実演、AIの出力を人が確認・判断して実務で使える形に直す方法を伝え、参加者とのディスカッションを行いました。参加者アンケート（回答11件）では、「仕事に役立ちそう」が平均4.64 / 5でした。",
     upcoming: false,
   },
+  {
+    // 講師チームへの登録であり、研修の実施実績ではない。登壇回数・研修実施件数には数えない。
+    date: "2026.12.20",
+    title: "企業向けAI研修講師チーム登録",
+    category: "企業向けAI研修",
+    topics: [],
+    summary:
+      "企業向け生成AI・AIエージェント研修事業者の講師チームに登録しました。現在は個別研修案件の紹介待ちです。",
+    upcoming: false,
+    statusLabel: "登録済み",
+  },
 ];
 
 export function Speaking() {
@@ -104,14 +121,16 @@ export function Speaking() {
                     : "bg-surface text-muted"
                 }`}
               >
-                {talk.upcoming ? "開催予定" : "実施済み"}
+                {talk.statusLabel ?? (talk.upcoming ? "開催予定" : "実施済み")}
               </span>
             </div>
 
             <div>
               <p className="text-xs font-medium text-accent">{talk.category}</p>
               <h3 className="mt-1 text-h3 font-bold">{talk.title}</h3>
-              <p className="mt-1.5 text-sm text-muted">{talk.audience}</p>
+              {talk.audience && (
+                <p className="mt-1.5 text-sm text-muted">{talk.audience}</p>
+              )}
 
               {talk.topics.length > 0 && (
                 <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">

@@ -163,6 +163,14 @@ export const proofPoints: ProofPoint[] = [
 ];
 
 /**
+ * トップの実績サマリー（Proof）で、数値の実績の下に添える登録実績。
+ * 研修の実施実績ではないため、proofPoints の数値や登壇回数には加算しない。
+ */
+export const proofRegistrations: string[] = [
+  "企業向けAI研修講師チーム登録（2026年12月）",
+];
+
+/**
  * ファーストビューの実績表示。数値は上の proofPoints と同じ事実。
  * footnoteLabel がある項目は概算のため、proofPoints の注記（トップの #proof-note）へ案内する。
  */
