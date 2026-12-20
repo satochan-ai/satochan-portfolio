@@ -1,3 +1,5 @@
+import { meetupRecord } from "@/content/site";
+
 export type WorkStatusKind = "live" | "development" | "speaking" | "personal";
 
 export const portfolioVideo = {
@@ -100,6 +102,7 @@ export const works: Work[] = [
     highlights: [
       "申込受付・定員管理とGoogle Spreadsheetへの連携",
       "受付メールとキャンセル後の残席復元",
+      meetupRecord.worksText,
     ],
     stack: [
       "Next.js",
