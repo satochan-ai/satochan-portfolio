@@ -681,23 +681,28 @@ body:has(.lp) > header {
   }
 
   /* 動きは 20〜34 秒で往復するほど遅く。停止ボタン・動きを減らす設定では宣言されず静止する */
-  .lp[data-motion="on"] .lp-drift-a {
+  .lp[data-motion="on"] .lp-drift-a,
+  .svc[data-motion="on"] .lp-drift-a {
     animation: lp-drift-a 26s ease-in-out infinite alternate;
   }
 
-  .lp[data-motion="on"] .lp-drift-b {
+  .lp[data-motion="on"] .lp-drift-b,
+  .svc[data-motion="on"] .lp-drift-b {
     animation: lp-drift-b 22s ease-in-out infinite alternate;
   }
 
-  .lp[data-motion="on"] .lp-drift-c {
+  .lp[data-motion="on"] .lp-drift-c,
+  .svc[data-motion="on"] .lp-drift-c {
     animation: lp-drift-c 30s ease-in-out infinite alternate;
   }
 
-  .lp[data-motion="on"] .lp-drift-d {
+  .lp[data-motion="on"] .lp-drift-d,
+  .svc[data-motion="on"] .lp-drift-d {
     animation: lp-drift-b 34s ease-in-out infinite alternate-reverse;
   }
 
-  .lp[data-motion="on"] .lp-drift-glow {
+  .lp[data-motion="on"] .lp-drift-glow,
+  .svc[data-motion="on"] .lp-drift-glow {
     animation: lp-drift-glow 24s ease-in-out infinite alternate;
   }
 
@@ -712,6 +717,97 @@ body:has(.lp) > header {
   .lp:not([data-motion="on"]) .hero-flow__node,
   .lp:not([data-motion="on"]) .hero-flow__ring {
     animation: none;
+  }
+
+  /* =========================================================
+     /services 専用（.svc の内側だけ）。TOP の LP と同じ見せ方を、他ページへ効かせずに使う。
+     - 動きは .svc[data-motion="on"] のときだけ。data-motion は SvcMotion（クライアント）が付ける。
+       JS なし・動きを減らす設定・「動きを止める」ボタンの操作時は "off" のままで、内容はすべて最初から表示される
+     - 動かすのは transform と opacity のみ
+     ========================================================= */
+  .svc {
+    --svc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* カード：TOP の付箋カードと同じ影。マウス操作の端末では、表示後に少し浮き上がる */
+  .svc-card {
+    box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--color-dark) 45%, transparent);
+    transition: box-shadow 200ms var(--svc-ease);
+  }
+
+  .svc-press {
+    transition: transform 160ms var(--svc-ease);
+  }
+
+  .svc[data-motion="on"] .svc-press:active {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .svc-card:hover {
+      box-shadow: 0 18px 36px -18px color-mix(in srgb, var(--color-dark) 55%, transparent);
+    }
+
+    .svc[data-motion="on"] .svc-card.is-visible:hover {
+      transform: translateY(-3px);
+      transition:
+        box-shadow 200ms var(--svc-ease),
+        transform 200ms var(--svc-ease);
+      transition-delay: 0ms;
+    }
+
+    .svc[data-motion="on"] .svc-press:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* 順次表示：画面に入ったら下から静かに現れる（TOP と同じ距離と速さ） */
+  .svc[data-motion="on"] [data-svc-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity 1000ms var(--svc-ease),
+      transform 1000ms var(--svc-ease),
+      box-shadow 200ms var(--svc-ease);
+    transition-delay: var(--svc-delay, 0ms);
+  }
+
+  .svc[data-motion="on"] [data-svc-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* 金色の線：画面に入ると伸びる（横＝左から、縦＝上から） */
+  .svc-line-x {
+    transform-origin: left center;
+  }
+
+  .svc-line-y {
+    transform-origin: center top;
+  }
+
+  .svc[data-motion="on"] [data-svc-reveal] .svc-line-x {
+    transform: scaleX(0);
+    transition: transform 1000ms var(--svc-ease) 300ms;
+  }
+
+  .svc[data-motion="on"] [data-svc-reveal] .svc-line-y {
+    transform: scaleY(0);
+    transition: transform 1000ms var(--svc-ease) 300ms;
+  }
+
+  .svc[data-motion="on"] [data-svc-reveal].is-visible .svc-line-x,
+  .svc[data-motion="on"] [data-svc-reveal].is-visible .svc-line-y {
+    transform: none;
+  }
+
+  .svc :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  .svc .lp-on-dark :focus-visible,
+  .svc .lp-on-dark:focus-visible {
+    outline-color: var(--color-accent-on-dark);
   }
 
   .lp :focus-visible {
