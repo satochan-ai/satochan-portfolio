@@ -101,8 +101,9 @@ export function HomeProof({
                 <h3 id="proof-seminar" className="text-sm font-bold text-inverse-fg/85 [word-break:auto-phrase]">{s.title}</h3>
               </div>
               <p className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-tight">{s.figure}</p>
-              <p className="mt-1 text-sm font-bold text-accent-on-dark [word-break:auto-phrase]">{s.survey}</p>
               <p className="mt-3 text-sm leading-relaxed text-inverse-fg/85 sm:text-base [word-break:auto-phrase]">{s.line}</p>
+              {/* 直近の講座の参加者・実演・アンケート（数字はすべて homeSeminarRecord から） */}
+              <p className="mt-2 text-sm leading-relaxed text-accent-on-dark [word-break:auto-phrase]">{s.recent}</p>
               {/* 講師チーム登録は実施実績ではないため、小さな補足に留める */}
               <p className="mt-4 border-t border-inverse-fg/15 pt-3 text-xs leading-relaxed text-inverse-fg/75 [word-break:auto-phrase]">{s.registration}</p>
               <Link href={seminarHref} className="mt-auto inline-flex items-center gap-1.5 self-start pt-5 text-sm font-bold text-accent-on-dark underline-offset-4 hover:underline">

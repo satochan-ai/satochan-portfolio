@@ -15,14 +15,21 @@ function serviceByNo(no: string) {
 }
 
 /**
- * 生成AI講座の記録（出典：Insights「生成AI講座を、参加者の声から改善する」の公開本文）。
- * 開催は4回（2026年8月・9月・10月・12月）。アンケートは直近の12月15日の講座で、11件の回答。
- * 新しい数字は足さない。値を変えるときは記事の事実と合わせること。
+ * 生成AI講座の記録。
+ * - 出典：Insights「生成AI講座を、参加者の声から改善する」の公開本文（開催4回、12月15日の参加者15名・回答11件・回収率73%、
+ *   分かりやすさ4.45、仕事に役立ちそう4.64）
+ * - 操作実演の件数（12月15日に2件）は、2026-12-15 の講座の確定情報として指示書（2026-12-20）で本人確認済みとされたもの
+ * 新しい数字は足さない。値を変えるときは出典の事実と合わせること。
  */
 export const homeSeminarRecord = {
   count: 4,
   usefulScore: "4.64",
+  clarityScore: "4.45",
   responses: 11,
+  participants: 15,
+  responseRate: "73%",
+  demos: 2,
+  latestDate: "2026年12月15日",
   insightSlug: "improving-ai-training-from-participant-feedback",
 } as const;
 
@@ -109,7 +116,8 @@ export const homePackages = [
  * 実績欄（証明の序列）：大カード2枚 → 現場実績の帯 → 小カード3枚（見本・試作）。
  * 大カードの1行は指示書の文案。出典は works.ts（ses-meetup-site の summary）、
  * 講座は Insights 記事（12月15日の講座は説明・操作実演・ディスカッションの構成、題材は採用業務）と services.ts 05。
- * 講座の対象は既存の記録で確認できる「生成AI初心者向け」に留める（指示書の「営業・管理職・経営者向け」は記録が見つからないため使わない）。
+ * 講座の対象「営業・管理職・経営者向け」は、2026-12-15 に本人が確認した講座情報（主な参加者はSES営業、管理職、経営者）として
+ * 指示書（2026-12-20 追加指示）で確定したもの。
  */
 export const homeProof = {
   meetup: {
@@ -123,9 +131,11 @@ export const homeProof = {
   seminar: {
     title: "生成AI講座・登壇",
     label: "講師・登壇",
+    // アンケートの数字は recent の一文に入れ、数字表示は回数だけにして二重に見せない。
+    // \u2060（改行しない目印）で「4.64／5」の途中で折り返さないようにする
     figure: `講座${homeSeminarRecord.count}回`,
-    survey: `直近アンケート「仕事に役立ちそう」${homeSeminarRecord.usefulScore}／5（回答${homeSeminarRecord.responses}件）`,
-    line: "生成AI初心者向けに、安全な使い方と現場業務への当てはめを、実演を交えて伝えています。",
+    line: "営業・管理職・経営者向けに、安全な使い方と現場業務への当てはめを実演中心で伝えています。",
+    recent: `直近の${homeSeminarRecord.latestDate}は${homeSeminarRecord.participants}名が参加し、操作実演を${homeSeminarRecord.demos}件実施。アンケートは回収率${homeSeminarRecord.responseRate}（${homeSeminarRecord.participants}名中${homeSeminarRecord.responses}名）で、『分かりやすさ』${homeSeminarRecord.clarityScore}\u2060／\u20605、『仕事に役立ちそう』${homeSeminarRecord.usefulScore}\u2060／\u20605でした。`,
     // 出典：components/sections/Speaking.tsx（/profile）「…講師チームに登録しました。現在は個別研修案件の紹介待ちです。」
     registration: "企業向けAI研修講師チーム登録済み（2026年12月、個別案件の紹介待ち）",
   },
