@@ -483,6 +483,31 @@
   }
 }
 
+/* 濃緑の背景で漂う線・輪・明るみ（LpDrift）。往復させるので、行き先だけを書く */
+@keyframes lp-drift-a {
+  to {
+    transform: translate3d(48px, -28px, 0);
+  }
+}
+
+@keyframes lp-drift-b {
+  to {
+    transform: translate3d(-36px, 40px, 0);
+  }
+}
+
+@keyframes lp-drift-c {
+  to {
+    transform: translate3d(-40px, 24px, 0) rotate(8deg);
+  }
+}
+
+@keyframes lp-drift-glow {
+  to {
+    transform: translate3d(6%, -4%, 0) scale(1.06);
+  }
+}
+
 
 /* TOP（LP）では、共通ヘッダーの代わりに LP 専用ヘッダー（LpHeader）を出す。
    共通の Header コンポーネントは変更せず、.lp を含むページ（TOP）でだけ表示を外す。 */
@@ -683,6 +708,39 @@ body:has(.lp) > header {
 
   .lp[data-motion="on"] .lp-flow-line {
     transition: transform 800ms var(--lp-ease);
+  }
+
+  /* 濃緑のセクションの動く背景（LpDrift）。明るみは accent を薄く重ねるだけで、文字のコントラストを落とさない */
+  .lp-drift-glow {
+    background:
+      radial-gradient(circle at 28% 34%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 42%),
+      radial-gradient(circle at 76% 72%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 38%);
+  }
+
+  .lp-drift-c {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* 動きは 20〜34 秒で往復するほど遅く。停止ボタン・動きを減らす設定では宣言されず静止する */
+  .lp[data-motion="on"] .lp-drift-a {
+    animation: lp-drift-a 26s ease-in-out infinite alternate;
+  }
+
+  .lp[data-motion="on"] .lp-drift-b {
+    animation: lp-drift-b 22s ease-in-out infinite alternate;
+  }
+
+  .lp[data-motion="on"] .lp-drift-c {
+    animation: lp-drift-c 30s ease-in-out infinite alternate;
+  }
+
+  .lp[data-motion="on"] .lp-drift-d {
+    animation: lp-drift-b 34s ease-in-out infinite alternate-reverse;
+  }
+
+  .lp[data-motion="on"] .lp-drift-glow {
+    animation: lp-drift-glow 24s ease-in-out infinite alternate;
   }
 
   /* 輪郭だけの文字（装飾）。背景に退くよう薄く置く */

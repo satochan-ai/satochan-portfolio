@@ -3,11 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-import { homeFinal, homeFlowSteps, homeProblems } from "@/content/home";
+import { homeFinal, homeFlowSteps } from "@/content/home";
 
 type FlowWork = { title: string; image: string; imageAlt: string; status: string };
 
-/** 散らばった状態のずれ（整列した位置からの移動量と角度）。付箋6枚分 */
+/** 散らばった状態のずれ（整列した位置からの移動量と角度）。文字のない小さなカード6枚分 */
 const scatter = [
   { x: "-18%", y: "-30%", r: "-9deg" },
   { x: "22%", y: "-12%", r: "7deg" },
@@ -18,18 +18,18 @@ const scatter = [
 ];
 
 /**
- * 4-2 困りごとから解決までの流れ（このページ最大の動き）。
- * 以前の「困りごと」セクションはここへ統合し、困りごとは最初の場面のカードとして見せる
- * （パネルは装飾のため、読み上げ用に段階1へ同じ文の一覧を置く）。
- * 左の画面パネルを固定し、右の4段階をスクロールすると中身が切り替わる：
- * 1 困りごと（散らばったカード）→ 2 課題を整理（カードが整列）→ 3 試作（実在の制作画面）→ 4 使える形へ（流れ図）。
+ * 4-3 解決の流れ（このページ最大の動き）。
+ * 困りごとの文は直前のセクションで見せるため、ここのカードは文字のない形だけにして二重に見せない。
+ * 左の画面パネルを固定し、右の3段階をスクロールすると中身が切り替わる：
+ * 入口（散らばったカード）→ 1 課題を整理（カードが整列）→ 2 試作（実在の制作画面）→ 3 使える形へ（流れ図）。
  * - 段階の判定は IntersectionObserver（画面の中央の帯に入った段階）。動かすのは transform / opacity のみ
  * - 金色の縦線が進んだ段階まで伸びる
  * - スマホは上部に固定パネル、その下に各段階（同じ方式）
  * - パネルは装飾（aria-hidden）。内容は右の各段階の文で伝え、相談ボタンも右側に置く
  */
 export function HomeFlow({ work }: { work: FlowWork | null }) {
-  const [active, setActive] = useState(0);
+  // -1 は最初の段階に届く前（カードが散らばった状態）
+  const [active, setActive] = useState(-1);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
@@ -45,17 +45,17 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
     return () => observer.disconnect();
   }, []);
 
-  const scattered = active === 0;
+  const scattered = active < 0;
 
   return (
     <section
       id="flow"
       aria-labelledby="flow-title"
-      className="lp-on-dark relative border-t border-inverse-fg/10 bg-dark py-16 text-inverse-fg sm:py-24 lg:pb-28 lg:pt-32"
+      className="lp-on-dark relative border-t border-inverse-fg/10 bg-dark py-16 text-inverse-fg sm:py-24 lg:py-28"
     >
       <div className="mx-auto w-full max-w-[75rem] px-5 sm:px-8">
         <header data-lp-reveal className="lp-mask-host max-w-3xl">
-          <p className="text-eyebrow font-medium uppercase text-gold">お悩みと解決の流れ</p>
+          <p className="text-eyebrow font-medium uppercase text-gold">解決の流れ</p>
           <h2 id="flow-title" className="mt-4 text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.2] [word-break:auto-phrase]">
             <span className="lp-mask"><span>止まっている仕事が、</span></span>
             <span className="lp-mask" style={{ "--lp-line": 1 } as CSSProperties}><span>動き出すまで。</span></span>
@@ -69,26 +69,27 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
               aria-hidden
               className="relative h-[32svh] min-h-[220px] overflow-hidden rounded-card border border-inverse-fg/15 bg-inverse-fg/[0.04] lg:h-[min(28rem,calc(100svh-12rem))]"
             >
-              {/* 場面1・2：付箋（散らばり → 整列） */}
-              <div className="lp-scene absolute inset-0 grid grid-cols-2 content-center gap-2 p-4 sm:grid-cols-3 sm:gap-3 sm:p-8" data-active={active <= 1}>
-                {homeProblems.map((text, index) => (
+              {/* 入口・場面1：文字のないカード（散らばり → 整列） */}
+              <div className="lp-scene absolute inset-0 grid grid-cols-2 content-center gap-2 p-4 sm:grid-cols-3 sm:gap-3 sm:p-8" data-active={active <= 0}>
+                {scatter.map((offset, index) => (
                   <span
-                    key={text}
-                    className="lp-chip rounded-lg bg-inverse-fg px-3 py-2.5 text-[0.6875rem] font-bold leading-snug text-dark shadow-lg sm:px-4 sm:py-4 sm:text-sm"
+                    key={index}
+                    className="lp-chip flex flex-col gap-1.5 rounded-lg bg-inverse-fg px-3 py-3 shadow-lg sm:gap-2 sm:px-4 sm:py-5"
                     style={
                       {
                         "--lp-i": index,
-                        transform: scattered ? `translate(${scatter[index].x}, ${scatter[index].y}) rotate(${scatter[index].r})` : "none",
+                        transform: scattered ? `translate(${offset.x}, ${offset.y}) rotate(${offset.r})` : "none",
                       } as CSSProperties
                     }
                   >
-                    {text}
+                    <span className="h-1.5 w-4/5 rounded-full bg-dark/25" />
+                    <span className="h-1.5 w-1/2 rounded-full bg-dark/15" />
                   </span>
                 ))}
               </div>
 
-              {/* 場面3：実在の制作画面 */}
-              <div className="lp-scene absolute inset-0 flex items-center justify-center p-4 sm:p-8" data-active={active === 2}>
+              {/* 場面2：実在の制作画面 */}
+              <div className="lp-scene absolute inset-0 flex items-center justify-center p-4 sm:p-8" data-active={active === 1}>
                 {work && (
                   <div className="w-full max-w-xl overflow-hidden rounded-lg border border-inverse-fg/20 bg-bg shadow-2xl">
                     <div className="flex items-center gap-1.5 border-b border-line bg-surface px-3 py-2">
@@ -104,8 +105,8 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
                 )}
               </div>
 
-              {/* 場面4：整った流れ図 */}
-              <div className="lp-scene absolute inset-0 flex items-center justify-center p-4 sm:p-8" data-active={active === 3}>
+              {/* 場面3：整った流れ図 */}
+              <div className="lp-scene absolute inset-0 flex items-center justify-center p-4 sm:p-8" data-active={active === 2}>
                 <div className="flex w-full max-w-xl items-center justify-between gap-2">
                   {["困りごと", "整理", "試作", "運用"].map((label, index, all) => (
                     <div key={label} className="flex flex-1 items-center gap-2">
@@ -129,7 +130,7 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
             </div>
           </div>
 
-          {/* 4段階（見出し＋1行） */}
+          {/* 3段階（見出し＋1行） */}
           <ol className="relative pl-8 sm:pl-10">
             <span aria-hidden className="absolute bottom-0 left-2 top-0 w-px bg-inverse-fg/15 sm:left-3" />
             <span
@@ -155,14 +156,6 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
                 <p className="font-mono text-sm font-bold text-gold">0{index + 1}</p>
                 <h3 className="mt-2 text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight [word-break:auto-phrase]">{step.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-inverse-fg/80 [word-break:auto-phrase]">{step.line}</p>
-                {/* 困りごとのカードはパネル（装飾）に出しているため、読み上げ用に同じ文をここへ置く */}
-                {index === 0 && (
-                  <ul className="sr-only">
-                    {homeProblems.map((text) => (
-                      <li key={text}>{text}</li>
-                    ))}
-                  </ul>
-                )}
                 {index === homeFlowSteps.length - 1 && (
                   <a
                     href="/contact"
