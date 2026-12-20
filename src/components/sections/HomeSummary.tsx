@@ -225,7 +225,7 @@ export function HomePageLinks() {
       <div className="flex flex-col items-start gap-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-10">
         <Link
           href="/contact"
-          className="inline-flex items-center justify-center rounded-full bg-gold px-8 py-4 text-sm font-bold text-dark shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5"
+          className="home-cta inline-flex items-center justify-center rounded-full bg-gold px-8 py-4 text-sm font-bold text-dark"
         >
           相談する
         </Link>

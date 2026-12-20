@@ -464,47 +464,82 @@
 
 @layer components {
   /* =========================================================
-     トップページ専用のカード（TOP見た目刷新の試作）。他ページでは使わない。
-     影は既存の濃緑（#00260a）を薄く使い、新しい色は足さない。
-     浮き上がり（transform）は prefers-reduced-motion: no-preference のときだけ。
+     トップページ専用の部品（TOP見た目刷新の試作）。他ページでは使わない。
+     - 影の色は既存トークン --color-dark（#00260a）から作り、新しい色は足さない
+     - 動き（transform）は prefers-reduced-motion: no-preference のときだけ。
+       ホバーの動きは hover: hover かつ pointer: fine の端末だけ（タップで誤発火させない）
+     - 速さは 160〜200ms、減速の強い ease-out 曲線で、操作への反応を先に見せる
      ========================================================= */
+  .home-card,
+  .home-panel,
+  .home-cta {
+    --home-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --home-shadow: 0 1px 2px color-mix(in srgb, var(--color-dark) 5%, transparent),
+      0 6px 20px color-mix(in srgb, var(--color-dark) 6%, transparent);
+    --home-shadow-hover: 0 2px 4px color-mix(in srgb, var(--color-dark) 6%, transparent),
+      0 14px 32px color-mix(in srgb, var(--color-dark) 10%, transparent);
+  }
+
   /* クリックできない囲み（Insights の案内など）。影だけで、浮き上がらない */
   .home-panel {
     border-radius: var(--radius-card);
-    box-shadow:
-      0 1px 2px rgb(0 38 10 / 0.05),
-      0 6px 20px rgb(0 38 10 / 0.06);
+    box-shadow: var(--home-shadow);
   }
 
+  /* クリックできるカード（サービス・経験領域・制作実績） */
   .home-card {
     border-radius: var(--radius-card);
-    box-shadow:
-      0 1px 2px rgb(0 38 10 / 0.05),
-      0 6px 20px rgb(0 38 10 / 0.06);
+    box-shadow: var(--home-shadow);
     transition:
-      box-shadow 200ms ease-out,
-      border-color 200ms ease-out;
+      box-shadow 200ms var(--home-ease-out),
+      border-color 200ms ease;
+  }
+
+  /* ヒーローと CTA 帯のボタン（金・白） */
+  .home-cta {
+    box-shadow: var(--home-shadow);
+    transition: box-shadow 160ms var(--home-ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .home-card:hover {
-      box-shadow:
-        0 2px 4px rgb(0 38 10 / 0.06),
-        0 14px 32px rgb(0 38 10 / 0.1);
+    .home-card:hover,
+    .home-cta:hover {
+      box-shadow: var(--home-shadow-hover);
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .home-card {
       transition:
-        box-shadow 200ms ease-out,
-        border-color 200ms ease-out,
-        transform 200ms ease-out;
+        box-shadow 200ms var(--home-ease-out),
+        border-color 200ms ease,
+        transform 200ms var(--home-ease-out);
+    }
+
+    .home-cta {
+      transition:
+        box-shadow 160ms var(--home-ease-out),
+        transform 160ms var(--home-ease-out);
+    }
+
+    /* 押した瞬間だけ少し縮める（押せたことを返す） */
+    .home-card:active,
+    .home-cta:active {
+      transform: scale(0.98);
     }
 
     @media (hover: hover) and (pointer: fine) {
       .home-card:hover {
         transform: translateY(-3px);
+      }
+
+      .home-cta:hover {
+        transform: translateY(-2px);
+      }
+
+      .home-card:hover:active,
+      .home-cta:hover:active {
+        transform: translateY(-1px) scale(0.98);
       }
     }
   }
