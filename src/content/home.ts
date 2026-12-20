@@ -3,9 +3,10 @@
  * 軸：「仕事が止まる場所から、動き出すまでをスクロールで見せる」。
  * 事実は既存の content（site.ts / services.ts / works.ts）の範囲に限り、新しい実績・数字・料金・事例・顧客の声は作らない。
  * 指示書（2026-12-20）の確定文案はそのまま使い、それ以外は既存の文言から取って出典をコメントに残す。
- * 数値の正本は site.ts（proofPoints / heroStats）。
+ * 数値の正本は site.ts（proofPoints / heroStats / meetupRecord / businessImpactMetrics）と、下の homeSeminarRecord。
  */
 import { services } from "@/content/services";
+import { meetupRecord } from "@/content/site";
 
 function serviceByNo(no: string) {
   const service = services.find((s) => s.no === no);
@@ -13,13 +14,36 @@ function serviceByNo(no: string) {
   return service;
 }
 
-/** ヒーロー。見出しは指示書の確定文案。1行ずつマスク表示するため、行ごとに分けて持つ。 */
+/**
+ * 生成AI講座の記録。
+ * - 出典：Insights「生成AI講座を、参加者の声から改善する」の公開本文（開催4回、12月15日の参加者15名・回答11件・回収率73%、
+ *   分かりやすさ4.45、仕事に役立ちそう4.64）
+ * - 操作実演の件数（12月15日に2件）は、2026-12-15 の講座の確定情報として指示書（2026-12-20）で本人確認済みとされたもの
+ * 新しい数字は足さない。値を変えるときは出典の事実と合わせること。
+ */
+export const homeSeminarRecord = {
+  count: 4,
+  usefulScore: "4.64",
+  clarityScore: "4.45",
+  responses: 11,
+  participants: 15,
+  responseRate: "73%",
+  demos: 2,
+  latestDate: "2026年12月15日",
+  insightSlug: "improving-ai-training-from-participant-feedback",
+} as const;
+
+/** ヒーロー。見出し・説明文・マイクロコピーは指示書（2026-12-20、LPヘッドライン改善 案1）の確定文案。行ごとに分けて持つ。 */
 export const homeHero = {
-  headlineLines: ["営業・採用の“止まる場所”を、", "AIと仕組みで動かす。"],
-  // 指示書の説明文（事実：SES営業16年・採用約10年＝site.ts proofPoints、提供領域＝services.ts）
-  lead: "SES営業16年・採用約10年。営業・採用の現場で止まる仕事を整理し、AI活用、生成AI講座、HP・小規模業務ツールまで、使える形にします。",
+  headlineLines: ["営業・採用で止まる仕事を、", "AIと仕組みで前に進める。"],
+  // 事実：SES営業16年・採用約10年＝site.ts proofPoints、提供領域＝services.ts
+  lead: "SES営業16年・採用約10年。現場の困りごとを整理し、AI活用・生成AI講座から、HP・小規模業務ツールまで、使える形にします。",
   primaryCta: "初回30分、無料で相談する",
   secondaryCta: "できることを見る",
+  /** CTA の下に置く小さな一文 */
+  microcopy: "初回30分無料／課題の整理だけでもご相談いただけます",
+  /** 動画の下の一文（指示書の文案。数字は meetupRecord・homeSeminarRecord から組み立てる） */
+  note: `交流会${meetupRecord.count}回・延べ${meetupRecord.participants}名の運営と申込サイトの実運用、生成AI講座${homeSeminarRecord.count}回。現場で確かめた範囲から、小さく形にします。`,
   /** 背面の巨大な輪郭文字（装飾） */
   backdrop: "現場 × AI",
 };
@@ -59,40 +83,89 @@ export const homeFlowWorkSlug = "ses-meetup-site";
 /**
  * できること（商品パッケージ）。名前は指示書の表記、「こんな方に」は services.ts の home.example、
  * できることは各サービスの examples / support / deliverables の語句から3点。
+ * evidence は根拠チップ（指示書の文案）。実績欄のカードと同じ事実だけを指す。
  */
 export const homePackages = [
   {
     no: "03",
     name: "AI活用・業務改善支援",
     points: ["業務の棚卸し", "AI活用候補の整理", "小さく試せる運用への落とし込み"],
+    evidence: "申込サイト実運用・業務ツールの試作",
   },
   {
     no: "05",
     name: "生成AI講座・研修",
     points: ["入門編：基本と安全に使うための注意点", "実践編：参加者自身の業務への当てはめ", "事前に課題を伺って内容を組み立て"],
+    evidence: `講座${homeSeminarRecord.count}回・アンケート${homeSeminarRecord.usefulScore}／5`,
   },
   {
     no: "06",
     name: "HP制作・リニューアル",
     points: ["ヒアリングをもとに制作・リニューアル", "申込フォーム・更新しやすい構成の相談", "公開後の軽微な修正・運用の相談"],
+    evidence: "制作見本3件（受注実績ではありません）",
   },
   {
     no: "04",
     name: "小規模業務ツール制作",
     points: ["申込フォームと管理表の連携", "簡易ダッシュボード", "必要な機能に絞って試作し、使ってから判断"],
+    evidence: "申込・管理の実運用",
   },
 ].map((item) => ({ ...item, service: serviceByNo(item.no) }));
 
-/** 実績・制作見本の横スクロール。実在の制作物（運用中・デモ・試作）→ 架空の制作見本 の順。 */
-export const homeShowcaseSlugs = [
-  "ses-meetup-site",
-  "recruitment-insight",
-  "matchpilot",
-  "sample-hoshimado",
-  "sample-northlight-digital",
-  "sample-tomoshibi",
+/**
+ * 実績欄（証明の序列）：大カード2枚 → 現場実績の帯 → 小カード3枚（見本・試作）。
+ * 大カードの1行は指示書の文案。出典は works.ts（ses-meetup-site の summary）、
+ * 講座は Insights 記事（12月15日の講座は説明・操作実演・ディスカッションの構成、題材は採用業務）と services.ts 05。
+ * 講座の対象「営業・管理職・経営者向け」は、2026-12-15 に本人が確認した講座情報（主な参加者はSES営業、管理職、経営者）として
+ * 指示書（2026-12-20 追加指示）で確定したもの。
+ */
+export const homeProof = {
+  meetup: {
+    slug: "ses-meetup-site",
+    title: "SES・IT営業交流会／申込サイト",
+    label: "実運用",
+    figure: `全${meetupRecord.count}回・延べ${meetupRecord.participants}名`,
+    figureNote: `（${meetupRecord.asOf}時点）`,
+    line: "企画・主催から申込、定員、キャンセル対応までを実際に運用し、運営課題をもとに改善を続けています。",
+  },
+  seminar: {
+    title: "生成AI講座・登壇",
+    label: "講師・登壇",
+    // アンケートの数字は recent の一文に入れ、数字表示は回数だけにして二重に見せない。
+    // \u2060（改行しない目印）で「4.64／5」の途中で折り返さないようにする
+    figure: `講座${homeSeminarRecord.count}回`,
+    line: "営業・管理職・経営者向けに、安全な使い方と現場業務への当てはめを実演中心で伝えています。",
+    recent: `直近の${homeSeminarRecord.latestDate}は${homeSeminarRecord.participants}名が参加し、操作実演を${homeSeminarRecord.demos}件実施。アンケートは回収率${homeSeminarRecord.responseRate}（${homeSeminarRecord.participants}名中${homeSeminarRecord.responses}名）で、『分かりやすさ』${homeSeminarRecord.clarityScore}\u2060／\u20605、『仕事に役立ちそう』${homeSeminarRecord.usefulScore}\u2060／\u20605でした。`,
+    // 出典：components/sections/Speaking.tsx（/profile）「…講師チームに登録しました。現在は個別研修案件の紹介待ちです。」
+    registration: "企業向けAI研修講師チーム登録済み（2026年12月、個別案件の紹介待ち）",
+  },
+};
+
+/**
+ * 小カード（見本・試作）。各3行は works.ts の summary から言い換えずに取った範囲で書く。
+ * 制作見本は代表1件だけ置き、残りは /works へ誘導する。
+ */
+export const homeProofSmall = [
+  {
+    slug: "recruitment-insight",
+    problem: "候補者・求人・企業・選考の情報が分かれ、停滞や次の対応が見えにくい",
+    confirmed: "人材紹介会社へのヒアリングをもとに設計し、顧客へのデモ説明を経験",
+    boundary: "受注・納品実績ではありません",
+  },
+  {
+    slug: "matchpilot",
+    problem: "SES営業の接点・打ち合わせ・次回アクションが散らばる",
+    confirmed: "サンプルデータで画面と管理項目を検討",
+    boundary: "導入実績・営業判断への効果は未検証",
+  },
+  {
+    slug: "sample-northlight-digital",
+    problem: "複数の事業を1ページで比べにくい",
+    confirmed: "対象・提供内容・進め方・料金目安をタブで比べる構成を制作",
+    boundary: "架空の会社の制作見本で、受注実績ではありません",
+  },
 ];
-/** 制作見本に常時表示する断り書き（指示書の文言） */
+/** 制作見本に常時表示する断り書き（既存の文言） */
 export const homeSampleNotice = "制作見本／架空の事例です。受注実績ではありません";
 
 /**

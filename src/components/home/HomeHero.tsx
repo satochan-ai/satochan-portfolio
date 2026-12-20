@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 
 import { homeHero } from "@/content/home";
 import { heroStats, proofPoints } from "@/content/site";
-import { portfolioVideo } from "@/content/works";
 
 import { CountUp } from "./CountUp";
 import { HeroVideoPanel } from "./HomeVideo";
@@ -89,6 +88,7 @@ export function HomeHero() {
                 {homeHero.secondaryCta} <span aria-hidden>&darr;</span>
               </a>
             </div>
+            <p className="mt-3 text-xs text-inverse-fg/80 sm:text-sm [word-break:auto-phrase]">{homeHero.microcopy}</p>
             <HeroStats
               className="mt-10 hidden grid-cols-3 gap-6 border-t border-inverse-fg/15 pt-6 lg:grid"
               size="text-[clamp(1.75rem,2.6vw,2.375rem)]"
@@ -98,7 +98,8 @@ export function HomeHero() {
           {/* 主役のパネル：ごくわずかに傾け、次のセクションへ少しだけ食い込ませる */}
           <div className="relative z-10 lg:translate-y-12 lg:rotate-[-1deg]">
             <HeroVideoPanel />
-            <p className="mt-3 text-[0.6875rem] leading-relaxed text-inverse-fg/75 lg:rotate-[1deg]">{portfolioVideo.note}</p>
+            {/* 冒頭の一文（指示書）。公開ツールの検証状況は /works の各ツールに記載がある */}
+            <p className="mt-3 text-xs leading-relaxed text-inverse-fg/80 lg:rotate-[1deg] [word-break:auto-phrase]">{homeHero.note}</p>
           </div>
         </div>
 

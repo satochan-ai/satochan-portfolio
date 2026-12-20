@@ -526,28 +526,10 @@ body:has(.lp) > header {
      ========================================================= */
   .lp {
     --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --lp-shadow: 0 1px 2px color-mix(in srgb, var(--color-dark) 6%, transparent),
-      0 12px 32px color-mix(in srgb, var(--color-dark) 10%, transparent);
-    --lp-shadow-hover: 0 2px 4px color-mix(in srgb, var(--color-dark) 8%, transparent),
-      0 20px 44px color-mix(in srgb, var(--color-dark) 16%, transparent);
-  }
-
-  .lp-card {
-    border-radius: var(--radius-card);
-    box-shadow: var(--lp-shadow);
-    transition:
-      box-shadow 200ms var(--lp-ease),
-      border-color 200ms ease;
   }
 
   .lp-cta {
     transition: box-shadow 160ms var(--lp-ease);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .lp-card:hover {
-      box-shadow: var(--lp-shadow-hover);
-    }
   }
 
   /* 順次表示：画面に入ったら下から静かに現れる。--lp-delay で要素ごとにずらす（40ms 間隔・上限あり） */
@@ -598,43 +580,19 @@ body:has(.lp) > header {
   }
 
   /* カードとボタン：浮き上がりと押下（マウス操作の端末だけ浮き上がる） */
-  .lp[data-motion="on"] .lp-card {
-    transition:
-      box-shadow 200ms var(--lp-ease),
-      border-color 200ms ease,
-      transform 200ms var(--lp-ease);
-  }
-
   .lp[data-motion="on"] .lp-cta {
     transition:
       box-shadow 160ms var(--lp-ease),
       transform 160ms var(--lp-ease);
   }
 
-  .lp[data-motion="on"] .lp-card:active,
   .lp[data-motion="on"] .lp-cta:active {
     transform: scale(0.98);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .lp[data-motion="on"] .lp-card:hover {
-      transform: translateY(-3px);
-    }
-
     .lp[data-motion="on"] .lp-cta:hover {
       transform: translateY(-2px);
-    }
-  }
-
-  /* 画像の小さな拡大（scale 1.02） */
-  .lp-zoom {
-    transition: transform 600ms var(--lp-ease);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .lp[data-motion="on"] .lp-card:hover .lp-zoom,
-    .lp[data-motion="on"] .lp-slide:hover .lp-zoom {
-      transform: scale(1.02);
     }
   }
 
@@ -747,20 +705,6 @@ body:has(.lp) > header {
   .lp-outline {
     color: transparent;
     -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent-on-dark) 14%, transparent);
-  }
-
-  /* 横スクロールの実績：スナップ */
-  .lp-rail {
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .lp-rail::-webkit-scrollbar {
-    display: none;
-  }
-
-  .lp-slide {
-    scroll-snap-align: center;
   }
 
   /* 動きを止めたとき・JS なしのとき：ヒーローの流れの光も止める（HeroBackground を使う場合） */

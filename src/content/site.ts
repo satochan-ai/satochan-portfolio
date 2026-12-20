@@ -172,14 +172,22 @@ export const proofRegistrations: string[] = [
 
 /**
  * 交流会の開催実績（本人確認済みの確定値。基準日: 2026年12月）。
- * /profile と /works の交流会申込サイトにだけ表示する。TOPには載せない。
+ * /profile・/works の交流会申込サイトと、TOP の実績欄（2026-12-20 の指示で追加）に表示する。
  * 過去時点の記録（Insights記事など）は当時の実績として維持するため、ここへ合わせて書き換えない。
  */
+const meetupCount = 9;
+const meetupParticipants = 306;
+const meetupAsOf = "2026年12月";
+
 export const meetupRecord = {
+  /** 開催回数・延べ参加者数・基準月（TOP の実績欄はここから組み立てる） */
+  count: meetupCount,
+  participants: meetupParticipants,
+  asOf: meetupAsOf,
   /** /profile に置く統一表記 */
-  profileText: "SES・IT営業交流会を企画・主催。2026年12月までに全9回開催し、延べ306名が参加。",
+  profileText: `SES・IT営業交流会を企画・主催。${meetupAsOf}までに全${meetupCount}回開催し、延べ${meetupParticipants}名が参加。`,
   /** /works の交流会申込サイトに添える短い表記 */
-  worksText: "全9回開催し、延べ306名が参加（2026年12月時点）",
+  worksText: `全${meetupCount}回開催し、延べ${meetupParticipants}名が参加（${meetupAsOf}時点）`,
 } as const;
 
 /**
