@@ -73,7 +73,8 @@ function runCountUp(el: HTMLElement) {
   if (!Number.isFinite(target)) return;
   const prefix = el.dataset.lpPrefix ?? "";
   const suffix = el.dataset.lpSuffix ?? "";
-  const duration = 1300;
+  // ゆっくり数え上げ、最後は静かに止まる
+  const duration = 1800;
   const start = performance.now();
   const format = (value: number) => `${prefix}${Math.round(value).toLocaleString("ja-JP")}${suffix}`;
   const step = (now: number) => {

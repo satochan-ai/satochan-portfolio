@@ -1,13 +1,6 @@
 import { HomeFlow } from "@/components/home/HomeFlow";
 import { HomeHero } from "@/components/home/HomeHero";
-import {
-  HomeBusinessInfo,
-  HomeFaq,
-  HomeFinal,
-  HomeProblems,
-  HomeProcess,
-  HomeStrengths,
-} from "@/components/home/HomeSections";
+import { HomeBusinessInfo, HomeFaq, HomeFinal, HomeProcess, HomeStrengths } from "@/components/home/HomeSections";
 import { HomeServices } from "@/components/home/HomeServices";
 import { HomeShowcase } from "@/components/home/HomeShowcase";
 import { LpHeader } from "@/components/home/LpHeader";
@@ -56,14 +49,13 @@ export default function Home() {
       )}
       {/*
         LP 構成：「仕事が止まる場所から、動き出すまでをスクロールで見せる」
-        ヘッダー（TOP専用）→ 1 ヒーロー → 2 困りごと → 3 解決の流れ（固定パネル）→ 4 できること（商品パッケージ）
-        → 5 強み → 6 実績・制作見本 → 7 進め方と料金 → 8 FAQ → 9 最終CTA → 事業者情報
+        ヘッダー（TOP専用）→ 1 ヒーロー → 2 困りごとから解決までの流れ（固定パネル）→ 3 できること（商品パッケージ）
+        → 4 強み（数字の帯）→ 5 実績・制作見本 → 6 進め方と料金 → 7 FAQ（3問）→ 8 最終CTA → 事業者情報
         動きは LpMotion がまとめて管理する（動きを減らす設定・停止ボタンでは静止表示）。
       */}
       <LpMotion>
         <LpHeader />
         <HomeHero />
-        <HomeProblems />
         <HomeFlow work={getFlowWork()} />
         <HomeServices />
         <HomeStrengths />

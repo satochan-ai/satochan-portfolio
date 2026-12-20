@@ -28,7 +28,7 @@ export const homeHero = {
 export const homeHeaderCta = "初回30分無料相談";
 
 /**
- * 困りごと（付箋のような短文カード）。指示書の例文。人物名・会社名・引用形式は付けない。
+ * 困りごと（解決の流れの最初の場面に出す短文カード）。指示書の例文。人物名・会社名・引用形式は付けない。
  * 対応する既存の課題：services.ts の consultationProblems・各サービスの problem。
  */
 export const homeProblems = [
@@ -39,7 +39,6 @@ export const homeProblems = [
   "転記と手作業に時間が取られている",
   "講座を受けても、現場の業務に落ちない",
 ];
-export const homeProblemsClosing = "整理すれば、仕組みにできます";
 
 /**
  * 解決の流れ（固定パネルの4段階）。見出し＋1行。
@@ -83,17 +82,6 @@ export const homePackages = [
   },
 ].map((item) => ({ ...item, service: serviceByNo(item.no) }));
 
-/**
- * 強み。指示書の3項目、1行はそれぞれ site.ts about・services.ts 03 support・04 after から。
- */
-export const homeStrengths = [
-  { title: "現場を知っている", line: "SES営業16年・採用業務約10年の実務経験があります。" },
-  { title: "課題を定義できる", line: "業務フローを整理し、AIに任せる工程と人が判断する工程を切り分けます。" },
-  { title: "試作して確かめられる", line: "必要な機能だけを小さく試し、本格的に作るべきか判断できます。" },
-];
-/** 強みの背景を流れる文字（装飾） */
-export const homeMarqueeWords = ["SES営業", "採用", "AI活用", "業務改善"];
-
 /** 実績・制作見本の横スクロール。実在の制作物（運用中・デモ・試作）→ 架空の制作見本 の順。 */
 export const homeShowcaseSlugs = [
   "ses-meetup-site",
@@ -118,10 +106,11 @@ export const homePricing = {
 export const homeProcessBadges = ["原則3営業日以内に返信", "30分・無料", "合意してから開始"];
 
 /**
- * FAQ（各2行まで）。回答は既存の文言から：
+ * FAQ（3問・各2行まで）。全件は /services#service-faq へ案内する。回答は既存の文言から：
  * 1 CTA帯「…といった段階でも構いません」、heroBadges「課題整理から対応」
- * 2 services.ts 03 home.support「既存のツールや運用の見直しで足りる場合は、新しいツールは作りません」
- * 3・4・5 serviceFaq の回答
+ * 2 services.ts 03 home.support「既存のツールや運用の見直しで足りる場合は、新しいツールは作りません」（/services に無いため TOP に残す）
+ * 3 serviceFaq の回答
+ * TOP から外した「制作後の相談」「相談だけでも大丈夫か」は /services の FAQ にある。
  */
 export const homeFaq = [
   {
@@ -133,16 +122,8 @@ export const homeFaq = [
     answer: "はい。既存のツールや運用の見直しで足りる場合は、新しいツールは作りません。",
   },
   {
-    question: "制作後の相談はできますか？",
-    answer: "使い方のご相談や軽微な修正には対応します。継続的な運用・保守や大きな改修は、内容に応じて別途ご相談ください。",
-  },
-  {
     question: "料金はどう決まりますか？",
     answer: "内容によって変わるため、一律の金額は設けていません。始める前にお見積もりをご提示し、お見積もりなしに費用は発生しません。",
-  },
-  {
-    question: "相談だけでも大丈夫ですか？",
-    answer: "はい。初回30分のご相談は無料です。困っていることと、対応できそうな範囲を確認します。",
   },
 ];
 
