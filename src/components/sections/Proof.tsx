@@ -13,22 +13,23 @@ export function Proof() {
     <section
       id="proof"
       aria-label="実績サマリー"
-      className="border-y border-line bg-surface py-14 sm:py-16"
+      className="border-t border-line/70 bg-bg py-20 sm:py-24"
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
-        <p className="mb-8 max-w-prose text-sm leading-relaxed text-muted">
+        <p className="mb-10 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
           営業と採用の現場で、どこで仕事が止まるか、どんな例外が起きるかを見てきました。
         </p>
-        <dl className="grid grid-cols-1 gap-y-8 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-0">
+        {/* 実績の帯。読み上げ順はラベル → 数値のまま、見た目だけ数値を先に出す */}
+        <dl className="grid grid-cols-1 divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {proofPoints.map((point, index) => (
-            <div key={point.label} className="group min-w-0">
-              <dt className="flex items-baseline gap-2 text-sm font-medium text-fg">
+            <div key={point.label} className="group flex min-w-0 flex-col py-7 sm:px-8 sm:py-10 sm:first:pl-0">
+              <dt className="mt-3 flex items-baseline gap-2 text-sm font-medium text-fg">
                 <span aria-hidden className="font-mono text-xs text-muted">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {point.label}
               </dt>
-              <dd className="mt-2 text-stat font-bold tracking-tight text-accent transition-colors duration-200 group-hover:text-accent-hover">
+              <dd className="order-first text-[clamp(2.75rem,6vw,4.25rem)] font-bold leading-none tracking-tight text-accent transition-colors duration-200 group-hover:text-accent-hover">
                 {point.value}
                 {point.unit && (
                   <span className="ml-0.5 align-super text-[0.45em] font-semibold text-muted">
@@ -139,7 +140,7 @@ export function BusinessImpactHighlights() {
     <section
       id="business-impact-summary"
       aria-labelledby="business-impact-summary-title"
-      className="border-t border-line/70 bg-bg py-14 sm:py-16"
+      className="border-t border-line/70 bg-bg py-20 sm:py-24"
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         <p className="text-eyebrow font-medium uppercase text-accent">

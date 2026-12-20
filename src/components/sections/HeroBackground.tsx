@@ -63,9 +63,6 @@ export function HeroBackground() {
         <circle className="hero-flow__node hero-flow__node--major hero-flow__node--decision" cx="290" cy="225" r="7" />
         <circle className="hero-flow__node hero-flow__node--major hero-flow__node--system" cx="445" cy="185" r="6" />
       </svg>
-
-      {/* 下部フェード（次セクション Proof の bg-surface へ自然につなぐ） */}
-      <div className="hero-fade absolute inset-x-0 bottom-0 h-40" />
     </div>
   );
 }

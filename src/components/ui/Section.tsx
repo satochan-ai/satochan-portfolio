@@ -23,6 +23,8 @@ type SectionProps = {
   titleAs?: "h1" | "h2";
   /** 上の余白と見出し下の余白を詰める。最初の内容を早く見せたいセクションで使う。 */
   compactTop?: boolean;
+  /** 上下の余白を広げる（トップページで使う）。既定は従来の余白。compactTop とは併用しない。 */
+  roomy?: boolean;
   children: ReactNode;
 };
 
@@ -37,15 +39,19 @@ export function Section({
   eyebrowVariant = "default",
   titleAs: Title = "h2",
   compactTop = false,
+  roomy = false,
   children,
 }: SectionProps) {
+  const spacingClass = compactTop
+    ? "pb-20 pt-4 sm:pb-28"
+    : roomy
+      ? "py-24 sm:py-32"
+      : "py-20 sm:py-28";
   return (
     <section
       id={id}
       aria-labelledby={title ? `${id}-title` : undefined}
-      className={`${toneClass[tone]} border-t border-line/70 ${
-        compactTop ? "pb-20 pt-4 sm:pb-28" : "py-20 sm:py-28"
-      }`}
+      className={`${toneClass[tone]} border-t border-line/70 ${spacingClass}`}
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         {(eyebrow || title || lead) && (

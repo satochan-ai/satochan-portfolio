@@ -47,7 +47,7 @@ export function BusinessProfile() {
 /** トップの「プロフィール」要約。/profile と同じ表を置き、詳細ページへ案内する。 */
 export function BusinessProfileSummary() {
   return (
-    <Section id="home-business-profile" eyebrow="プロフィール" title="プロフィール">
+    <Section id="home-business-profile" eyebrow="プロフィール" title="プロフィール" tone="surface" roomy>
       <BusinessProfileTable />
       <Link
         href="/profile"

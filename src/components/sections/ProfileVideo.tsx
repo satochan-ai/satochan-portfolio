@@ -10,7 +10,7 @@ export function ProfileVideo() {
     <section
       id="portfolio-video"
       aria-label={portfolioVideo.summary}
-      className="bg-bg pb-12 sm:pb-16"
+      className="bg-surface pb-24 sm:pb-32"
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         <PortfolioVideo

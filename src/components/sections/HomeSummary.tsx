@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { getCaseWorks } from "@/components/sections/SelectedWorks";
 import { Section } from "@/components/ui/Section";
+import { StaggerList } from "@/components/ui/StaggerList";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { hasVisibleInsights, insightsIntro, insightsNavItem } from "@/content/insights";
 import { featuredServices, formatServiceNumber, otherConsultationAnchorId } from "@/content/services";
@@ -18,18 +19,18 @@ export function CoreValues() {
     <section
       id="core-values"
       aria-labelledby="core-values-title"
-      className="bg-bg py-14 sm:py-16"
+      className="border-t border-line/70 bg-surface py-20 sm:py-24"
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         <h2 id="core-values-title" className="text-h3 font-bold">
           これまでの経験と専門領域
         </h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+        <StaggerList className="mt-8 grid gap-5 sm:grid-cols-3">
           {coreValues.map((value) => (
             <li key={value.title}>
               <Link
                 href={value.href}
-                className="group flex h-full flex-col rounded-card border border-line bg-surface p-6 transition-colors duration-200 hover:border-gold"
+                className="home-card group flex h-full flex-col border border-line bg-bg p-7 hover:border-gold"
               >
                 <span className="text-h3 font-bold text-fg [word-break:auto-phrase]">
                   {value.title}
@@ -43,7 +44,7 @@ export function CoreValues() {
               </Link>
             </li>
           ))}
-        </ul>
+        </StaggerList>
       </div>
     </section>
   );
@@ -61,13 +62,14 @@ export function ServicesSummary() {
       title="ご相談いただけるサービス"
       lead="SES営業と採用の実務経験をもとに、次の4つの領域でご相談を受けています。まず今の業務の進め方を伺い、そのうえで何から手を付けるかを一緒に決めます。"
       tone="surface"
+      roomy
     >
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <StaggerList className="grid gap-5 sm:grid-cols-2">
         {featuredServices.map((service, index) => (
           <li key={service.no}>
             <Link
               href={`/services#service-${service.no}`}
-              className="group flex h-full flex-col rounded-card border border-line bg-bg p-6 transition-colors duration-200 hover:border-gold"
+              className="home-card group flex h-full flex-col border border-line bg-bg p-7 hover:border-gold"
             >
               <span className="font-mono text-xs text-accent">{formatServiceNumber(index)}</span>
               <span className="mt-2 text-h3 font-bold text-fg [word-break:auto-phrase]">
@@ -82,9 +84,9 @@ export function ServicesSummary() {
             </Link>
           </li>
         ))}
-      </ul>
+      </StaggerList>
 
-      <p className="mt-8 border-l-2 border-accent pl-5">
+      <p className="mt-10 border-l-2 border-accent pl-5">
         <Link
           href={`/services#${otherConsultationAnchorId}`}
           className="text-sm font-medium text-accent hover:text-accent-hover hover:underline [word-break:auto-phrase]"
@@ -104,13 +106,15 @@ export function WorksSummary() {
       eyebrow="制作実績"
       eyebrowVariant="code"
       title="営業・採用の課題を、運用と試作で具体化。"
+      tone="surface"
+      roomy
     >
-      <ol className="border-t border-line">
+      <StaggerList as="ol" className="grid gap-3">
         {getCaseWorks().map((work) => (
-          <li key={work.slug} className="border-b border-line">
+          <li key={work.slug}>
             <Link
               href={`/works#work-${work.slug}`}
-              className="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 py-5 sm:flex sm:items-baseline sm:gap-6"
+              className="home-card group grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 border border-line bg-bg px-5 py-5 hover:border-gold sm:flex sm:items-baseline sm:gap-6 sm:px-7"
             >
               <span className="font-mono text-xs text-muted">事例 {work.caseNo}</span>
               <span className="text-base font-bold text-fg group-hover:text-accent [word-break:auto-phrase]">
@@ -129,12 +133,12 @@ export function WorksSummary() {
             </Link>
           </li>
         ))}
-      </ol>
+      </StaggerList>
 
       <div className="mt-10">
         <Link
           href="/works"
-          className="inline-flex items-center gap-2 rounded-full border border-fg/20 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/50"
+          className="inline-flex items-center gap-2 rounded-full border border-fg/20 bg-bg px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/50"
         >
           すべての制作物と事例を見る
           <span aria-hidden>&rarr;</span>
@@ -154,10 +158,10 @@ const basePageLinks = [
 /** 相談の流れ：/contact の「問い合わせ後の流れ」と同じ contactSteps を表示する。 */
 export function ConsultationFlow() {
   return (
-    <Section id="home-flow" title="相談の流れ" tone="surface">
-      <ol className="grid gap-x-6 gap-y-6 sm:grid-cols-3">
+    <Section id="home-flow" title="相談の流れ" roomy>
+      <StaggerList as="ol" className="grid gap-x-6 gap-y-6 sm:grid-cols-3">
         {contactSteps.map((step, index) => (
-          <li key={step.title} className="border-t border-line pt-4">
+          <li key={step.title} className="border-t-2 border-accent pt-5">
             <span className="font-mono text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
             <h3 className="mt-3 text-h3 font-bold [word-break:auto-phrase]">{step.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted [word-break:auto-phrase]">
@@ -165,7 +169,7 @@ export function ConsultationFlow() {
             </p>
           </li>
         ))}
-      </ol>
+      </StaggerList>
     </Section>
   );
 }
@@ -180,23 +184,25 @@ export function InsightsTeaser() {
     <section
       id="home-insights"
       aria-labelledby="home-insights-title"
-      className="border-t border-line/70 bg-surface py-14 sm:py-16"
+      className="border-t border-line/70 bg-bg py-20 sm:py-24"
     >
-      <div className="mx-auto flex w-full max-w-page flex-col gap-6 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-        <div className="max-w-prose">
-          <p className="text-eyebrow font-medium uppercase text-accent">{insightsIntro.eyebrow}</p>
-          <h2 id="home-insights-title" className="mt-3 text-h3 font-bold [word-break:auto-phrase]">
-            {insightsIntro.title}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{insightsIntro.description}</p>
+      <div className="mx-auto w-full max-w-page px-5 sm:px-8">
+        <div className="home-panel flex flex-col gap-6 border border-line bg-surface p-7 sm:p-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div className="max-w-prose">
+            <p className="text-eyebrow font-medium uppercase text-accent">{insightsIntro.eyebrow}</p>
+            <h2 id="home-insights-title" className="mt-3 text-h3 font-bold [word-break:auto-phrase]">
+              {insightsIntro.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{insightsIntro.description}</p>
+          </div>
+          <Link
+            href={insightsNavItem.href}
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-fg/20 bg-bg px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/50 lg:self-auto"
+          >
+            記事の一覧を見る
+            <span aria-hidden>&rarr;</span>
+          </Link>
         </div>
-        <Link
-          href={insightsNavItem.href}
-          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-fg/20 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/50 lg:self-auto"
-        >
-          記事の一覧を見る
-          <span aria-hidden>&rarr;</span>
-        </Link>
       </div>
     </section>
   );
@@ -214,11 +220,12 @@ export function HomePageLinks() {
       title="まずは、課題整理からご相談ください。"
       lead="「何をAI化すべきか分からない」「ツールにするべきか判断できない」といった段階でも構いません。"
       tone="dark"
+      roomy
     >
       <div className="flex flex-col items-start gap-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-10">
         <Link
           href="/contact"
-          className="inline-flex items-center justify-center rounded-full bg-accent-on-dark px-6 py-3.5 text-sm font-medium text-fg transition-colors hover:bg-inverse-fg"
+          className="inline-flex items-center justify-center rounded-full bg-gold px-8 py-4 text-sm font-bold text-dark shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5"
         >
           相談する
         </Link>

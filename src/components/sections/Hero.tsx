@@ -20,7 +20,7 @@ export function Hero() {
           />
         </p>
 
-        <h1 className="mt-6 max-w-[19ch] whitespace-pre-line text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-[1.14] tracking-[-0.02em] text-inverse-fg [word-break:auto-phrase]">
+        <h1 className="mt-6 max-w-[19ch] whitespace-pre-line text-[clamp(2.25rem,6.2vw,5.25rem)] font-bold leading-[1.14] tracking-[-0.02em] text-inverse-fg [word-break:auto-phrase]">
           {site.hero.headline}
         </h1>
 
@@ -29,15 +29,16 @@ export function Hero() {
         </p>
 
         <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+          {/* 金地に濃緑文字（#00260a / #a99968 = 5.81:1）。白ボタンも濃緑文字 */}
           <a
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-medium text-[#00260a] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            className="inline-flex items-center justify-center rounded-full bg-gold px-7 py-4 text-sm font-bold text-dark shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5"
           >
             業務改善について相談する
           </a>
           <a
             href="/works"
-            className="inline-flex items-center justify-center rounded-full border border-inverse-fg/30 px-6 py-3.5 text-sm font-medium text-inverse-fg transition-colors hover:border-inverse-fg/60 hover:bg-inverse-fg/10"
+            className="inline-flex items-center justify-center rounded-full bg-white px-7 py-4 text-sm font-bold text-dark shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5"
           >
             制作事例を見る
           </a>
@@ -45,10 +46,11 @@ export function Hero() {
 
         <p className="mt-4 text-xs text-inverse-fg/75">初回30分のご相談は無料</p>
 
-        <ul className="mt-12 grid max-w-xl grid-cols-3 gap-x-4 border-t border-inverse-fg/15 pt-6 sm:gap-x-8">
+        {/* 実績の帯。大きな数字＋小さいラベル */}
+        <ul className="mt-14 grid max-w-3xl grid-cols-3 divide-x divide-inverse-fg/15 rounded-card border border-inverse-fg/15 bg-inverse-fg/[0.04] py-5 sm:py-7">
           {heroStats.map((stat) => (
-            <li key={stat.label} className="flex min-w-0 flex-col gap-1">
-              <span className="text-2xl font-bold tracking-tight text-inverse-fg sm:text-3xl">
+            <li key={stat.label} className="flex min-w-0 flex-col gap-1.5 px-3 sm:px-8">
+              <span className="text-[1.625rem] font-bold leading-none tracking-tight text-inverse-fg sm:text-5xl">
                 {stat.value}
               </span>
               <span className="text-xs text-inverse-fg/75 [word-break:auto-phrase]">

@@ -450,17 +450,6 @@
     }
   }
 
-  .hero-fade {
-    /* 前半は透明のまま保ち、Hero 本文（highlights 行）へ被らせない。
-       後半だけで次セクション Proof の bg-surface へ blend する。 */
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 55%,
-      var(--color-surface) 100%
-    );
-  }
-
   /* Dark Hero 上ではフォーカスリングを明るい色にして視認性を確保する */
   .hero-surface a:focus-visible {
     outline-color: var(--color-accent-on-dark);
@@ -469,6 +458,54 @@
   @media (max-width: 639px) {
     .hero-grid {
       opacity: 0.16;
+    }
+  }
+}
+
+@layer components {
+  /* =========================================================
+     トップページ専用のカード（TOP見た目刷新の試作）。他ページでは使わない。
+     影は既存の濃緑（#00260a）を薄く使い、新しい色は足さない。
+     浮き上がり（transform）は prefers-reduced-motion: no-preference のときだけ。
+     ========================================================= */
+  /* クリックできない囲み（Insights の案内など）。影だけで、浮き上がらない */
+  .home-panel {
+    border-radius: var(--radius-card);
+    box-shadow:
+      0 1px 2px rgb(0 38 10 / 0.05),
+      0 6px 20px rgb(0 38 10 / 0.06);
+  }
+
+  .home-card {
+    border-radius: var(--radius-card);
+    box-shadow:
+      0 1px 2px rgb(0 38 10 / 0.05),
+      0 6px 20px rgb(0 38 10 / 0.06);
+    transition:
+      box-shadow 200ms ease-out,
+      border-color 200ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-card:hover {
+      box-shadow:
+        0 2px 4px rgb(0 38 10 / 0.06),
+        0 14px 32px rgb(0 38 10 / 0.1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home-card {
+      transition:
+        box-shadow 200ms ease-out,
+        border-color 200ms ease-out,
+        transform 200ms ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .home-card:hover {
+        transform: translateY(-3px);
+      }
     }
   }
 }
