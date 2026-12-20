@@ -1,15 +1,19 @@
-import { BusinessProfileSummary } from "@/components/sections/BusinessProfile";
-import { Hero, HeroBadges } from "@/components/sections/Hero";
+import { HomeHero } from "@/components/home/HomeHero";
 import {
-  ConsultationFlow,
-  CoreValues,
-  HomePageLinks,
-  InsightsTeaser,
-  ServicesSummary,
-  WorksSummary,
-} from "@/components/sections/HomeSummary";
+  HomeCta,
+  HomeFaq,
+  HomePricing,
+  HomeProblems,
+  HomeProcess,
+  HomeShowcase,
+  HomeStrengths,
+} from "@/components/home/HomeSections";
+import { HomeServices } from "@/components/home/HomeServices";
+import { LpMotion } from "@/components/home/LpMotion";
+import { BusinessProfileSummary } from "@/components/sections/BusinessProfile";
+import { InsightsTeaser } from "@/components/sections/HomeSummary";
 import { ProfileVideo } from "@/components/sections/ProfileVideo";
-import { BusinessImpactHighlights, Proof } from "@/components/sections/Proof";
+import { getHomeProducts } from "@/content/home";
 import { getSiteUrl, site } from "@/content/site";
 import { toJsonLd } from "@/lib/insights";
 
@@ -26,27 +30,25 @@ export default function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(websiteJsonLd) }} />
       )}
       {/*
-        構成順：ヒーロー → サービス概要 → 実績ハイライト → Insights → プロフィール（要約）→ 相談の流れ → CTA
-        - ヒーロー：Hero / HeroBadges
-        - サービス概要：ServicesSummary（03→05→06→04 と SES営業・採用の相談への導線）
-        - 実績ハイライト：Proof / CoreValues / BusinessImpactHighlights / WorksSummary / ProfileVideo
-        - Insights：InsightsTeaser
-        - プロフィール（要約）：BusinessProfileSummary
-        - 相談の流れ：ConsultationFlow
-        - CTA：HomePageLinks
+        LP 構成（商品説明の流れ）：
+        1 ヒーロー → 2 困りごと → 3 できること → 4 強み → 5 進め方 → 6 料金の考え方
+        → 7 実績・見本（＋紹介動画） → Insights 案内 → 事業者情報 → 8 よくある質問 → 9 CTA 帯
+        動きは LpMotion がまとめて管理する（動きを減らす設定・停止ボタンでは静止表示）。
       */}
-      <Hero />
-      <HeroBadges />
-      <ServicesSummary />
-      <Proof />
-      <CoreValues />
-      <BusinessImpactHighlights />
-      <WorksSummary />
-      <ProfileVideo />
-      <InsightsTeaser />
-      <BusinessProfileSummary />
-      <ConsultationFlow />
-      <HomePageLinks />
+      <LpMotion>
+        <HomeHero />
+        <HomeProblems />
+        <HomeServices products={getHomeProducts()} />
+        <HomeStrengths />
+        <HomeProcess />
+        <HomePricing />
+        <HomeShowcase />
+        <ProfileVideo />
+        <InsightsTeaser />
+        <BusinessProfileSummary />
+        <HomeFaq />
+        <HomeCta />
+      </LpMotion>
     </>
   );
 }
