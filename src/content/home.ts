@@ -50,6 +50,8 @@ export const homeHero = {
 
 /** ヘッダー。氏名は site.ts businessProfile「事業者」と同じ。 */
 export const homeHeaderCta = "初回30分無料相談";
+/** TOP 専用ヘッダーで氏名の後ろに「｜」で続ける表記（2026-12-21 本人決定）。他の箇所の名前表記には使わない */
+export const homeHeaderBrand = "SATOCHAN";
 
 /**
  * 困りごと（付箋のような短文カード。解決の流れの前に独立したセクションとして置く）。指示書の例文。人物名・会社名・引用形式は付けない。
