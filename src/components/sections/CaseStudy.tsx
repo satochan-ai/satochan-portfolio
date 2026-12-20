@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { KnowledgeFlow } from "@/components/sections/KnowledgeFlow";
+import { SvcSection } from "@/components/services/SvcSection";
 import { Section } from "@/components/ui/Section";
 import { Tag } from "@/components/ui/Tag";
 import { caseStudies, type CaseStudy as CaseStudyType } from "@/content/caseStudies";
@@ -60,16 +61,16 @@ function CaseStudyArticle({
     <article
       id={study.id}
       aria-labelledby={`${study.id}-title`}
-      className="scroll-mt-24 border-t border-line pt-10 first:border-t-0 first:pt-0"
+      data-svc-reveal
+      className="scroll-mt-24 rounded-card border border-line bg-bg p-6 shadow-[0_10px_24px_-16px_color-mix(in_srgb,var(--color-dark)_45%,transparent)] sm:p-8 lg:p-10"
     >
       <header className="max-w-prose">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-          <span className="font-mono text-muted">
+          <span className="font-mono text-base font-bold text-accent">
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className="font-medium text-accent">{study.category}</span>
-          <span aria-hidden className="h-3 w-px bg-line" />
-          <span className="text-muted">{study.statusLabelJa}</span>
+          <span className="inline-flex items-center rounded-full border border-accent/40 bg-accent-soft px-3 py-1 font-bold text-accent">{study.statusLabelJa}</span>
         </div>
         <h3
           id={`${study.id}-title`}
@@ -85,7 +86,7 @@ function CaseStudyArticle({
       {children && <div className="mt-10">{children}</div>}
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="space-y-8 border-l-2 border-line pl-6 sm:pl-8">
+        <div className="space-y-8 border-l-2 border-gold pl-6 sm:pl-8">
           <Block index={1} label={"課題"}>
             <Paragraphs items={study.problem} />
           </Block>
@@ -158,22 +159,25 @@ function CaseStudyArticle({
   );
 }
 
+/** /works の詳しい取り組み事例。薄緑の面に、事例ごとの白いカードを並べる（TOP・/services と同じ見せ方）。 */
 export function CaseStudy() {
   return (
-    <Section
+    <SvcSection
       id="case-study"
       eyebrow="事例紹介"
       title="何を課題と捉え、どう設計し、実際にどう使われているか。"
       lead="実運用・Demo・試作品を区別し、設計の判断と確認できている状態、検証の限界を紹介します。"
+      tone="surface"
+      space="lp"
     >
-      <div className="space-y-16">
+      <div className="space-y-6 sm:space-y-8">
         {caseStudies.map((study, index) => (
           <CaseStudyArticle key={study.id} study={study} index={index}>
             {study.id === "case-obsidian-ai" ? <KnowledgeFlow /> : null}
           </CaseStudyArticle>
         ))}
       </div>
-    </Section>
+    </SvcSection>
   );
 }
 

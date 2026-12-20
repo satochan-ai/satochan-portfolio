@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 
 /**
- * /services の動きをまとめて管理する（TOP の LpMotion と同じ考え方を、/services 専用に小さく持つ）。
+ * /services・/works の動きをまとめて管理する（TOP の LpMotion と同じ考え方を、TOP 以外のページ用に小さく持つ）。
  * - 動きを出すのは「JS が動いている」「動きを減らす設定がない」「動きを止めるボタンが押されていない」ときだけ。
  *   それ以外は data-motion="off" のままで、内容はすべて最初から表示される（globals.css の .svc を参照）
  * - 順次表示（[data-svc-reveal]）と、ページヘッダー・CTA の背景の漂い（LpDrift）を扱う

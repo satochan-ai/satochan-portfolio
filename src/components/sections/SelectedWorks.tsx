@@ -1,15 +1,43 @@
 import Image from "next/image";
 
-import { Section } from "@/components/ui/Section";
-import { StaggerList } from "@/components/ui/StaggerList";
-import { StatusBadge } from "@/components/ui/StatusBadge";
+import type { CSSProperties } from "react";
+
+import { SvcSection } from "@/components/services/SvcSection";
 import { Tag } from "@/components/ui/Tag";
 import {
   publicTools,
   works,
   type MiniCase as MiniCaseData,
   type Work,
+  type WorkStatusKind,
 } from "@/content/works";
+
+/** 順次表示のずらし（60ms 間隔、4つ目以降は積み上げない） */
+const delay = (index: number) => ({ "--svc-delay": `${Math.min(index, 3) * 60}ms` }) as CSSProperties;
+
+/**
+ * 公開状況のラベル。hover しなくても常に見える位置に置き、色面で区別する（色は既存トークンだけ）。
+ * 運用中＝Verdy Green の塗り、デモ・試作＝薄緑の面、講師・登壇＝緑の枠、個人利用＝薄い面。
+ * 制作見本は濃緑の面に金の文字とし、「架空／受注実績ではありません」を常に並べて表示する。
+ */
+const labelTone: Record<WorkStatusKind, string> = {
+  live: "bg-accent text-inverse-fg",
+  development: "border border-accent/40 bg-accent-soft text-accent",
+  speaking: "border border-accent text-accent",
+  personal: "border border-line bg-surface text-muted",
+};
+
+function WorkLabel({ work }: { work: Work }) {
+  const sample = work.slug.startsWith("sample-");
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${sample ? "bg-dark text-gold" : labelTone[work.statusKind]}`}>
+        {work.statusLabelJa}
+      </span>
+      {sample && <span className="text-xs font-bold text-fg">架空／受注実績ではありません</span>}
+    </div>
+  );
+}
 
 /** PROBLEM → APPROACH → CHANGED STATE の要約。compact指定でカード内向けに視覚強度を下げる。 */
 function MiniCase({
@@ -121,14 +149,17 @@ function WorkCard({
   anchorId,
   caseBase = "",
   showAiUsage = false,
-}: { work: Work } & CardOptions) {
+  index = 0,
+}: { work: Work; index?: number } & CardOptions) {
   const cardStack = work.cardStack ?? work.stack.slice(0, 4);
 
   return (
     <li
       id={anchorId}
       data-work-categories={work.filters.join(" ")}
-      className="work-card flex h-full flex-col overflow-hidden rounded-card border border-line bg-bg transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-[0_6px_16px_rgb(14_16_19/0.06)]"
+      data-svc-reveal
+      style={delay(index)}
+      className="work-card svc-card flex h-full scroll-mt-24 flex-col overflow-hidden rounded-card border border-line bg-bg"
     >
       <WorkThumb work={work} />
 
@@ -136,11 +167,9 @@ function WorkCard({
         {work.category && (
           <p className="mb-2 text-xs font-medium text-accent">{work.category}</p>
         )}
-        <div>
-          <StatusBadge kind={work.statusKind} label={work.statusLabelJa} />
-        </div>
+        <WorkLabel work={work} />
 
-        <h3 className="mt-3 text-h3 font-bold">{work.title}</h3>
+        <h3 className="mt-3 text-h3 font-bold [word-break:auto-phrase]">{work.title}</h3>
 
         <p className="mt-2.5 text-sm leading-relaxed text-muted">
           {work.summary}
@@ -228,8 +257,8 @@ function CaseWorkCard({ work }: { work: Work }) {
   const linkLabel = work.hrefLabel?.includes("Demo") ? "デモを見る" : "サイトを見る";
 
   return (
-    <li id={`work-${work.slug}`} data-work-categories={work.filters.join(" ")} className="scroll-mt-24">
-      <article className="work-card grid overflow-hidden rounded-card border border-line bg-bg transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-[0_6px_16px_rgb(14_16_19/0.06)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+    <li id={`work-${work.slug}`} data-work-categories={work.filters.join(" ")} data-svc-reveal className="work-card svc-card scroll-mt-24 overflow-hidden rounded-card border border-line bg-bg">
+      <article className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="relative aspect-16/10 w-full overflow-hidden border-b border-line bg-surface lg:aspect-auto lg:min-h-full lg:border-b-0 lg:border-r">
           {work.image ? (
             <Image
@@ -254,15 +283,15 @@ function CaseWorkCard({ work }: { work: Work }) {
         </div>
 
         <div className="flex flex-col p-6 sm:p-7 lg:p-10">
-          <p className="font-mono text-sm font-medium tracking-[0.14em] text-accent">
+          <p className="font-mono text-sm font-bold tracking-[0.14em] text-accent">
             事例 {work.caseNo}
           </p>
 
           {work.category && (
             <p className="mt-3 text-xs font-medium text-accent">{work.category}</p>
           )}
-          <div className="mt-2">
-            <StatusBadge kind={work.statusKind} label={work.statusLabelJa} />
+          <div className="mt-2.5">
+            <WorkLabel work={work} />
           </div>
 
           <h3 className="mt-3 text-h3 font-bold [word-break:auto-phrase] lg:text-h2">{work.title}</h3>
@@ -343,7 +372,7 @@ function CaseWorkCard({ work }: { work: Work }) {
  */
 function PublicTools() {
   return (
-    <div data-work-group className="mt-14 border-t border-line pt-10 sm:mt-16">
+    <div data-work-group className="mt-12 border-t border-line pt-10 sm:mt-14">
       <h3 className="font-mono text-eyebrow font-medium uppercase text-accent">
         公開ツール
       </h3>
@@ -351,10 +380,10 @@ function PublicTools() {
         営業・採用・AI活用の現場課題をもとに制作した、小規模な診断・チェックツールです。ブラウザ上で動作し、入力内容を外部へ送信しません。
       </p>
 
-      <StaggerList className="mt-6 grid gap-4 sm:grid-cols-2">
-        {publicTools.map((tool) => (
-          <li key={tool.slug} data-work-categories={tool.filters.join(" ")}>
-            <article className="work-card flex h-full flex-col rounded-card border border-line bg-bg p-5 transition-[border-color,box-shadow] duration-200 hover:border-gold hover:shadow-[0_6px_16px_rgb(14_16_19/0.06)] sm:p-6">
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+        {publicTools.map((tool, index) => (
+          <li key={tool.slug} data-work-categories={tool.filters.join(" ")} data-svc-reveal style={delay(index)} className="work-card svc-card rounded-card">
+            <article className="flex h-full flex-col rounded-card border border-line bg-bg p-5 sm:p-6">
               <p className="text-xs font-medium text-accent [word-break:auto-phrase]">
                 {tool.usedFor}
               </p>
@@ -367,11 +396,11 @@ function PublicTools() {
 
               <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-5">
                 <div className="flex flex-wrap gap-2">
-                  <span className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-[0.6875rem] text-muted">
+                  <span className="inline-flex items-center rounded-full border border-accent/40 bg-accent-soft px-3 py-1 text-xs font-bold text-accent">
                     {tool.statusLabel}
                   </span>
                   {tool.statusNote && (
-                    <span className="inline-flex items-center rounded-full border border-line px-2.5 py-0.5 font-mono text-[0.6875rem] text-muted">
+                    <span className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-bold text-muted">
                       {tool.statusNote}
                     </span>
                   )}
@@ -393,7 +422,7 @@ function PublicTools() {
             </article>
           </li>
         ))}
-      </StaggerList>
+      </ul>
     </div>
   );
 }
@@ -417,19 +446,13 @@ function PublicScopeNote() {
 export function CaseWorks() {
   return (
     <div data-work-group>
-      <Section
-        id="case-works"
-        eyebrow="事例"
-        eyebrowVariant="code"
-        title="制作実績"
-        compactTop
-      >
-        <StaggerList as="ol" className="space-y-8">
+      <SvcSection id="case-works" eyebrow="事例" title="制作実績" tone="surface" space="lp">
+        <ol className="space-y-6 sm:space-y-8">
           {getCaseWorks().map((work) => (
             <CaseWorkCard key={work.slug} work={work} />
           ))}
-        </StaggerList>
-      </Section>
+        </ol>
+      </SvcSection>
     </div>
   );
 }
@@ -440,29 +463,25 @@ export function WorksList() {
 
   return (
     <div data-work-group>
-      <Section
-        id="works"
-        eyebrow="制作物"
-        eyebrowVariant="code"
-        title="その他の制作物"
-      >
+      <SvcSection id="works" eyebrow="制作物" title="その他の制作物" space="lp">
         <div data-work-group>
-          <StaggerList className="grid gap-6 sm:grid-cols-2">
-            {otherWorks.map((work) => (
+          <ul className="grid gap-6 sm:grid-cols-2">
+            {otherWorks.map((work, index) => (
               <WorkCard
                 key={work.slug}
                 work={work}
                 anchorId={`work-${work.slug}`}
                 showAiUsage
+                index={index}
               />
             ))}
-          </StaggerList>
+          </ul>
         </div>
 
         <PublicTools />
 
         <PublicScopeNote />
-      </Section>
+      </SvcSection>
     </div>
   );
 }
