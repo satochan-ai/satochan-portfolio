@@ -15,7 +15,7 @@ type Slide = {
 };
 
 /**
- * 4-6 実績・制作見本。制作画面を大きく（PC で画面幅の約70%）、横スクロール（スナップ付き）で1件ずつ見せる。
+ * 4-5 実績・制作見本。制作画面を PC で画面幅の約半分の大きさで、横スクロール（スナップ付き）で1件ずつ見せる。
  * - 実在の制作物（運用中・デモ・試作）は緑のラベル、架空の制作見本は金の枠ラベルと断り書きで分ける
  * - 進み具合のバーと前後ボタン。ホバーで画像がわずかに拡大（scale 1.02）、クリックで /works の該当箇所へ
  */
@@ -51,11 +51,11 @@ export function HomeShowcase({ slides, sampleNotice }: { slides: Slide[]; sample
   };
 
   return (
-    <section id="works" aria-labelledby="works-title" className="lp-on-dark border-t border-inverse-fg/10 bg-dark py-20 text-inverse-fg sm:py-32 lg:py-40">
+    <section id="works" aria-labelledby="works-title" className="lp-on-dark border-t border-inverse-fg/10 bg-dark py-16 text-inverse-fg sm:py-24 lg:py-28">
       <div className="mx-auto flex w-full max-w-[75rem] flex-col gap-6 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
         <header data-lp-reveal className="lp-mask-host">
           <p className="text-eyebrow font-medium uppercase text-gold">実績・制作見本</p>
-          <h2 id="works-title" className="mt-4 text-[clamp(2rem,4.4vw,3.5rem)] font-bold leading-[1.15] [word-break:auto-phrase]">
+          <h2 id="works-title" className="mt-4 text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.2] [word-break:auto-phrase]">
             <span className="lp-mask"><span>作ったものを、</span></span>
             <span className="lp-mask" style={{ "--lp-line": 1 } as CSSProperties}><span>大きな画面で。</span></span>
           </h2>
@@ -75,18 +75,18 @@ export function HomeShowcase({ slides, sampleNotice }: { slides: Slide[]; sample
 
       <ul
         ref={railRef}
-        className="lp-rail mt-10 flex gap-6 overflow-x-auto px-5 pb-4 sm:mt-14 sm:px-8 lg:px-[max(2rem,calc((100vw-75rem)/2+2rem))]"
+        className="lp-rail mt-8 flex gap-6 overflow-x-auto px-5 pb-4 sm:mt-12 sm:px-8 lg:px-[max(2rem,calc((100vw-75rem)/2+2rem))]"
         aria-label="制作物の一覧（横にスクロールできます）"
       >
         {slides.map((slide) => (
-          <li key={slide.slug} className="lp-slide w-[85%] shrink-0 sm:w-[70%] lg:w-[min(70vw,56rem)]">
+          <li key={slide.slug} className="lp-slide w-[85%] shrink-0 sm:w-[60%] lg:w-[min(52vw,44rem)]">
             <Link href={`/works#work-${slide.slug}`} className="lp-card group block overflow-hidden border border-inverse-fg/15 bg-inverse-fg/[0.04]">
               <div className="relative aspect-[16/10] overflow-hidden bg-surface">
                 <Image
                   src={slide.image}
                   alt={slide.imageAlt}
                   fill
-                  sizes="(min-width: 1024px) 56rem, 85vw"
+                  sizes="(min-width: 1024px) 44rem, 85vw"
                   className="lp-zoom object-cover object-top"
                 />
               </div>

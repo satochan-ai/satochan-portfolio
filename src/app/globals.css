@@ -483,15 +483,6 @@
   }
 }
 
-@keyframes lp-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
 
 /* TOP（LP）では、共通ヘッダーの代わりに LP 専用ヘッダー（LpHeader）を出す。
    共通の Header コンポーネントは変更せず、.lp を含むページ（TOP）でだけ表示を外す。 */
@@ -506,7 +497,7 @@ body:has(.lp) > header {
      - 動きは .lp[data-motion="on"] のときだけ宣言する。data-motion は LpMotion（クライアント）が付ける。
        JS なし・動きを減らす設定・「動きを止める」ボタンの操作時は "off" のままで、内容はすべて最初から表示される
      - 動きの軸：文字のマスク表示／金色ラインの伸長／固定パネルの中身切替／数字カウントアップ
-     - 動かすのは transform と opacity のみ。表示は 600〜900ms、ずらしは 80ms 間隔
+     - 動かすのは transform と opacity のみ。表示は短い距離をゆっくり（1000ms 前後）、ずらしは 40〜60ms 間隔で積み上げない
      ========================================================= */
   .lp {
     --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -534,24 +525,19 @@ body:has(.lp) > header {
     }
   }
 
-  /* 順次表示：画面に入ったら下から現れる。--lp-delay で要素ごとにずらす（80ms 間隔） */
+  /* 順次表示：画面に入ったら下から静かに現れる。--lp-delay で要素ごとにずらす（40ms 間隔・上限あり） */
   .lp[data-motion="on"] [data-lp-reveal] {
     opacity: 0;
-    transform: translate3d(0, 28px, 0) rotate(var(--lp-tilt, 0deg));
+    transform: translate3d(0, 12px, 0);
     transition:
-      opacity 800ms var(--lp-ease),
-      transform 800ms var(--lp-ease);
+      opacity 1000ms var(--lp-ease),
+      transform 1000ms var(--lp-ease);
     transition-delay: var(--lp-delay, 0ms);
   }
 
   .lp[data-motion="on"] [data-lp-reveal].is-visible {
     opacity: 1;
-    transform: rotate(var(--lp-rest-tilt, 0deg));
-  }
-
-  /* 付箋：静止時の角度（動きなしでも付箋に見える小さな傾き） */
-  .lp-note {
-    transform: rotate(var(--lp-rest-tilt, 0deg));
+    transform: none;
   }
 
   /* 文字のマスク表示：行ごとに下から現れる */
@@ -567,8 +553,8 @@ body:has(.lp) > header {
 
   .lp[data-motion="on"] [data-lp-reveal] .lp-mask > span {
     transform: translate3d(0, 105%, 0);
-    transition: transform 900ms var(--lp-ease);
-    transition-delay: calc(var(--lp-line, 0) * 80ms + var(--lp-delay, 0ms));
+    transition: transform 1000ms var(--lp-ease);
+    transition-delay: calc(var(--lp-line, 0) * 60ms + var(--lp-delay, 0ms));
   }
 
   .lp[data-motion="on"] [data-lp-reveal].is-visible .lp-mask > span {
@@ -582,8 +568,8 @@ body:has(.lp) > header {
 
   /* ヒーローの見出し：読み込み時に一度だけ */
   .lp[data-motion="on"] .lp-hero-line > span {
-    animation: lp-mask-up 900ms var(--lp-ease) both;
-    animation-delay: calc(var(--lp-line, 0) * 80ms + 120ms);
+    animation: lp-mask-up 1000ms var(--lp-ease) both;
+    animation-delay: calc(var(--lp-line, 0) * 60ms + 80ms);
   }
 
   /* カードとボタン：浮き上がりと押下（マウス操作の端末だけ浮き上がる） */
@@ -638,7 +624,7 @@ body:has(.lp) > header {
 
   .lp[data-motion="on"] [data-lp-reveal] .lp-line {
     transform: scaleX(0);
-    transition: transform 900ms var(--lp-ease) calc(var(--lp-line-delay, 200ms));
+    transition: transform 1000ms var(--lp-ease) calc(var(--lp-line-delay, 200ms));
   }
 
   .lp[data-motion="on"] [data-lp-reveal].is-visible .lp-line {
@@ -685,8 +671,8 @@ body:has(.lp) > header {
 
   /* 場面の中の小さなカード：散らばり → 整列 を transform で切り替える */
   .lp[data-motion="on"] .lp-chip {
-    transition: transform 800ms var(--lp-ease);
-    transition-delay: calc(var(--lp-i, 0) * 60ms);
+    transition: transform 900ms var(--lp-ease);
+    transition-delay: calc(var(--lp-i, 0) * 40ms);
   }
 
   /* 解決の流れの縦の金色線（進んだ段階まで伸びる） */
@@ -699,15 +685,10 @@ body:has(.lp) > header {
     transition: transform 800ms var(--lp-ease);
   }
 
-  /* 強みの背景を流れる文字（約30秒で1周）。停止中・動きを減らす設定では止まる */
-  .lp[data-motion="on"] .lp-marquee {
-    animation: lp-marquee 30s linear infinite;
-  }
-
-  /* 輪郭だけの巨大な文字（装飾） */
+  /* 輪郭だけの文字（装飾）。背景に退くよう薄く置く */
   .lp-outline {
     color: transparent;
-    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent-on-dark) 22%, transparent);
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent-on-dark) 14%, transparent);
   }
 
   /* 横スクロールの実績：スナップ */

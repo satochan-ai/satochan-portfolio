@@ -18,7 +18,9 @@ const scatter = [
 ];
 
 /**
- * 4-3 解決の流れ（このページ最大の動き）。
+ * 4-2 困りごとから解決までの流れ（このページ最大の動き）。
+ * 以前の「困りごと」セクションはここへ統合し、困りごとは最初の場面のカードとして見せる
+ * （パネルは装飾のため、読み上げ用に段階1へ同じ文の一覧を置く）。
  * 左の画面パネルを固定し、右の4段階をスクロールすると中身が切り替わる：
  * 1 困りごと（散らばったカード）→ 2 課題を整理（カードが整列）→ 3 試作（実在の制作画面）→ 4 使える形へ（流れ図）。
  * - 段階の判定は IntersectionObserver（画面の中央の帯に入った段階）。動かすのは transform / opacity のみ
@@ -49,23 +51,23 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
     <section
       id="flow"
       aria-labelledby="flow-title"
-      className="lp-on-dark relative border-t border-inverse-fg/10 bg-dark py-20 text-inverse-fg sm:py-32 lg:py-40"
+      className="lp-on-dark relative border-t border-inverse-fg/10 bg-dark py-16 text-inverse-fg sm:py-24 lg:pb-28 lg:pt-32"
     >
       <div className="mx-auto w-full max-w-[75rem] px-5 sm:px-8">
         <header data-lp-reveal className="lp-mask-host max-w-3xl">
-          <p className="text-eyebrow font-medium uppercase text-gold">解決の流れ</p>
-          <h2 id="flow-title" className="mt-4 text-[clamp(2rem,4.4vw,3.5rem)] font-bold leading-[1.15] [word-break:auto-phrase]">
+          <p className="text-eyebrow font-medium uppercase text-gold">お悩みと解決の流れ</p>
+          <h2 id="flow-title" className="mt-4 text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.2] [word-break:auto-phrase]">
             <span className="lp-mask"><span>止まっている仕事が、</span></span>
             <span className="lp-mask" style={{ "--lp-line": 1 } as CSSProperties}><span>動き出すまで。</span></span>
           </h2>
         </header>
 
-        <div className="mt-10 grid gap-8 sm:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <div className="mt-8 grid gap-6 sm:mt-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           {/* 固定パネル（装飾） */}
           <div className="sticky top-14 z-10 -mx-5 bg-dark px-5 pb-4 pt-3 sm:-mx-8 sm:px-8 lg:top-24 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0">
             <div
               aria-hidden
-              className="relative h-[34svh] min-h-[220px] overflow-hidden rounded-card border border-inverse-fg/15 bg-inverse-fg/[0.04] lg:h-[min(36rem,calc(100svh-10rem))]"
+              className="relative h-[32svh] min-h-[220px] overflow-hidden rounded-card border border-inverse-fg/15 bg-inverse-fg/[0.04] lg:h-[min(28rem,calc(100svh-12rem))]"
             >
               {/* 場面1・2：付箋（散らばり → 整列） */}
               <div className="lp-scene absolute inset-0 grid grid-cols-2 content-center gap-2 p-4 sm:grid-cols-3 sm:gap-3 sm:p-8" data-active={active <= 1}>
@@ -142,7 +144,7 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
                   stepRefs.current[index] = el;
                 }}
                 data-step={index}
-                className="relative flex min-h-[46svh] flex-col justify-center py-8 lg:min-h-[70svh]"
+                className="relative flex min-h-[30svh] flex-col justify-center py-6 lg:min-h-[46svh]"
               >
                 <span
                   aria-hidden
@@ -151,8 +153,16 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
                   }`}
                 />
                 <p className="font-mono text-sm font-bold text-gold">0{index + 1}</p>
-                <h3 className="mt-2 text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold leading-tight [word-break:auto-phrase]">{step.title}</h3>
+                <h3 className="mt-2 text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight [word-break:auto-phrase]">{step.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-inverse-fg/80 [word-break:auto-phrase]">{step.line}</p>
+                {/* 困りごとのカードはパネル（装飾）に出しているため、読み上げ用に同じ文をここへ置く */}
+                {index === 0 && (
+                  <ul className="sr-only">
+                    {homeProblems.map((text) => (
+                      <li key={text}>{text}</li>
+                    ))}
+                  </ul>
+                )}
                 {index === homeFlowSteps.length - 1 && (
                   <a
                     href="/contact"

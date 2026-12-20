@@ -33,7 +33,8 @@ function HeroStats({ className, size }: { className: string; size: string }) {
 /**
  * 4-1 ヒーロー（濃緑・全画面）。
  * 見出しは指示書の確定文案で、1行ずつマスク表示で下から現れる（読み込み時に一度だけ）。
- * 主役の絵は既存の30秒動画。わずかに傾け、次のセクションへ食い込ませる。
+ * 主役の絵は既存の30秒動画。ごくわずかに傾け、次のセクションへ少しだけ食い込ませる。
+ * 背面の輪郭文字は小さく薄くして背景に退かせ、見出しと数字は余白で見せる大きさに留める。
  * 実績数字は heroStats（正本は site.ts）。講師チーム登録はここに入れない。
  */
 export function HomeHero() {
@@ -44,20 +45,20 @@ export function HomeHero() {
       aria-labelledby="hero-title"
       className="lp-on-dark relative isolate z-10 flex min-h-[calc(100svh-3.5rem)] flex-col overflow-x-clip bg-dark text-inverse-fg"
     >
-      {/* 背面の巨大な輪郭文字（装飾）。スクロールで最大24pxだけ横へ動く */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[6%] -z-10 select-none overflow-hidden">
+      {/* 背面の輪郭文字（装飾）。小さく薄く置き、スクロールで最大24pxだけ横へ動く */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[8%] -z-10 select-none overflow-hidden">
         <p
           data-lp-parallax-x="-1"
-          className="lp-outline whitespace-nowrap text-center text-[clamp(7rem,24vw,22rem)] font-bold leading-none tracking-tight"
+          className="lp-outline mx-auto max-w-[75rem] whitespace-nowrap px-5 text-right text-[clamp(4rem,11vw,10rem)] font-bold leading-none tracking-tight sm:px-8"
         >
           {homeHero.backdrop}
         </p>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[75rem] flex-1 flex-col justify-center px-5 pt-8 sm:px-8 sm:pt-16">
+      <div className="mx-auto flex w-full max-w-[75rem] flex-1 flex-col justify-center px-5 pt-8 sm:px-8 sm:pt-12">
         <h1
           id="hero-title"
-          className="text-[clamp(2.5rem,5.6vw,5rem)] font-bold leading-[1.1] tracking-[-0.03em] [word-break:auto-phrase]"
+          className="text-[clamp(2.125rem,4.2vw,3.75rem)] font-bold leading-[1.15] tracking-[-0.02em] [word-break:auto-phrase]"
         >
           {homeHero.headlineLines.map((line, index) => (
             <span key={line} className="lp-mask lp-hero-line" style={{ "--lp-line": index } as CSSProperties}>
@@ -66,7 +67,7 @@ export function HomeHero() {
           ))}
         </h1>
 
-        <div className="mt-7 grid items-start gap-8 sm:mt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+        <div className="mt-7 grid items-start gap-8 sm:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
           <div>
             <p className="max-w-xl text-base leading-relaxed text-inverse-fg/85 sm:text-lg">{homeHero.lead}</p>
             <div className="mt-6 flex flex-col items-stretch gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
@@ -85,22 +86,22 @@ export function HomeHero() {
               </a>
             </div>
             <HeroStats
-              className="mt-12 hidden grid-cols-3 gap-6 border-t border-inverse-fg/15 pt-6 lg:grid"
-              size="text-[clamp(2rem,3.4vw,3rem)]"
+              className="mt-10 hidden grid-cols-3 gap-6 border-t border-inverse-fg/15 pt-6 lg:grid"
+              size="text-[clamp(1.75rem,2.6vw,2.375rem)]"
             />
           </div>
 
-          {/* 主役のパネル：わずかに傾け、次のセクションへ食い込ませる */}
-          <div className="relative z-10 lg:translate-y-36 lg:rotate-[-2deg]">
+          {/* 主役のパネル：ごくわずかに傾け、次のセクションへ少しだけ食い込ませる */}
+          <div className="relative z-10 lg:translate-y-12 lg:rotate-[-1deg]">
             <HeroVideoPanel />
-            <p className="mt-3 text-[0.6875rem] leading-relaxed text-inverse-fg/75 lg:rotate-[2deg]">{portfolioVideo.note}</p>
+            <p className="mt-3 text-[0.6875rem] leading-relaxed text-inverse-fg/75 lg:rotate-[1deg]">{portfolioVideo.note}</p>
           </div>
         </div>
 
         {/* スマホ・タブレット：数字はパネルの下に並べる */}
         <HeroStats
-          className="mt-10 grid grid-cols-3 gap-3 border-t border-inverse-fg/15 pt-6 lg:hidden"
-          size="text-[clamp(1.375rem,7vw,2.5rem)]"
+          className="mt-8 grid grid-cols-3 gap-3 border-t border-inverse-fg/15 pt-5 lg:hidden"
+          size="text-[clamp(1.375rem,6vw,2.125rem)]"
         />
 
         {footnotes.length > 0 && (
