@@ -473,6 +473,274 @@
   }
 }
 
+@keyframes lp-mask-up {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes lp-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* TOP（LP）では、共通ヘッダーの代わりに LP 専用ヘッダー（LpHeader）を出す。
+   共通の Header コンポーネントは変更せず、.lp を含むページ（TOP）でだけ表示を外す。 */
+body:has(.lp) > header {
+  display: none;
+}
+
+@layer components {
+  /* =========================================================
+     トップページ（LP）専用。.lp の内側だけで使い、他ページへは効かせない。
+     - 色は既存トークンだけ。影は --color-dark から color-mix で作る
+     - 動きは .lp[data-motion="on"] のときだけ宣言する。data-motion は LpMotion（クライアント）が付ける。
+       JS なし・動きを減らす設定・「動きを止める」ボタンの操作時は "off" のままで、内容はすべて最初から表示される
+     - 動きの軸：文字のマスク表示／金色ラインの伸長／固定パネルの中身切替／数字カウントアップ
+     - 動かすのは transform と opacity のみ。表示は 600〜900ms、ずらしは 80ms 間隔
+     ========================================================= */
+  .lp {
+    --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --lp-shadow: 0 1px 2px color-mix(in srgb, var(--color-dark) 6%, transparent),
+      0 12px 32px color-mix(in srgb, var(--color-dark) 10%, transparent);
+    --lp-shadow-hover: 0 2px 4px color-mix(in srgb, var(--color-dark) 8%, transparent),
+      0 20px 44px color-mix(in srgb, var(--color-dark) 16%, transparent);
+  }
+
+  .lp-card {
+    border-radius: var(--radius-card);
+    box-shadow: var(--lp-shadow);
+    transition:
+      box-shadow 200ms var(--lp-ease),
+      border-color 200ms ease;
+  }
+
+  .lp-cta {
+    transition: box-shadow 160ms var(--lp-ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lp-card:hover {
+      box-shadow: var(--lp-shadow-hover);
+    }
+  }
+
+  /* 順次表示：画面に入ったら下から現れる。--lp-delay で要素ごとにずらす（80ms 間隔） */
+  .lp[data-motion="on"] [data-lp-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) rotate(var(--lp-tilt, 0deg));
+    transition:
+      opacity 800ms var(--lp-ease),
+      transform 800ms var(--lp-ease);
+    transition-delay: var(--lp-delay, 0ms);
+  }
+
+  .lp[data-motion="on"] [data-lp-reveal].is-visible {
+    opacity: 1;
+    transform: rotate(var(--lp-rest-tilt, 0deg));
+  }
+
+  /* 付箋：静止時の角度（動きなしでも付箋に見える小さな傾き） */
+  .lp-note {
+    transform: rotate(var(--lp-rest-tilt, 0deg));
+  }
+
+  /* 文字のマスク表示：行ごとに下から現れる */
+  .lp-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  .lp-mask > span {
+    display: block;
+  }
+
+  .lp[data-motion="on"] [data-lp-reveal] .lp-mask > span {
+    transform: translate3d(0, 105%, 0);
+    transition: transform 900ms var(--lp-ease);
+    transition-delay: calc(var(--lp-line, 0) * 80ms + var(--lp-delay, 0ms));
+  }
+
+  .lp[data-motion="on"] [data-lp-reveal].is-visible .lp-mask > span {
+    transform: none;
+  }
+
+  /* マスク表示の見出しは、親の上下移動を付けない（文字だけが動く） */
+  .lp[data-motion="on"] [data-lp-reveal].lp-mask-host {
+    transform: none;
+  }
+
+  /* ヒーローの見出し：読み込み時に一度だけ */
+  .lp[data-motion="on"] .lp-hero-line > span {
+    animation: lp-mask-up 900ms var(--lp-ease) both;
+    animation-delay: calc(var(--lp-line, 0) * 80ms + 120ms);
+  }
+
+  /* カードとボタン：浮き上がりと押下（マウス操作の端末だけ浮き上がる） */
+  .lp[data-motion="on"] .lp-card {
+    transition:
+      box-shadow 200ms var(--lp-ease),
+      border-color 200ms ease,
+      transform 200ms var(--lp-ease);
+  }
+
+  .lp[data-motion="on"] .lp-cta {
+    transition:
+      box-shadow 160ms var(--lp-ease),
+      transform 160ms var(--lp-ease);
+  }
+
+  .lp[data-motion="on"] .lp-card:active,
+  .lp[data-motion="on"] .lp-cta:active {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lp[data-motion="on"] .lp-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .lp[data-motion="on"] .lp-cta:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* 画像の小さな拡大（scale 1.02） */
+  .lp-zoom {
+    transition: transform 600ms var(--lp-ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lp[data-motion="on"] .lp-card:hover .lp-zoom,
+    .lp[data-motion="on"] .lp-slide:hover .lp-zoom {
+      transform: scale(1.02);
+    }
+  }
+
+  /* 金色のライン：画面に入ると伸びる（横＝左から、縦＝上から） */
+  .lp-line {
+    transform-origin: left center;
+  }
+
+  .lp-line-y {
+    transform-origin: center top;
+  }
+
+  .lp[data-motion="on"] [data-lp-reveal] .lp-line {
+    transform: scaleX(0);
+    transition: transform 900ms var(--lp-ease) calc(var(--lp-line-delay, 200ms));
+  }
+
+  .lp[data-motion="on"] [data-lp-reveal].is-visible .lp-line {
+    transform: scaleX(1);
+  }
+
+  /* ページ全体を通る金色の線（ヘッダーの横線と、左端の縦線）。長さはスクロール量で変える */
+  .lp-progress {
+    transform-origin: left center;
+    transform: scaleX(var(--lp-progress, 0));
+  }
+
+  .lp-spine {
+    transform-origin: center top;
+    transform: scaleY(var(--lp-progress, 0));
+  }
+
+  /* 解決の流れ：固定パネルの場面。表示中の場面だけ見せる */
+  .lp-scene {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .lp-scene[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .lp[data-motion="on"] .lp-scene {
+    transform: translate3d(0, 16px, 0) scale(0.98);
+    transition:
+      opacity 700ms var(--lp-ease),
+      transform 700ms var(--lp-ease),
+      visibility 0s linear 700ms;
+  }
+
+  .lp[data-motion="on"] .lp-scene[data-active="true"] {
+    transform: none;
+    transition:
+      opacity 700ms var(--lp-ease),
+      transform 700ms var(--lp-ease),
+      visibility 0s;
+  }
+
+  /* 場面の中の小さなカード：散らばり → 整列 を transform で切り替える */
+  .lp[data-motion="on"] .lp-chip {
+    transition: transform 800ms var(--lp-ease);
+    transition-delay: calc(var(--lp-i, 0) * 60ms);
+  }
+
+  /* 解決の流れの縦の金色線（進んだ段階まで伸びる） */
+  .lp-flow-line {
+    transform-origin: center top;
+    transform: scaleY(var(--lp-flow, 0));
+  }
+
+  .lp[data-motion="on"] .lp-flow-line {
+    transition: transform 800ms var(--lp-ease);
+  }
+
+  /* 強みの背景を流れる文字（約30秒で1周）。停止中・動きを減らす設定では止まる */
+  .lp[data-motion="on"] .lp-marquee {
+    animation: lp-marquee 30s linear infinite;
+  }
+
+  /* 輪郭だけの巨大な文字（装飾） */
+  .lp-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent-on-dark) 22%, transparent);
+  }
+
+  /* 横スクロールの実績：スナップ */
+  .lp-rail {
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .lp-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lp-slide {
+    scroll-snap-align: center;
+  }
+
+  /* 動きを止めたとき・JS なしのとき：ヒーローの流れの光も止める（HeroBackground を使う場合） */
+  .lp:not([data-motion="on"]) .hero-flow__pulse,
+  .lp:not([data-motion="on"]) .hero-flow__node,
+  .lp:not([data-motion="on"]) .hero-flow__ring {
+    animation: none;
+  }
+
+  .lp :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  .lp .lp-on-dark :focus-visible,
+  .lp .lp-on-dark:focus-visible {
+    outline-color: var(--color-accent-on-dark);
+  }
+}
+
 /* Keep the editorial section rhythm content-led rather than mechanically striped. */
 #about,
 #technology {
