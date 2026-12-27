@@ -287,6 +287,31 @@ function RecordToDecision() {
   );
 }
 
+/** G-10：自動テスト → 別の担当の見直し → 別の環境での試験 → 人の判断。各段階で分かったことを並べる */
+function LayeredVerification() {
+  const steps: { title: string; found: string; result: string; human?: boolean }[] = [
+    { title: "手元の自動テスト", found: "186件すべて成功", result: "決めたとおりに動くことを確認" },
+    { title: "別の担当による見直し", found: "問題が2つ見つかる", result: "直して、テストを2件追加" },
+    { title: "別の環境での試験", found: "1件が失敗", result: "正しい動きを決めてから、テストの前提を改めた" },
+    { title: "やり直しと最終判断", found: "すべて成功", result: "未確認のことを残して記録", human: true },
+  ];
+  return (
+    <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step, index) => (
+        <li key={step.title} className="flex flex-col rounded-card border border-line bg-bg p-4">
+          <div className="flex items-center justify-between gap-2">
+            <StepNo>{String(index + 1).padStart(2, "0")}</StepNo>
+            {step.human && <ActorBadge actor="human" />}
+          </div>
+          <p className="mt-2 text-sm text-muted [word-break:auto-phrase]">{step.title}</p>
+          <p className="mt-1 font-bold text-fg [word-break:auto-phrase]">{step.found}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted [word-break:auto-phrase]">{step.result}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 const diagrams = {
   "conditions-and-background": ConditionsAndBackground,
   "question-rule-result": QuestionRuleResult,
@@ -294,6 +319,7 @@ const diagrams = {
   "automation-triage": AutomationTriage,
   "training-improvement-cycle": TrainingImprovementCycle,
   "record-to-decision": RecordToDecision,
+  "layered-verification": LayeredVerification,
 } as const;
 
 /** 図の下に添える注記（自動化された仕組みや未確認の事柄と誤解されないようにする） */
