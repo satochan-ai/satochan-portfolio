@@ -148,9 +148,9 @@ export const homeProofSmall = [
   },
   {
     slug: "matchpilot",
-    problem: "SES営業の接点・打ち合わせ・次回アクションが散らばる",
-    confirmed: "サンプルデータで画面と管理項目を検討",
-    boundary: "導入実績・営業判断への効果は未検証",
+    problem: "SES営業で、次に誰へ連絡するかが担当者の記憶に頼っている",
+    confirmed: "MVPの主要機能を開発し、架空データで動作を検証",
+    boundary: "提供・販売はしておらず、導入実績と営業への効果は未検証",
   },
   {
     slug: "sample-northlight-digital",

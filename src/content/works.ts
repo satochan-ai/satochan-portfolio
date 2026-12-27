@@ -35,7 +35,7 @@ export type Work = {
   statusLabel: string;
   /** 画面に表示する日本語の状態（運用中・デモ・試作 など）。 */
   statusLabelJa: string;
-  /** /works でだけ、より詳しい状態を出す場合に設定する。TOP・Insights には statusLabelJa が出る。 */
+  /** /works と TOP で、より詳しい状態を出す場合に設定する。Insights の関連リンクには statusLabelJa が出る。 */
   worksStatusLabelJa?: string;
   statusKind: WorkStatusKind;
   /** カードに出す2〜3行の説明 */
@@ -54,7 +54,7 @@ export type Work = {
   /** public/images/works/ 配下のパス。未用意の間は null。 */
   image: string | null;
   imageAlt: string | null;
-  /** 画像と説明の版が違う場合など、/works の画像の下に出す補足。 */
+  /** 画像と説明の版が違う場合など、/works と TOP の画像の下に出す補足。 */
   imageNote?: string;
   /** 詳細な Case Study がある場合、そのアンカー */
   caseStudyHref?: string;

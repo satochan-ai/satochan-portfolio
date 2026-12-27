@@ -11,6 +11,8 @@ export type ProofSmallCard = ProofImage & {
   slug: string;
   title: string;
   status: string;
+  /** 画像の版など、画像の下に出す補足 */
+  imageNote?: string;
   sample: boolean;
   problem: string;
   confirmed: string;
@@ -137,6 +139,10 @@ export function HomeProof({
               <div className="relative hidden aspect-[16/9] bg-surface sm:block">
                 <Image src={card.image} alt={card.imageAlt} fill sizes="(min-width: 768px) 24rem, 90vw" className="object-cover object-top" />
               </div>
+              {/* 画像の補足。画像を出さないスマホでは、補足も出さない */}
+              {card.imageNote && (
+                <p className="hidden border-b border-inverse-fg/15 px-5 py-2.5 text-xs leading-relaxed text-inverse-fg/75 sm:block">{card.imageNote}</p>
+              )}
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <Label tone={card.sample ? "sample" : "prototype"}>{card.status}</Label>
