@@ -32,7 +32,7 @@ function WorkLabel({ work }: { work: Work }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${sample ? "bg-dark text-gold" : labelTone[work.statusKind]}`}>
-        {work.statusLabelJa}
+        {work.worksStatusLabelJa ?? work.statusLabelJa}
       </span>
       {sample && <span className="text-xs font-bold text-fg">架空／受注実績ではありません</span>}
     </div>
@@ -259,7 +259,8 @@ function CaseWorkCard({ work }: { work: Work }) {
   return (
     <li id={`work-${work.slug}`} data-work-categories={work.filters.join(" ")} data-svc-reveal className="work-card svc-card scroll-mt-24 overflow-hidden rounded-card border border-line bg-bg">
       <article className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <div className="relative aspect-16/10 w-full overflow-hidden border-b border-line bg-surface lg:aspect-auto lg:min-h-full lg:border-b-0 lg:border-r">
+        <div className="flex flex-col border-b border-line bg-surface lg:border-b-0 lg:border-r">
+          <div className="relative aspect-16/10 w-full overflow-hidden lg:aspect-auto lg:flex-1">
           {work.image ? (
             <Image
               src={work.image}
@@ -279,6 +280,12 @@ function CaseWorkCard({ work }: { work: Work }) {
             >
               <span className="block h-1 w-10 bg-accent" />
             </div>
+          )}
+        </div>
+          {work.imageNote && (
+            <p className="border-t border-line px-6 py-3 text-xs leading-relaxed text-muted sm:px-7">
+              {work.imageNote}
+            </p>
           )}
         </div>
 

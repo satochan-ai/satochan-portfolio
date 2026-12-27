@@ -48,6 +48,33 @@ function Paragraphs({ items }: { items: string[] }) {
   );
 }
 
+/** 前の版と今の版の違い。観点ごとに並べ、狭い画面では縦に積む。 */
+function Evolution({ data }: { data: NonNullable<CaseStudyType["evolution"]> }) {
+  return (
+    <section className="mt-10 border-t border-line pt-8">
+      <h4 className="text-h3 font-bold [word-break:auto-phrase]">{data.title}</h4>
+      <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted">{data.lead}</p>
+      <ul className="mt-6 border-t border-line">
+        {data.items.map((item) => (
+          <li key={item.label} className="border-b border-line py-5 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)] lg:gap-6">
+            <h5 className="text-sm font-bold text-accent">{item.label}</h5>
+            <dl className="mt-3 grid gap-4 text-sm leading-relaxed sm:grid-cols-2 sm:gap-6 lg:mt-0">
+              <div>
+                <dt className="text-xs font-medium text-muted">{data.beforeLabel}</dt>
+                <dd className="mt-1 text-muted">{item.before}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-bold text-accent">{data.afterLabel}</dt>
+                <dd className="mt-1 text-fg">{item.after}</dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function CaseStudyArticle({
   study,
   index,
@@ -112,7 +139,7 @@ function CaseStudyArticle({
           <Block index={4} label={study.evidence ? "現在確認できている変化" : "成果"} emphasis>
             <Paragraphs items={study.impact.body} />
             {study.impact.metrics.length > 0 && (
-              <dl className="mt-5 grid grid-cols-2 gap-6 border-t border-line pt-5 sm:grid-cols-3">
+              <dl className="mt-5 grid grid-cols-2 gap-6 border-t border-line pt-5">
                 {study.impact.metrics.map((metric) => (
                   <div key={metric.label}>
                     <dt className="text-xs text-muted">{metric.label}</dt>
@@ -120,6 +147,9 @@ function CaseStudyArticle({
                   </div>
                 ))}
               </dl>
+            )}
+            {study.impact.metricsNote && (
+              <p className="mt-5 text-xs leading-relaxed text-muted">{study.impact.metricsNote}</p>
             )}
           </Block>
         </div>
@@ -155,6 +185,8 @@ function CaseStudyArticle({
           </div>
         </aside>
       </div>
+
+      {study.evolution && <Evolution data={study.evolution} />}
     </article>
   );
 }
