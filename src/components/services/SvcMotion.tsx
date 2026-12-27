@@ -75,6 +75,59 @@ export function SvcMotion({ children }: { children: ReactNode }) {
     };
   }, [motionOn]);
 
+  // 数字カウントアップ：[data-svc-count] が画面に入ったら 0 → 目標値へ一度だけ数える。
+  // 停止ボタン・動きを減らす設定では cleanup で元の最終値へ戻して静止する。
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || !motionOn) return;
+    const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-svc-count]"));
+    if (targets.length === 0) return;
+
+    const originals = new Map<HTMLElement, string>();
+    const frames = new Set<number>();
+    targets.forEach((el) => originals.set(el, el.textContent ?? ""));
+
+    const runCount = (el: HTMLElement) => {
+      const end = Number(el.dataset.svcCount);
+      if (!Number.isFinite(end) || end <= 0) return;
+      const duration = 900;
+      const start = performance.now();
+      const step = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - (1 - progress) ** 3;
+        el.textContent = Math.round(end * eased).toLocaleString("ja-JP");
+        if (progress < 1) {
+          const id = requestAnimationFrame(step);
+          frames.add(id);
+        } else {
+          el.textContent = originals.get(el) ?? String(end);
+        }
+      };
+      const id = requestAnimationFrame(step);
+      frames.add(id);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          runCount(entry.target as HTMLElement);
+        }
+      },
+      { threshold: 0.2 },
+    );
+    targets.forEach((el) => observer.observe(el));
+
+    return () => {
+      observer.disconnect();
+      frames.forEach((id) => cancelAnimationFrame(id));
+      originals.forEach((text, el) => {
+        el.textContent = text;
+      });
+    };
+  }, [motionOn]);
+
   return (
     <div ref={rootRef} className="svc" data-motion={motionOn ? "on" : "off"}>
       {children}
