@@ -50,7 +50,7 @@ const anchorCardTone = [
   },
   {
     card: "bg-accent text-inverse-fg border-inverse-fg/20 lp-on-dark",
-    en: "text-accent-on-dark",
+    en: "text-inverse-fg",
     arrow: "text-gold",
   },
 ] as const;
@@ -92,7 +92,7 @@ const serviceCardTones = [
     body: "text-inverse-fg/90",
     rule: "border-inverse-fg/25",
     dot: "bg-gold",
-    label: "text-accent-on-dark",
+    label: "text-inverse-fg",
     exp: "text-inverse-fg/85",
     chip: "border-inverse-fg/30 bg-dark/30 text-inverse-fg hover:border-gold",
   },
