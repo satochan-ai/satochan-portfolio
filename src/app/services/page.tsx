@@ -8,22 +8,18 @@ import { SvcMotion } from "@/components/services/SvcMotion";
 import { SvcSection } from "@/components/services/SvcSection";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import {
-  featuredServices,
-  formatServiceNumber,
-  otherConsultation,
-  otherConsultationAnchorId,
-  otherServices,
+  contractTerms,
+  serviceAreaGroups,
   serviceFaq,
-  supportProcess,
-  useCaseCategories,
-  type Service,
+  supportFlowSteps,
+  whyChooseReasons,
 } from "@/content/services";
 import { getSiteUrl } from "@/content/site";
 import { socialMetadata } from "@/lib/social-metadata";
 
 const title = "営業・採用のAI活用・業務改善支援｜SATOCHAN Works";
 const description =
-  "SES営業・採用の現場経験をもとに、AI活用、業務フロー整理、営業・採用業務の仕組み化、小規模な業務ツール試作について個人でのご相談・協業を受け付けています。";
+  "SES営業・採用の現場経験とAI活用をもとに、営業・採用・事業支援、AI導入・業務改善、Webサイト・LP制作、営業研修・生成AI講座まで対応しています。初回30分無料でご相談いただけます。";
 const siteUrl = getSiteUrl();
 
 export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
@@ -35,248 +31,289 @@ export async function generateMetadata(_: unknown, parent: ResolvingMetadata): P
   };
 }
 
-/**
- * サービスカードの色の段階（TOP のサービスパネルと同じ並び：白 → 明るい緑 → Verdy Green → 濃緑）。
- * 文字色は各面で WCAG AA を満たす組み合わせだけを使う。
- */
-const cardTone = [
-  { card: "bg-bg text-fg", sub: "text-muted", label: "text-accent", rule: "border-line", num: "text-accent", link: "text-accent" },
-  { card: "bg-accent-on-dark text-dark", sub: "text-dark/80", label: "text-dark", rule: "border-dark/20", num: "text-dark", link: "text-dark" },
-  { card: "bg-accent text-inverse-fg", sub: "text-inverse-fg", label: "text-inverse-fg", rule: "border-inverse-fg/30", num: "text-accent-on-dark", link: "text-inverse-fg" },
-  { card: "bg-dark text-inverse-fg", sub: "text-inverse-fg/80", label: "text-gold", rule: "border-inverse-fg/20", num: "text-gold", link: "text-accent-on-dark" },
-] as const;
-
-/** 番号なし（その他のご相談）のカードは白の面に統一する */
-const plainTone = cardTone[0];
-
 const delay = (index: number) => ({ "--svc-delay": `${Math.min(index, 3) * 60}ms` }) as CSSProperties;
-
-/**
- * サービスの一覧。アンカー（#service-XX）は services.ts の no を使い、画面の番号は表示順から作る。
- * 番号ありはTOPのサービスパネルと同じ決まり（大きな番号・色の段階・影・角丸・ホバーの浮き上がり）。
- * 関連実績は TOP の根拠チップと同じ形のチップで見せる（文言は既存のまま）。
- */
-function ServiceList({
-  services,
-  numbered = false,
-}: {
-  services: Service[];
-  numbered?: boolean;
-}) {
-  return (
-    <ol className="grid gap-5 sm:gap-6">
-      {services.map((service, index) => {
-        const tone = numbered ? cardTone[index % cardTone.length] : plainTone;
-        const dark = numbered && index % cardTone.length >= 2;
-        return (
-          <li
-            key={service.no}
-            id={`service-${service.no}`}
-            data-svc-reveal
-            style={delay(index)}
-            className={`svc-card scroll-mt-24 rounded-card ${tone.card} ${numbered ? "" : "border border-line"} ${dark ? "lp-on-dark" : ""} grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 lg:p-10`}
-          >
-            <div>
-              {numbered && (
-                <span className={`block font-mono text-[clamp(2.5rem,5vw,4rem)] font-bold leading-none tracking-tighter ${tone.num}`}>
-                  {formatServiceNumber(index)}
-                </span>
-              )}
-              <h3 className={`${numbered ? "mt-4" : ""} text-[clamp(1.375rem,2.2vw,1.875rem)] font-bold leading-tight [word-break:auto-phrase]`}>
-                {service.title}
-              </h3>
-              <p className="mt-3 text-sm font-medium leading-relaxed sm:text-base">{service.problem}</p>
-            </div>
-            <div>
-              <p className={`text-sm leading-relaxed ${tone.sub}`}>{service.support}</p>
-
-              <div className={`mt-5 border-t pt-4 ${tone.rule}`}>
-                <span className={`font-mono text-xs font-bold ${tone.label}`}>目指す状態</span>
-                <p className="mt-1 text-sm font-medium leading-relaxed [word-break:auto-phrase]">{service.after}</p>
-              </div>
-
-              <div className="mt-4">
-                <span className={`font-mono text-xs font-bold ${tone.label}`}>成果物の例</span>
-                <p className={`mt-1 text-xs leading-relaxed ${tone.sub}`}>範囲はご相談内容に応じて決めます</p>
-                <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
-                  {service.deliverables.map((item) => (
-                    <li key={item} className="[word-break:auto-phrase]">{item}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {service.principle && (
-                <p className={`mt-3 text-xs leading-relaxed ${tone.sub} [word-break:auto-phrase]`}>{service.principle}</p>
-              )}
-
-              {service.examples.length > 0 && (
-                <ul className={`mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-sm ${tone.rule}`}>
-                  {service.examples.map((example) => <li key={example}>{example}</li>)}
-                </ul>
-              )}
-              <div className="mt-5">
-                <span className={`font-mono text-xs font-bold ${tone.label}`}>関連実績</span>
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {service.relatedWorks.map((work) => (
-                    <li key={work.name} className={`rounded-2xl border px-3 py-1.5 text-xs leading-relaxed ${tone.rule} [word-break:auto-phrase]`}>
-                      <Link href={work.href ?? "/works"} className={`font-bold underline-offset-4 hover:underline ${tone.link}`}>
-                        {work.name}
-                      </Link>
-                      {work.reason && (
-                        <>
-                          <span className={`mx-1.5 ${tone.sub}`} aria-hidden>/</span>
-                          <span className={tone.sub}>{work.reason}</span>
-                        </>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
 
 export default function ServicesPage() {
   return (
     <SvcMotion>
-      {/* ページヘッダー：濃緑の色面。背景で TOP と同じ金色の線を弱く漂わせる */}
-      <section aria-labelledby="services-title" className="lp-on-dark relative isolate overflow-hidden border-t border-inverse-fg/10 bg-dark py-20 text-inverse-fg sm:py-28 lg:py-32">
+      {/* 1. HERO：濃緑の色面。3領域へのアンカーリンクと初回相談CTAを初画面に収める */}
+      <section
+        aria-labelledby="services-title"
+        className="lp-on-dark relative isolate overflow-hidden border-t border-inverse-fg/10 bg-dark py-14 text-inverse-fg sm:py-20 lg:py-24"
+      >
         <div className="absolute inset-0 -z-10 opacity-60">
           <LpDrift />
         </div>
         <div className="mx-auto w-full max-w-page px-5 sm:px-8">
-          <p className="text-eyebrow font-medium uppercase text-gold">サービス／相談</p>
-          <h1 id="services-title" className="mt-5 max-w-[19ch] text-[clamp(2.125rem,4.2vw,3.75rem)] font-bold leading-[1.15] tracking-[-0.02em] [text-wrap:balance] [word-break:auto-phrase]">
-            現場業務の整理から、<br />AI活用・仕組み化・小さな実装まで。
+          <p className="text-eyebrow font-medium uppercase text-gold">SERVICES</p>
+          <h1
+            id="services-title"
+            className="mt-4 max-w-[18ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.16] tracking-[-0.02em] [text-wrap:balance] [word-break:auto-phrase]"
+          >
+            現場の課題に、<br />経験とAIで応える。
           </h1>
-          <p className="mt-7 max-w-prose text-base leading-loose text-inverse-fg/85 sm:text-lg">
-            営業・採用などの実務課題を整理し、AIを使える工程、人が判断する工程、仕組みにした方がよい工程を切り分けます。必要な場合は、小さな業務ツールの試作まで対応します。
+          <p className="mt-5 max-w-prose text-sm leading-relaxed text-inverse-fg/85 sm:text-base">
+            SES営業16年・採用約10年の現場経験とAI活用を組み合わせ、営業・採用の実行支援、業務改善・小規模制作、人材育成・AI講座まで3つの領域で支援します。
           </p>
-          <p className="mt-6 text-sm leading-relaxed text-inverse-fg/80">個人でのご相談・協業についてご案内しています。</p>
+
+          <nav aria-label="サービス領域" className="mt-6">
+            <ul className="grid gap-2.5 sm:grid-cols-3 sm:gap-3">
+              {serviceAreaGroups.map((group) => (
+                <li key={group.id}>
+                  <a
+                    href={`#${group.id}`}
+                    className="svc-press flex items-center justify-between gap-3 rounded-card border border-inverse-fg/20 bg-dark/50 px-4 py-3 text-left transition-colors hover:border-gold hover:bg-dark/80"
+                  >
+                    <span className="min-w-0">
+                      <span className="block font-mono text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-gold">
+                        {group.enTitle}
+                      </span>
+                      <span className="mt-0.5 block text-sm font-bold text-inverse-fg">
+                        {group.jaTitle}
+                      </span>
+                    </span>
+                    <span aria-hidden className="shrink-0 text-sm text-accent-on-dark">
+                      ↓
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <Link
+              href="/contact"
+              className="svc-press inline-flex items-center justify-center rounded-full bg-gold px-7 py-3 text-sm font-bold text-dark sm:text-base"
+            >
+              初回30分無料で相談する
+            </Link>
+            <p className="text-xs leading-relaxed text-inverse-fg/75 sm:text-sm">
+              見積もりなしに費用は発生しません
+            </p>
+          </div>
         </div>
       </section>
 
+      {/* 2. SERVICES：3領域・6サービス */}
       <SvcSection
         id="service-areas"
-        eyebrow="サービス"
-        title="ご相談いただけるサービス"
-        lead="困りごとを起点に、現場で続けられる形を考えます。"
+        eyebrow="SERVICES"
+        title="3つの領域・6つのサービス"
+        lead="現場の困りごとを起点に、営業・採用の実行支援からAI活用・制作・育成まで一貫して対応します。"
         tone="surface"
+        space="lp"
       >
-        <ServiceList services={featuredServices} numbered />
+        <div className="space-y-12 sm:space-y-14">
+          {serviceAreaGroups.map((group, groupIndex) => (
+            <div
+              key={group.id}
+              id={group.id}
+              className="scroll-mt-24"
+            >
+              {group.legacyAnchorId && (
+                <span id={group.legacyAnchorId} className="block scroll-mt-24" aria-hidden />
+              )}
 
-        <div data-svc-reveal className="mt-8 rounded-card border-l-4 border-gold bg-bg p-6 sm:p-8">
-          <h3 className="text-h3 font-bold">研修・勉強会のご相談にも対応しています。</h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted">SES営業、生成AI活用、業務でのAI利用をテーマに、実務で使える形で共有します。</p>
-          <Link href="/profile#speaking" className="mt-4 inline-flex text-sm font-bold text-accent hover:text-accent-hover hover:underline">
-            登壇実績を見る →
-          </Link>
-        </div>
-      </SvcSection>
-
-      <SvcSection
-        id={otherConsultationAnchorId}
-        eyebrow="その他の相談"
-        title="その他のご相談"
-      >
-        <div data-svc-reveal className="max-w-prose border-l-2 border-gold pl-5">
-          <h3 className="text-h3 font-bold [word-break:auto-phrase]">{otherConsultation.heading}</h3>
-          {otherConsultation.paragraphs.map((text) => (
-            <p key={text} className="mt-3 text-sm leading-relaxed text-fg">{text}</p>
-          ))}
-          <p className="mt-3 text-xs leading-relaxed text-muted">{otherConsultation.note}</p>
-        </div>
-        <div className="mt-10">
-          <ServiceList services={otherServices} />
-        </div>
-      </SvcSection>
-
-      <SvcSection
-        id="use-cases"
-        eyebrow="活用事例"
-        title="業務のこんな場面から、改善できます。"
-        lead="「AIを導入したい」から考えるのではなく、日々の業務で手間や属人化が起きている場面から整理します。"
-        tone="surface"
-      >
-        <ol className="grid gap-5 sm:grid-cols-2">
-          {useCaseCategories.map((category, index) => (
-            <li key={category.no} data-svc-reveal style={delay(index)} className="svc-card rounded-card border border-line bg-bg p-6 sm:p-7">
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono text-2xl font-bold leading-none text-accent">{category.no}</span>
-                <h3 className="text-h3 font-bold [word-break:auto-phrase]">{category.title}</h3>
+              <div data-svc-reveal className="border-l-4 border-gold pl-4 sm:pl-5">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-accent">
+                  0{groupIndex + 1} / {group.enTitle}
+                </p>
+                <h3 className="mt-1 text-xl font-bold leading-snug text-fg sm:text-2xl [word-break:auto-phrase]">
+                  {group.jaTitle}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{group.lead}</p>
               </div>
-              <ul className="mt-4 space-y-1.5 text-sm leading-normal text-muted">
-                {category.cases.map((useCase) => (
-                  <li key={useCase} className="flex gap-2.5">
-                    <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" />
-                    <span className="[word-break:auto-phrase]">{useCase}</span>
+
+              <ol className="mt-5 grid gap-5 lg:grid-cols-2 lg:gap-6">
+                {group.services.map((service, itemIndex) => (
+                  <li
+                    key={service.anchorId}
+                    id={service.anchorId}
+                    data-svc-reveal
+                    style={delay(itemIndex)}
+                    className="svc-card flex scroll-mt-24 flex-col rounded-card border border-line bg-bg p-5 sm:p-6"
+                  >
+                    {service.legacyAnchorIds?.map((legacyId) => (
+                      <span key={legacyId} id={legacyId} className="block scroll-mt-24" aria-hidden />
+                    ))}
+
+                    <h4 className="text-lg font-bold leading-snug text-fg sm:text-xl [word-break:auto-phrase]">
+                      {service.title}
+                    </h4>
+                    <p className="mt-2.5 rounded-lg bg-surface px-3.5 py-2.5 text-sm font-medium leading-relaxed text-fg [word-break:auto-phrase]">
+                      {service.problem}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                      {service.description}
+                    </p>
+
+                    <ul className="mt-4 space-y-1.5 border-t border-line pt-3.5 text-sm leading-relaxed text-fg">
+                      {service.highlights.map((item) => (
+                        <li key={item} className="flex gap-2.5">
+                          <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" />
+                          <span className="[word-break:auto-phrase]">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-4 border-t border-line pt-3.5">
+                      <p className="text-xs font-bold text-accent">関連する経験・実績</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted [word-break:auto-phrase]">
+                        {service.experience}
+                      </p>
+                    </div>
+
+                    <ul className="mt-auto flex flex-wrap gap-2 pt-4">
+                      {service.relatedLinks.map((link) => (
+                        <li key={link.href + link.label}>
+                          <Link
+                            href={link.href}
+                            className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 text-xs font-bold text-accent underline-offset-4 transition-colors hover:border-accent hover:underline"
+                          >
+                            <span>{link.label}</span>
+                            <span aria-hidden>→</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
-              </ul>
+              </ol>
+            </div>
+          ))}
+        </div>
+      </SvcSection>
+
+      {/* 3. 選ばれる理由 */}
+      <SvcSection
+        id="why-choose"
+        eyebrow="WHY CHOOSE"
+        title="選ばれる理由"
+        lead="現場での営業・採用経験と、自ら作って運用してきた実績を土台に支援します。"
+        space="lp"
+      >
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {whyChooseReasons.map((reason, index) => (
+            <li
+              key={reason.label}
+              data-svc-reveal
+              style={delay(index)}
+              className="svc-card rounded-card border border-line bg-surface p-5"
+            >
+              <p className="font-mono text-2xl font-bold leading-tight text-accent sm:text-[1.75rem]">
+                {reason.value}
+              </p>
+              <h3 className="mt-2 text-base font-bold text-fg">{reason.label}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-muted [word-break:auto-phrase]">
+                {reason.detail}
+              </p>
             </li>
           ))}
         </ol>
       </SvcSection>
 
+      {/* 4. 支援の進め方（既存の進め方3セクションを統合） */}
       <SvcSection
         id="service-process"
-        title="進め方"
-        note="お客様との仕事の進め方です。"
-        lead="いきなりツールを作るのではなく、現場の状況を整理するところから始めます。"
+        eyebrow="PROCESS"
+        title="支援の進め方"
+        lead="いきなりツールや施策を入れるのではなく、現状の課題整理から段階的に進めます。"
+        tone="surface"
+        space="lp"
       >
-        {/* TOP の進め方と同じく、段階を金色の線がつなぐ（PC は横、スマホは縦） */}
-        <ol data-svc-reveal className="relative grid gap-6 pl-0 lg:grid-cols-5 lg:gap-4">
-          <span aria-hidden className="svc-line svc-line-x absolute left-[10%] right-[10%] top-8 hidden h-0.5 bg-gold lg:block" />
-          <span aria-hidden className="svc-line svc-line-y absolute bottom-8 left-8 top-8 w-0.5 bg-gold lg:hidden" />
-          {supportProcess.map((step, index) => (
-            <li key={step} className="relative flex items-center gap-5 lg:flex-col lg:text-center">
-              <span className="relative z-10 flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-bg font-mono text-xl font-bold text-accent">
-                {String(index + 1).padStart(2, "0")}
+        <ol data-svc-reveal className="relative grid gap-5 lg:grid-cols-4 lg:gap-6">
+          <span
+            aria-hidden
+            className="svc-line svc-line-x absolute left-[12%] right-[12%] top-7 hidden h-0.5 bg-gold lg:block"
+          />
+          {supportFlowSteps.map((step) => (
+            <li
+              key={step.no}
+              className="relative flex items-start gap-4 rounded-card border border-line bg-bg p-5 lg:flex-col lg:items-center lg:text-center"
+            >
+              <span className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-bg font-mono text-lg font-bold text-accent">
+                {step.no}
               </span>
-              <h3 className="text-h3 font-bold lg:mt-4">{step}</h3>
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-fg lg:mt-1">{step.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted [word-break:auto-phrase]">
+                  {step.description}
+                </p>
+              </div>
             </li>
           ))}
         </ol>
       </SvcSection>
 
-      <AiWorkflow />
+      {/* 5. Human-led AI Workflow（簡潔に維持） */}
+      <AiWorkflow compact />
 
-      {/* CTA：TOP の最終 CTA と同じ濃緑の帯。背景で金色の線が漂い、金色の線で締める */}
+      {/* 6. 契約形態・FAQ */}
+      <SvcSection
+        id="service-faq"
+        eyebrow="TERMS & FAQ"
+        title="契約形態・よくある質問"
+        lead="ご支援の形と、ご相談前によくいただくご質問をまとめています。"
+        space="lp"
+      >
+        <div id="pricing-terms" data-svc-reveal className="scroll-mt-24 rounded-card border border-line bg-surface p-5 sm:p-7">
+          <h3 className="text-h3 font-bold text-fg">契約形態</h3>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {contractTerms.formats.map((item) => (
+              <div key={item.name} className="rounded-lg border border-line bg-bg p-4">
+                <dt className="text-sm font-bold text-accent">{item.name}</dt>
+                <dd className="mt-1.5 text-xs leading-relaxed text-muted [word-break:auto-phrase]">
+                  {item.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-sm font-medium leading-relaxed text-fg">
+            {contractTerms.freeConsultation}
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-muted">
+            ※ {contractTerms.conflictNotice}
+          </p>
+        </div>
+
+        <div data-svc-reveal className="mt-8 sm:mt-10">
+          <h3 className="text-h3 font-bold text-fg">よくある質問</h3>
+          <div className="mt-4">
+            <FaqAccordion items={serviceFaq} />
+          </div>
+        </div>
+      </SvcSection>
+
+      {/* 7. CTA：濃緑の帯。初回30分無料を明示 */}
       <section
         id="service-contact"
         aria-labelledby="service-contact-title"
-        className="lp-on-dark relative isolate overflow-hidden border-t border-gold/40 bg-dark py-20 text-inverse-fg sm:py-28 lg:py-32"
+        className="lp-on-dark relative isolate overflow-hidden border-t border-gold/40 bg-dark py-16 text-inverse-fg sm:py-24"
       >
         <LpDrift variant="b" />
         <div data-svc-reveal className="mx-auto w-full max-w-page px-5 sm:px-8">
-          <p className="text-eyebrow font-medium uppercase text-gold">お問い合わせ</p>
-          <h2 id="service-contact-title" className="mt-4 max-w-[20ch] text-[clamp(1.875rem,4.2vw,3.5rem)] font-bold leading-[1.18] tracking-[-0.02em] [text-wrap:balance] [word-break:auto-phrase]">
-            まずは、課題整理からご相談ください。
+          <p className="text-eyebrow font-medium uppercase text-gold">CONTACT</p>
+          <h2
+            id="service-contact-title"
+            className="mt-4 max-w-[20ch] text-[clamp(1.875rem,4vw,3.25rem)] font-bold leading-[1.18] tracking-[-0.02em] [text-wrap:balance] [word-break:auto-phrase]"
+          >
+            まずは課題をお聞かせください。
           </h2>
-          <p className="mt-5 max-w-prose text-base leading-relaxed text-inverse-fg/80 sm:text-lg">
-            「何をAI化すべきか分からない」「ツールにするべきか判断できない」といった段階でも構いません。
+          <p className="mt-4 max-w-prose text-sm leading-relaxed text-inverse-fg/85 sm:text-base">
+            初回30分のご相談は無料です。「何から始めればよいか分からない」「AIを使うべきか判断できない」という段階でも、現状整理から一緒に考えます。
           </p>
-          <span aria-hidden className="svc-line svc-line-x mt-8 block h-0.5 w-full bg-gold" />
-          <Link href="/contact" className="svc-press mt-8 inline-flex items-center justify-center rounded-full bg-gold px-9 py-4 text-base font-bold text-dark">
-            相談する
-          </Link>
-        </div>
-      </section>
-
-      {/* FAQ：TOP と同じく、見出しを左・質問を右に置く */}
-      <section id="service-faq" aria-labelledby="service-faq-title" className="border-t border-line/70 bg-bg py-20 sm:py-28 lg:py-32">
-        <div className="mx-auto grid w-full max-w-page gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-          <header data-svc-reveal>
-            <h2 id="service-faq-title" className="text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.2] [text-wrap:balance]">
-              よくある質問
-            </h2>
-          </header>
-          <div data-svc-reveal>
-            <FaqAccordion items={serviceFaq} />
+          <span aria-hidden className="svc-line svc-line-x mt-7 block h-0.5 w-full bg-gold" />
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <Link
+              href="/contact"
+              className="svc-press inline-flex items-center justify-center rounded-full bg-gold px-9 py-4 text-base font-bold text-dark"
+            >
+              無料で相談する
+            </Link>
+            <p className="text-xs leading-relaxed text-inverse-fg/75 sm:text-sm">
+              お見積もりなしに費用は発生しません
+            </p>
           </div>
         </div>
       </section>
