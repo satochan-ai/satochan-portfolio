@@ -244,16 +244,14 @@
 
   @supports (animation-timeline: view()) {
     .workflow-step,
-    .skill-tag,
-    .skill-stat {
+    .skill-tag {
       animation: workflow-enter 400ms ease-out both;
-      animation-delay: calc(var(--workflow-index, var(--skill-index, var(--stat-index, 0))) * 70ms);
+      animation-delay: calc(var(--workflow-index, var(--skill-index, 0)) * 70ms);
       animation-range: entry 10% cover 30%;
       animation-timeline: view();
     }
 
-    .skill-tag,
-    .skill-stat {
+    .skill-tag {
       animation-name: skill-enter;
     }
   }
@@ -261,7 +259,6 @@
   @media (prefers-reduced-motion: reduce) {
     .workflow-step,
     .skill-tag,
-    .skill-stat,
     .work-card-image,
     .work-card-arrow {
       animation: none;

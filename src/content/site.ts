@@ -94,7 +94,7 @@ export const profileStatement =
 export const currentActivities: { label: string; body: string }[] = [
   {
     label: "AIのスキル整備",
-    body: "業務手順や判断基準を、AIが再現できる「スキル」の形に整理しています。資料作成の型や図解の点検基準など、日常の業務で実際に使うものを中心に、作成と検証を続けています。",
+    body: "業務手順や判断基準を、AIが再現できる「スキル」の形に整理しています。資料作成の型や図解の点検基準などを対象に、整理と検証を続けています。",
   },
   {
     label: "SES営業の体系化",
