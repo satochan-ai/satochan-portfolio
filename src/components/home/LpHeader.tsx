@@ -15,7 +15,7 @@ function getNavItems(): NavItem[] {
 
 /**
  * TOP（LP）専用の細い固定ヘッダー。共通の Header は TOP でだけ非表示にしている（globals.css）。
- * 氏名（「本田 暁｜SATOCHAN」の表記）と「初回30分無料相談」ボタンを常に表示し、下端の金色の線がスクロール量に合わせて伸びる。
+ * 氏名とサイト名称（2段表示）と「初回30分無料相談」ボタンを常に表示し、下端の金色の線がスクロール量に合わせて伸びる。
  */
 export function LpHeader() {
   const name = businessProfile.find((row) => row.label === "事業者")?.value;
@@ -29,9 +29,10 @@ export function LpHeader() {
         本文へスキップ
       </a>
       <div className="mx-auto flex h-14 w-full max-w-[75rem] items-center justify-between gap-2 px-5 min-[360px]:gap-4 sm:px-8">
-        {/* 表記は「本田 暁｜SATOCHAN」。折り返さないように1行に固定し、幅360px未満だけ文字を一段小さくする */}
-        <Link href="/" className="whitespace-nowrap text-sm font-bold tracking-tight text-fg min-[360px]:text-base">
-          {name}｜{homeHeaderBrand}
+        {/* 上に小さく氏名、下にサイト名称の2段。1行だと幅375px以下で相談ボタンが画面外に出るため */}
+        <Link href="/" className="flex flex-col whitespace-nowrap font-bold tracking-tight text-fg">
+          <span className="text-[11px] leading-[14px]">{name}</span>
+          <span className="text-sm leading-[18px]">{homeHeaderBrand}</span>
         </Link>
         <nav aria-label="サイト" className="flex items-center gap-1">
           <ul className="hidden items-center gap-1 lg:flex">

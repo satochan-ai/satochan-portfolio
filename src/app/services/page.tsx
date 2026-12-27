@@ -21,7 +21,7 @@ import {
 import { getSiteUrl } from "@/content/site";
 import { socialMetadata } from "@/lib/social-metadata";
 
-const title = "営業・採用のAI活用・業務改善支援｜ポートフォリオ";
+const title = "営業・採用のAI活用・業務改善支援｜SATOCHAN Works";
 const description =
   "SES営業・採用の現場経験をもとに、AI活用、業務フロー整理、営業・採用業務の仕組み化、小規模な業務ツール試作について個人でのご相談・協業を受け付けています。";
 const siteUrl = getSiteUrl();
