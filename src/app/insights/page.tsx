@@ -13,7 +13,7 @@ import { getSiteUrl, site } from "@/content/site";
 import { formatInsightDate, toJsonLd } from "@/lib/insights";
 import { socialMetadata } from "@/lib/social-metadata";
 
-const title = "Insights（実務から考えたこと）｜ポートフォリオ";
+const title = "Insights（実務から考えたこと）｜SATOCHAN Works";
 const description = insightsIntro.description;
 
 export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {

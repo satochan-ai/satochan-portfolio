@@ -11,7 +11,7 @@ import { getSiteUrl } from "@/content/site";
 import { socialMetadata } from "@/lib/social-metadata";
 import { publicTools, workFilters, works } from "@/content/works";
 
-const title = "制作物・取り組み事例｜ポートフォリオ";
+const title = "制作物・取り組み事例｜SATOCHAN Works";
 const description =
   "SES営業・採用の経験をもとに制作した業務ツールやWebサイト、公開ツール、詳しい取り組み事例を、運用中・デモ・試作といった公開状況とともに掲載しています。";
 const siteUrl = getSiteUrl();

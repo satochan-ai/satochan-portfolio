@@ -1,5 +1,5 @@
 export const site = {
-  name: "satochan",
+  name: "SATOCHAN Works",
   tagline: "営業・採用の業務改善 / AI活用",
   description:
     "SES営業・採用の現場経験をもとに、AI活用、業務改善、Web・業務ツール開発まで。課題整理から設計、実装、運用まで一貫して取り組んでいます。",
