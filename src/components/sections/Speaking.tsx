@@ -1,4 +1,5 @@
 import { Section } from "@/components/ui/Section";
+import { homeSeminarRecord } from "@/content/home";
 
 type Talk = {
   date: string;
@@ -16,6 +17,12 @@ type Talk = {
    */
   statusLabel?: string;
 };
+
+/** 教育実績の要約。下の一覧にある実施分だけをまとめる（講師チーム登録は実施実績に数えない）。 */
+const educationRecords = [
+  { title: "SES営業教育", value: "2025年1月16日", body: "社外向けのSES営業勉強会を実施（SES営業経験 約1年の方が対象）。" },
+  { title: "生成AI講座", value: `${homeSeminarRecord.count}回開催`, body: "入門から実践まで、生成AIの業務活用と安全な使い方を扱う講座・質問会。" },
+];
 
 const talks: Talk[] = [
   {
@@ -106,6 +113,16 @@ export function Speaking() {
       }
       lead="実務で培った知識を、聞いた人が翌日から使える形へ整理して共有しています。"
     >
+      <dl className="mt-8 mb-8 grid gap-4 sm:grid-cols-2">
+        {educationRecords.map((record) => (
+          <div key={record.title} className="rounded-card border border-line border-t-4 border-t-gold bg-surface p-5">
+            <dt className="text-sm font-bold text-fg">教育実績｜{record.title}</dt>
+            <dd className="mt-1 text-xl font-bold text-accent">{record.value}</dd>
+            <dd className="mt-1 text-sm leading-relaxed text-muted [word-break:auto-phrase]">{record.body}</dd>
+          </div>
+        ))}
+      </dl>
+
       <ul className="border-t border-line">
         {talks.map((talk) => (
           <li

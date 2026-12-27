@@ -24,7 +24,7 @@ const siteUrl = getSiteUrl();
 
 const title = "現場を知っているから、AIを実務に変えられる。｜SATOCHAN Works";
 const description =
-  "SES営業16年・採用10年の現場経験をもとに、AI活用、業務改善、Web・業務ツール開発に取り組む個人ポートフォリオ。実運用のWebサイトや営業支援ツール、AI活用講座などを紹介しています。";
+  "SES営業16年、採用経験約10年の実務経験を起点に、営業・採用支援、AI活用、業務改善、製品開発、教育活動に取り組む本田暁の公式ブランドサイトです。";
 
 export const metadata: Metadata = {
   // 本番URLが未確定の間は metadataBase / canonical を出力しない（架空URLを作らない）

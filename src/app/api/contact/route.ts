@@ -1,5 +1,5 @@
 import {
-  contactCategories,
+  acceptedContactCategories,
   validateContactPayload,
 } from "@/lib/contact";
 
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     return json({ message: GENERIC_ERROR_MESSAGE }, 503);
   }
 
-  const categoryLabel = contactCategories.find(
+  const categoryLabel = acceptedContactCategories.find(
     (item) => item.value === result.data.category,
   )?.label;
 

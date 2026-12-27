@@ -1,4 +1,5 @@
 import { Section } from "@/components/ui/Section";
+import { contractTerms } from "@/content/services";
 import { contactChannels, contactSteps, contactTopics } from "@/content/site";
 
 import { ContactForm } from "./ContactForm";
@@ -21,7 +22,7 @@ export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
           お気軽にご相談ください。
         </>
       }
-      lead="採用、営業・業務改善、AI活用、Web・業務ツール制作についてのご相談を受け付けています。課題がまだ整理できていない段階でも構いません。"
+      lead="営業・採用支援、AI導入・業務改善、Webサイト・LP制作、研修・講座、採用・お仕事についてのご相談を受け付けています。課題がまだ整理できていない段階でも構いません。"
       tone="dark"
     >
       <div className="-mt-4 mb-8 sm:-mt-8 sm:mb-10">
@@ -112,10 +113,13 @@ export function Contact({ titleAs }: { titleAs?: "h1" | "h2" } = {}) {
               初回30分のご相談は無料
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-inverse-fg/70">
-              調査・資料作成・ツール制作などの実作業は有料です。事前に内容とお見積もりをご提示し、合意いただいてから開始します。
+              調査・資料作成・ツール制作などの実作業は有料です。事前に内容とお見積もりをご提示し、合意いただいてから開始します。お見積もりなしに費用は発生しません。
             </p>
             <p className="mt-3 text-xs leading-relaxed text-inverse-fg/70">
               ※無料のご相談は相談内容の確認までとなり、詳細な分析や成果物の作成は含みません。
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-inverse-fg/70">
+              ※{contractTerms.conflictNotice}
             </p>
           </div>
 
