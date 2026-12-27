@@ -35,8 +35,6 @@ export type Work = {
   statusLabel: string;
   /** 画面に表示する日本語の状態（運用中・デモ・試作 など）。 */
   statusLabelJa: string;
-  /** /works と TOP で、より詳しい状態を出す場合に設定する。Insights の関連リンクには statusLabelJa が出る。 */
-  worksStatusLabelJa?: string;
   statusKind: WorkStatusKind;
   /** カードに出す2〜3行の説明 */
   summary: string;
@@ -156,8 +154,7 @@ export const works: Work[] = [
     title: "MatchPilot CRM",
     category: "営業業務／CRM",
     statusLabel: "Prototype / In Development",
-    statusLabelJa: "試作",
-    worksStatusLabelJa: "MVP開発完了・一般提供前",
+    statusLabelJa: "MVP開発完了・一般提供前",
     statusKind: "development",
     summary:
       "今日、誰に、なぜ連絡するのかを理由つきで示す、SES営業向けのCRMです。試作版（V1）で管理項目を確かめ、V2では営業の判断を支える形に作り直しました。検証は架空データで行い、提供・販売はしていません。導入実績と営業への効果は未検証です。",

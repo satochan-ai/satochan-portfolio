@@ -244,12 +244,56 @@ function TrainingImprovementCycle() {
   );
 }
 
+/** S-08：記録した行動の一覧 → 企業ごとの理由つきの対象 → 人の判断 */
+function RecordToDecision() {
+  const panels = [
+    {
+      title: "試作版",
+      lead: "記録した「次回アクション」を並べる",
+      items: ["次回アクションがある相手は、一覧に出る", "書いていない相手は、一覧に出ない", "保留の理由と再確認日を残す専用の欄がない"],
+      current: false,
+    },
+    {
+      title: "作り直した版",
+      lead: "企業ごとに「今日、誰に、なぜ」を並べる",
+      items: ["期限や、長く接点がないことを理由に示す", "次の行動が決まっていないことも、理由として示す", "保留には、理由と再確認日を残す"],
+      current: true,
+    },
+  ];
+  return (
+    <div>
+      <ol className="grid gap-3 md:grid-cols-2">
+        {panels.map((panel) => (
+          <li key={panel.title} className={`rounded-card border bg-bg p-4 sm:p-5 ${panel.current ? "border-accent" : "border-line"}`}>
+            <p className={`text-xs font-bold ${panel.current ? "text-accent" : "text-muted"}`}>{panel.title}</p>
+            <p className="mt-1.5 font-bold text-fg [word-break:auto-phrase]">{panel.lead}</p>
+            <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-muted">
+              {panel.items.map((item) => (
+                <li key={item} className="flex gap-2.5">
+                  <span aria-hidden className={`mt-2 size-1 shrink-0 rounded-full ${panel.current ? "bg-accent" : "bg-muted"}`} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      <DownArrow />
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-card border border-line bg-bg p-4 sm:p-5">
+        <span className="font-bold text-fg">連絡するか、何を話すかを決める</span>
+        <ActorBadge actor="human" />
+      </div>
+    </div>
+  );
+}
+
 const diagrams = {
   "conditions-and-background": ConditionsAndBackground,
   "question-rule-result": QuestionRuleResult,
   "stop-and-resume": StopAndResume,
   "automation-triage": AutomationTriage,
   "training-improvement-cycle": TrainingImprovementCycle,
+  "record-to-decision": RecordToDecision,
 } as const;
 
 /** 図の下に添える注記（自動化された仕組みや未確認の事柄と誤解されないようにする） */

@@ -32,7 +32,7 @@ function WorkLabel({ work }: { work: Work }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${sample ? "bg-dark text-gold" : labelTone[work.statusKind]}`}>
-        {work.worksStatusLabelJa ?? work.statusLabelJa}
+        {work.statusLabelJa}
       </span>
       {sample && <span className="text-xs font-bold text-fg">架空／受注実績ではありません</span>}
     </div>
