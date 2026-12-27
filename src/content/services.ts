@@ -496,7 +496,7 @@ export const serviceAreaGroups: ServiceAreaGroup[] = [
           "属人化を防ぐ営業活動の可視化と改善",
         ],
         experience:
-          "若手教育・営業マネジメントの実務経験（外部向け営業研修の実施実績はありません）。",
+          "若手教育・営業マネジメントの実務経験。\n2025年1月、社外のSES営業1年目の方を対象に、基礎編・応用編の資料を作成し、少人数でSES営業教育を実施しました。",
         relatedLinks: [
           { label: "営業・育成の経歴", href: "/profile#business-impact" },
           { label: "MatchPilot CRM（試作）", href: "/works#work-matchpilot" },

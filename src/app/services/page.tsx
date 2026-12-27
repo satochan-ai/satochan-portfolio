@@ -323,7 +323,7 @@ export default function ServicesPage() {
 
                       <div className={`mt-4 border-t pt-3.5 ${tone.rule}`}>
                         <p className={`text-xs font-bold ${tone.label}`}>関連する経験・実績</p>
-                        <p className={`mt-1 text-xs leading-relaxed [word-break:auto-phrase] ${tone.exp}`}>
+                        <p className={`mt-1 whitespace-pre-line text-xs leading-relaxed [word-break:auto-phrase] ${tone.exp}`}>
                           {service.experience}
                         </p>
                       </div>
