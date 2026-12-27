@@ -360,3 +360,245 @@ export const serviceFaq = [
     answer: "作ったものを実際に使っていただく前提で、使い方のご相談や軽微な修正には対応します。継続的な運用・保守や大きな改修は、内容に応じて別途ご相談ください。",
   },
 ];
+
+/* =========================================================
+   /services ページ再編用データ（3領域・6サービス）
+   TOP・Insights 側の参照を壊さないため、既存 export はそのまま維持する。
+   ========================================================= */
+
+export type ServicePageItem = {
+  /** メインのアンカーID（既存アンカー #service-01〜06 を維持） */
+  anchorId: string;
+  /** 統合により同一カードへ誘導する追加の既存アンカーID */
+  legacyAnchorIds?: string[];
+  title: string;
+  problem: string;
+  description: string;
+  highlights: string[];
+  /** 関連する経験・実績（制約も隠さず記載する） */
+  experience: string;
+  relatedLinks: { label: string; href: string }[];
+};
+
+export type ServiceAreaGroup = {
+  id: string;
+  /** 既存アンカーを維持するための補助ID（例: service-other） */
+  legacyAnchorId?: string;
+  enTitle: string;
+  jaTitle: string;
+  lead: string;
+  services: ServicePageItem[];
+};
+
+export const serviceAreaGroups: ServiceAreaGroup[] = [
+  {
+    id: "business-support",
+    legacyAnchorId: otherConsultationAnchorId,
+    enTitle: "Business Support",
+    jaTitle: "営業・採用・事業支援",
+    lead: "営業組織をつくりたい、事業を成長させたい方へ。",
+    services: [
+      {
+        anchorId: "service-01",
+        legacyAnchorIds: ["service-02"],
+        title: "SES営業・採用コンサルティング／実行支援",
+        problem: "営業責任者がいない、採用がうまくいかない。",
+        description:
+          "外部営業責任者・SES事業顧問として関わります。助言だけでなく、顧客開拓、営業戦略の立案、営業会議の運営、メンバー育成、採用計画の実行まで、課題に応じて支援します。",
+        highlights: [
+          "顧客開拓、営業活動の可視化と改善、営業プロセスの標準化",
+          "採用戦略、選考基準、面接設計、採用担当者の育成",
+        ],
+        experience: "SES営業16年、採用約10年、営業組織の立ち上げ・再建の実務経験。",
+        relatedLinks: [
+          { label: "営業・採用の実績", href: "/profile#business-impact" },
+          { label: "MatchPilot CRM（試作）", href: "/works#work-matchpilot" },
+          { label: "Recruitment Insight（デモ）", href: "/works#work-recruitment-insight" },
+        ],
+      },
+      {
+        anchorId: "service-business-launch",
+        title: "SES事業立ち上げ・伴走支援",
+        problem: "SES事業を始めたいが、営業基盤がない。",
+        description:
+          "事業設計から営業体制の構築、立ち上げ後の伴走まで支援します。現場の状況に合わせて、動き出せる体制と継続できる仕組みを一緒に整えます。",
+        highlights: [
+          "事業計画、営業体制の設計と立ち上げ支援",
+          "数字の見える化と意思決定支援、立ち上げ後の伴走",
+        ],
+        experience: "営業基盤0→1の立ち上げ、SES営業16年・採用約10年の実務経験。",
+        relatedLinks: [
+          { label: "営業立ち上げの実績", href: "/profile#business-impact" },
+          { label: "MatchPilot CRM（試作）", href: "/works#work-matchpilot" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "ai-digital-solutions",
+    enTitle: "AI & Digital Solutions",
+    jaTitle: "AI活用・業務改善・制作支援",
+    lead: "業務を効率化したい、仕組みをつくりたい方へ。",
+    services: [
+      {
+        anchorId: "service-03",
+        legacyAnchorIds: ["service-04"],
+        title: "AI導入・業務改善コンサルティング",
+        problem: "AIを導入したいが、何から始めればよいか分からない。",
+        description:
+          "AI導入自体を目的とせず、既存ツールの活用、業務フローの見直し、標準化、自動化の中から適切な方法を提案します。AIに任せる工程と人が判断する工程を切り分け、提案だけでなく小規模ツールの試作・開発・運用への落とし込みまで対応します。",
+        highlights: [
+          "業務棚卸し、AI活用候補の整理、繰り返し業務の標準化",
+          "申込フォームと管理表の連携、簡易ダッシュボードなどの試作",
+        ],
+        experience:
+          "SES営業交流会 申込サイトの実運用（9回・延べ306名、2026年12月時点）や業務ツールの試作・運用。なお、企業環境への導入経験は限定的で、費用対効果の定量測定は十分に行えていない点も前提として共有のうえ進めます。",
+        relatedLinks: [
+          { label: "SES営業交流会 申込サイト", href: "/works#work-ses-meetup-site" },
+          { label: "AI Automation Lab", href: "/works#work-ai-automation-lab" },
+          { label: "領収証生成ツール", href: "/works#work-receipt-generator" },
+          { label: "Obsidian × AI ナレッジ活用", href: "/works#work-obsidian-ai-knowledge" },
+        ],
+      },
+      {
+        anchorId: "service-06",
+        title: "Webサイト・LP制作",
+        problem: "自社サービスやイベントの魅力を伝えられない。",
+        description:
+          "ヒアリングをもとに、小規模なホームページ・LPの制作と改善を行います。申込フォームの連携や、公開後の更新のしやすさも含めて相談できます。",
+        highlights: [
+          "構成設計から小規模ホームページ・LPの制作・改善",
+          "申込フォーム連携、公開後の更新しやすさの設計",
+        ],
+        experience:
+          "制作見本3件（受注実績ではありません）、SES営業交流会 申込サイトの実運用。",
+        relatedLinks: [
+          { label: "SES営業交流会 申込サイト", href: "/works#work-ses-meetup-site" },
+          { label: "制作見本を見る", href: "/works#work-sample-hoshimado" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "education-training",
+    enTitle: "Education & Training",
+    jaTitle: "教育・研修・人材育成",
+    lead: "営業担当者やAI活用人材を育てたい方へ。",
+    services: [
+      {
+        anchorId: "service-sales-training",
+        title: "SES営業研修・人材育成",
+        problem: "営業担当者が育たない、営業活動が属人化している。",
+        description:
+          "若手教育と営業プロセスの標準化を通じて、自走できる営業体制づくりを支援します。商談準備やフォロー運用の型づくりまで、現場の実務に即して整理します。",
+        highlights: [
+          "若手営業の育成、商談・フォロー運用の標準化",
+          "属人化を防ぐ営業活動の可視化と改善",
+        ],
+        experience:
+          "若手教育・営業マネジメントの実務経験。\n2025年1月、社外のSES営業1年目の方を対象に、基礎編・応用編の資料を作成し、少人数でSES営業教育を実施しました。",
+        relatedLinks: [
+          { label: "営業・育成の経歴", href: "/profile#business-impact" },
+          { label: "MatchPilot CRM（試作）", href: "/works#work-matchpilot" },
+        ],
+      },
+      {
+        anchorId: "service-05",
+        title: "生成AI講座・企業向けAI研修",
+        problem: "社員がAIを使いこなせず、業務改善につながらない。",
+        description:
+          "営業・管理職・経営者向けに、安全な使い方と現場業務への当てはめを実演中心で伝えます。対象者のレベルと課題に合わせて事前に内容を組み立てます。",
+        highlights: [
+          "安全な利用ルールと現場業務への当てはめを実演中心で解説",
+          "入門編から業務適用まで、対象者に合わせた講座設計・資料提供",
+        ],
+        experience:
+          "生成AI講座を4回開催。2026年12月15日開催の生成AI講座では15名が参加。アンケート回答者11名による『仕事に役立ちそう』の評価は平均4.64／5でした。企業向けAI研修講師チーム登録済み（個別案件の紹介待ちであり、実施実績ではありません）。",
+        relatedLinks: [
+          { label: "AI活用ミニ講座", href: "/works#work-ai-mini-seminar" },
+          { label: "登壇実績を見る", href: "/profile#speaking" },
+        ],
+      },
+    ],
+  },
+];
+
+export type WhyChooseItem = {
+  value: string;
+  label: string;
+  detail: string;
+};
+
+export const whyChooseReasons: WhyChooseItem[] = [
+  {
+    value: "16年",
+    label: "SES営業",
+    detail: "顧客開拓、営業組織の立ち上げ・再建、営業活動の仕組み化まで現場で実践。",
+  },
+  {
+    value: "約10年",
+    label: "採用業務",
+    detail: "採用戦略、選考基準・面接設計、採用担当者の育成まで一貫して担当。",
+  },
+  {
+    value: "9回・延べ306名",
+    label: "SES営業交流会",
+    detail: "2026年12月時点。企画・運営に加え、申込サイトを自ら制作し実運用。",
+  },
+  {
+    value: "4回",
+    label: "生成AI講座",
+    detail:
+      "2026年12月15日開催では15名が参加。回答11名の『仕事に役立ちそう』評価は平均4.64／5。",
+  },
+];
+
+export type SupportFlowStep = {
+  no: string;
+  title: string;
+  description: string;
+};
+
+export const supportFlowSteps: SupportFlowStep[] = [
+  {
+    no: "01",
+    title: "課題整理",
+    description: "現状の業務や困りごとを伺い、取り組む範囲と優先順位を整理します。",
+  },
+  {
+    no: "02",
+    title: "提案・設計",
+    description: "AI活用・既存ツール活用・業務フロー見直しから適切な方法と進め方を設計します。",
+  },
+  {
+    no: "03",
+    title: "実行支援",
+    description: "合意した内容に沿って、営業・採用の実行支援、研修、小規模ツールの試作・制作を進めます。",
+  },
+  {
+    no: "04",
+    title: "改善・伴走",
+    description: "実際の運用を見ながら振り返り、現場に定着する形へ改善を続けます。",
+  },
+];
+
+export const contractTerms = {
+  formats: [
+    {
+      name: "月額固定",
+      detail: "継続的な営業・採用支援や業務改善の伴走に向いています。",
+    },
+    {
+      name: "時間単価",
+      detail: "スポットの壁打ち、定例レビュー、部分的な支援に向いています。",
+    },
+    {
+      name: "個別見積もり",
+      detail: "Webサイト・LP制作、小規模ツール試作、講座・研修の実施に向いています。",
+    },
+  ],
+  freeConsultation:
+    "初回30分のご相談は無料です。内容と稼働条件は個別に相談し、お見積もりなしに費用は発生しません。",
+  conflictNotice:
+    "所属先・契約先との利益相反、競業避止、守秘義務などに関わるご相談については、お引き受けできない場合があります。",
+} as const;
