@@ -815,6 +815,15 @@ body:has(.lp) > header {
   .lp .lp-on-dark:focus-visible {
     outline-color: var(--color-accent-on-dark);
   }
+
+  /* 共通の Section（tone="dark"）。濃い面では明るい色、その中の白いフォームでは元の色にする */
+  .section-dark :focus-visible {
+    outline-color: var(--color-accent-on-dark);
+  }
+
+  .section-dark form :focus-visible {
+    outline-color: var(--color-accent);
+  }
 }
 
 /* Keep the editorial section rhythm content-led rather than mechanically striped. */
