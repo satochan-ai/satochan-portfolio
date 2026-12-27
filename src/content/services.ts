@@ -90,7 +90,7 @@ export const services: Service[] = [
       support:
         "営業フロー・KPI・商談や案件・BP企業の情報と、フォローのルールを整理し、営業管理表の項目案などにまとめます。若手営業向けの業務教育のご相談にも対応します。",
       relatedLabel: "関連作品",
-      links: [{ label: "MatchPilot CRM（試作）", href: "/works#work-matchpilot" }],
+      links: [{ label: "MatchPilot CRM（MVP開発完了・一般提供前）", href: "/works#work-matchpilot" }],
     },
   },
   {
@@ -412,7 +412,7 @@ export const serviceAreaGroups: ServiceAreaGroup[] = [
         experience: "SES営業16年、採用約10年、営業組織の立ち上げ・再建の実務経験。",
         relatedLinks: [
           { label: "営業・採用の実績", href: "/profile#business-impact" },
-          { label: "MatchPilot CRM（試作）", href: "/works#work-matchpilot" },
+          { label: "MatchPilot CRM（MVP開発完了・一般提供前）", href: "/works#work-matchpilot" },
           { label: "Recruitment Insight（デモ）", href: "/works#work-recruitment-insight" },
         ],
       },
@@ -429,7 +429,7 @@ export const serviceAreaGroups: ServiceAreaGroup[] = [
         experience: "営業基盤0→1の立ち上げ、SES営業16年・採用約10年の実務経験。",
         relatedLinks: [
           { label: "営業立ち上げの実績", href: "/profile#business-impact" },
-          { label: "MatchPilot CRM（試作）", href: "/works#work-matchpilot" },
+          { label: "MatchPilot CRM（MVP開発完了・一般提供前）", href: "/works#work-matchpilot" },
         ],
       },
     ],
@@ -499,7 +499,7 @@ export const serviceAreaGroups: ServiceAreaGroup[] = [
           "若手教育・営業マネジメントの実務経験。\n2025年1月、社外のSES営業1年目の方を対象に、基礎編・応用編の資料を作成し、少人数でSES営業教育を実施しました。",
         relatedLinks: [
           { label: "営業・育成の経歴", href: "/profile#business-impact" },
-          { label: "MatchPilot CRM（試作）", href: "/works#work-matchpilot" },
+          { label: "MatchPilot CRM（MVP開発完了・一般提供前）", href: "/works#work-matchpilot" },
         ],
       },
       {

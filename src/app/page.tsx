@@ -26,9 +26,10 @@ function getProofSmallCards(): ProofSmallCard[] {
       {
         ...card,
         title: work.title,
-        status: work.statusLabelJa,
+        status: work.worksStatusLabelJa ?? work.statusLabelJa,
         image: work.image,
         imageAlt: work.imageAlt ?? "",
+        imageNote: work.imageNote,
         sample: work.slug.startsWith("sample-"),
       },
     ];
