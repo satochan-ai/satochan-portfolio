@@ -2,9 +2,12 @@ import {
   acceptedContactCategories,
   validateContactPayload,
 } from "@/lib/contact";
+import { deliverContact } from "@/lib/contact-delivery";
+
+/** GAS の応答待ち（最長30秒）が途中で打ち切られないようにする */
+export const maxDuration = 45;
 
 const MAX_PAYLOAD_BYTES = 16 * 1024;
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/";
 const GENERIC_ERROR_MESSAGE =
   "送信できませんでした。時間を置いて、もう一度お試しください。";
 
@@ -53,42 +56,16 @@ export async function POST(request: Request) {
     return json({ success: true });
   }
 
-  const formId = process.env.FORMSPREE_FORM_ID?.trim();
-  if (!formId) {
-    console.error("FORMSPREE_FORM_ID is not configured.");
-    return json({ message: GENERIC_ERROR_MESSAGE }, 503);
-  }
+  const { name, company, email, category, message } = result.data;
+  const categoryLabel =
+    acceptedContactCategories.find((item) => item.value === category)?.label ?? category;
 
-  const categoryLabel = acceptedContactCategories.find(
-    (item) => item.value === result.data.category,
-  )?.label;
-
-  try {
-    const response = await fetch(`${FORMSPREE_ENDPOINT}${encodeURIComponent(formId)}`, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: result.data.name,
-        company: result.data.company,
-        email: result.data.email,
-        category: categoryLabel,
-        message: result.data.message,
-        source: "satochan-portfolio",
-        submittedAt: new Date().toISOString(),
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
-
-    if (!response.ok) {
-      console.error("Formspree submission failed.", { status: response.status });
-      return json({ message: GENERIC_ERROR_MESSAGE }, 502);
-    }
-  } catch (error) {
-    console.error("Formspree submission failed.", error);
-    return json({ message: GENERIC_ERROR_MESSAGE }, 502);
+  const delivery = await deliverContact({ name, company, email, message }, categoryLabel);
+  if (!delivery.ok) {
+    return json(
+      { message: GENERIC_ERROR_MESSAGE },
+      delivery.reason === "not_configured" ? 503 : 502,
+    );
   }
 
   return json({ success: true });
