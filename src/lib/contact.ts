@@ -1,12 +1,21 @@
+/** 画面の選択肢（6サービス＋その他）。並びとサービスの対応は services.ts の serviceAreaGroups と同じ。 */
 export const contactCategories = [
-  { value: "job", label: "採用・お仕事について" },
-  { value: "ai", label: "AI活用について" },
-  { value: "improvement", label: "業務改善について" },
-  { value: "web", label: "Web・業務ツール制作について" },
-  { value: "ses", label: "SES営業・採用・営業組織づくり" },
-  { value: "lecture", label: "講師・研修について" },
-  { value: "other", label: "その他" },
+  { value: "ses", label: "SES営業・採用コンサルティング／実行支援" },
+  { value: "ses_launch", label: "SES事業立ち上げ・伴走支援" },
+  { value: "ai", label: "AI導入・業務改善コンサルティング" },
+  { value: "web", label: "Webサイト・LP制作" },
+  { value: "sales_training", label: "SES営業研修・人材育成" },
+  { value: "lecture", label: "生成AI講座・企業向けAI研修" },
+  { value: "other", label: "その他（採用・お仕事のご相談など）" },
 ] as const;
+
+/** 画面には出さない旧値。改修前に開いたページからの送信を受け付けるために残す。 */
+const legacyContactCategories = [
+  { value: "job", label: "採用・お仕事について" },
+  { value: "improvement", label: "業務改善について" },
+] as const;
+
+export const acceptedContactCategories = [...contactCategories, ...legacyContactCategories];
 
 export type ContactPayload = {
   name: string;
@@ -21,7 +30,7 @@ export type ContactField = keyof ContactPayload;
 export type ContactErrors = Partial<Record<Exclude<ContactField, "website">, string>>;
 
 export type ValidContactPayload = Omit<ContactPayload, "category"> & {
-  category: (typeof contactCategories)[number]["value"];
+  category: (typeof acceptedContactCategories)[number]["value"];
 };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -58,7 +67,7 @@ export function validateContactPayload(
   if (email.length > 254 || !emailPattern.test(email)) {
     errors.email = "メールアドレスを正しく入力してください。";
   }
-  if (!contactCategories.some((item) => item.value === category)) {
+  if (!acceptedContactCategories.some((item) => item.value === category)) {
     errors.category = "お問い合わせ種別を選択してください。";
   }
   if (message.length < 10 || message.length > 3000) {

@@ -5,14 +5,7 @@
  * 指示書（2026-12-20）の確定文案はそのまま使い、それ以外は既存の文言から取って出典をコメントに残す。
  * 数値の正本は site.ts（proofPoints / heroStats / meetupRecord / businessImpactMetrics）と、下の homeSeminarRecord。
  */
-import { services } from "@/content/services";
 import { meetupRecord } from "@/content/site";
-
-function serviceByNo(no: string) {
-  const service = services.find((s) => s.no === no);
-  if (!service) throw new Error(`service ${no} is not defined`);
-  return service;
-}
 
 /**
  * 生成AI講座の記録。
@@ -83,36 +76,35 @@ export const homeFlowSteps = [
 export const homeFlowWorkSlug = "ses-meetup-site";
 
 /**
- * できること（商品パッケージ）。名前は指示書の表記、「こんな方に」は services.ts の home.example、
- * できることは各サービスの examples / support / deliverables の語句から3点。
- * evidence は根拠チップ（指示書の文案）。実績欄のカードと同じ事実だけを指す。
+ * 4つの活動領域の入口。Products は開発中・構想で、提供中の製品はない（提供中と読める書き方にしない）。
  */
-export const homePackages = [
+export const homeAreas = [
   {
-    no: "03",
-    name: "AI活用・業務改善支援",
-    points: ["業務の棚卸し", "AI活用候補の整理", "小さく試せる運用への落とし込み"],
-    evidence: "申込サイト実運用・業務ツールの試作",
+    name: "Products",
+    status: "開発中・構想",
+    line: "業務で使うツールの製品化を構想しています。現在、提供・販売している製品はありません。",
+    linkLabel: "試作・デモを実績で見る",
+    href: "/works",
   },
   {
-    no: "05",
-    name: "生成AI講座・研修",
-    points: ["入門編：基本と安全に使うための注意点", "実践編：参加者自身の業務への当てはめ", "事前に課題を伺って内容を組み立て"],
-    evidence: `講座${homeSeminarRecord.count}回・アンケート${homeSeminarRecord.usefulScore}／5`,
+    name: "Solutions",
+    line: "営業・採用支援、AI導入・業務改善、Webサイト・LP制作のご相談に対応します。",
+    linkLabel: "サービスを見る",
+    href: "/services",
   },
   {
-    no: "06",
-    name: "HP制作・リニューアル",
-    points: ["ヒアリングをもとに制作・リニューアル", "申込フォーム・更新しやすい構成の相談", "公開後の軽微な修正・運用の相談"],
-    evidence: "制作見本3件（受注実績ではありません）",
+    name: "Education",
+    line: "SES営業研修・人材育成と、生成AI講座・企業向けAI研修を行います。",
+    linkLabel: "教育・研修を見る",
+    href: "/services#education-training",
   },
   {
-    no: "04",
-    name: "小規模業務ツール制作",
-    points: ["申込フォームと管理表の連携", "簡易ダッシュボード", "必要な機能に絞って試作し、使ってから判断"],
-    evidence: "申込・管理の実運用",
+    name: "Community",
+    line: `SES・IT営業交流会を企画・主催しています。全${meetupRecord.count}回・延べ${meetupRecord.participants}名（${meetupRecord.asOf}時点）。`,
+    linkLabel: "交流会の実績を見る",
+    href: "/works#work-ses-meetup-site",
   },
-].map((item) => ({ ...item, service: serviceByNo(item.no) }));
+];
 
 /**
  * 実績欄（証明の序列）：大カード2枚 → 現場実績の帯 → 小カード3枚（見本・試作）。

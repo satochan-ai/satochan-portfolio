@@ -1,3 +1,5 @@
+import { serviceAreaGroups } from "@/content/services";
+
 export const site = {
   name: "SATOCHAN Works",
   tagline: "営業・採用の業務改善 / AI活用",
@@ -10,14 +12,17 @@ export const site = {
   },
 } as const;
 
+/** 6サービスの名称（正本は services.ts の serviceAreaGroups）。事業者情報とお問い合わせで共通に使う。 */
+export const serviceTitles = serviceAreaGroups.flatMap((group) => group.services.map((service) => service.title));
+
 export const about = {
   paragraphs: [
-    "SES営業16年、採用業務約10年の経験があります。提案・商談や採用実務に加え、営業体制の立ち上げ、若手営業の教育、KPI・営業進捗管理、営業・採用業務の仕組み化に取り組んできました。",
+    "SES営業16年、採用業務約10年の経験があります。提案・商談や採用実務に加え、営業体制の立ち上げ、若手営業の教育、営業活動の可視化と改善、営業・採用業務の仕組み化に取り組んできました。",
     "最近は勤務先で、受託開発営業と自社パッケージ営業にも取り組み始めています。異業種企業との接点づくりや業務課題のヒアリング、開発相談の整理に加え、パッケージの案内や活用方法の検討を進めています。",
     "個人では、生成AIを活用した業務改善とWeb・業務ツール制作を続けています。Claude Code・CodexによるAI駆動開発や、生成AI活用講座・登壇にも取り組んでいます。",
   ],
   career: [
-    { period: "中心経験", title: "SES営業16年 / 採用業務約10年", body: "営業体制づくり・若手教育・KPIと進捗管理・業務の仕組み化" },
+    { period: "中心経験", title: "SES営業16年 / 採用業務約10年", body: "営業体制づくり・若手教育・営業活動の可視化と改善・業務の仕組み化" },
     { period: "最近", title: "受託開発営業 / 自社パッケージ営業", body: "新たに取り組む領域として、異業種企業へのヒアリング・関係構築" },
     { period: "個人活動", title: "AI活用 / ツール制作 / 教育", body: "生成AIによる業務改善、AI駆動開発、講座・登壇" },
   ],
@@ -72,7 +77,7 @@ export const businessProfile: BusinessProfileRow[] = [
   { label: "所在地", value: "埼玉県さいたま市" },
   {
     label: "事業内容",
-    value: "AI導入・業務改善支援、生成AI講座・研修、Webサイト・業務ツールの制作、SES営業・採用に関する相談対応",
+    value: serviceTitles.join("、"),
   },
   { label: "連絡方法", value: "お問い合わせフォーム", href: "/contact" },
   { label: "活動形態", value: "個人で活動しています" },
@@ -95,6 +100,15 @@ export const currentActivities: { label: string; body: string }[] = [
     label: "SES営業の体系化",
     body: "16年の実践をもとに、営業の判断基準や人材育成の考え方を体系化する取り組みを進めています。現場で使える形にすることを目指しています。",
   },
+];
+
+/** /profile の「5つの領域」。本ファイルと works.ts・Speaking にある事実の範囲でまとめる。 */
+export const profileAreas = [
+  { title: "営業マネジメント", body: "営業基盤のない状態からの立ち上げ、若手営業の教育、営業活動の可視化と改善。" },
+  { title: "採用マネジメント", body: "採用業務約10年。営業・採用業務の仕組み化に取り組んできました。" },
+  { title: "AI活用・開発", body: "生成AIによる業務改善と、Claude Code・CodexによるAI駆動開発。" },
+  { title: "教育・講師", body: "SES営業教育（社外向け勉強会）と生成AI講座。" },
+  { title: "事業推進", body: "受託開発営業・自社パッケージ営業（最近の取り組み）と、SES・IT営業交流会の企画・主催。" },
 ];
 
 /** ヘッダーに常時表示する相談ボタン。 */
@@ -219,7 +233,7 @@ export const businessImpactMetrics: BusinessImpactMetric[] = [
     description: "新規商談・情報収集を継続的に創出",
   },
   {
-    value: "若手教育 / KPI管理",
+    value: "若手教育 / 活動の可視化",
     label: "営業運用の仕組み化",
     description: "教育・進捗管理まで横断して担当",
   },
@@ -246,13 +260,7 @@ export const contactChannels: ContactChannel[] = [
   },
 ];
 
-export const contactTopics = [
-  "生成AIの業務活用・社内導入のご相談",
-  "営業・採用まわりの業務改善",
-  "Webサイト・業務ツールの開発",
-  "AI活用に関する講座・勉強会の登壇",
-  "SES営業・採用・営業組織づくり",
-];
+export const contactTopics = serviceTitles;
 
 export const contactSteps = [
   {

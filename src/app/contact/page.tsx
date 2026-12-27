@@ -6,7 +6,7 @@ import { socialMetadata } from "@/lib/social-metadata";
 
 const title = "お問い合わせ｜SATOCHAN Works";
 const description =
-  "採用、営業・業務改善、AI活用、Web・業務ツール制作についてのご相談を受け付けています。課題がまだ整理できていない段階でも構いません。";
+  "営業・採用支援、AI導入・業務改善、Webサイト・LP制作、研修・講座、採用・お仕事についてのご相談を受け付けています。課題がまだ整理できていない段階でも構いません。";
 const siteUrl = getSiteUrl();
 
 export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {

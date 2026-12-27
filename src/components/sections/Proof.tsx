@@ -98,10 +98,10 @@ export function BusinessImpact() {
         <h2 id="business-impact-title" className="mt-3 text-h3 font-bold">
           営業チームの立ち上げから、
           <br />
-          教育・KPI管理まで。
+          教育・活動の可視化まで。
         </h2>
         <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
-          新規開拓の立ち上げから、打ち合わせ創出、若手教育、KPI管理まで、営業が継続して動く状態をつくってきました。
+          新規開拓の立ち上げから、打ち合わせ創出、若手教育、営業活動の可視化と改善まで、営業が継続して動く状態をつくってきました。
         </p>
 
         <dl className="mt-8 grid grid-cols-1 gap-y-8 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-0">
@@ -119,7 +119,7 @@ export function BusinessImpact() {
         </dl>
 
         <p className="mt-8 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
-          営業組織の立ち上げ、人材育成、KPI管理に携わってきた経験をもとに、AIを活用した業務改善や仕組みづくりに取り組んでいます。個人の業務で実践・検証した仕組みを、営業・採用業務の標準化や組織全体の業務改善につなげていくことを目指しています。
+          営業組織の立ち上げ、人材育成、営業活動の可視化と改善に携わってきた経験をもとに、AIを活用した業務改善や仕組みづくりに取り組んでいます。個人の業務で実践・検証した仕組みを、営業・採用業務の標準化や組織全体の業務改善につなげていくことを目指しています。
         </p>
 
         <p className="mt-4 max-w-prose text-sm font-medium leading-relaxed text-fg sm:text-base">

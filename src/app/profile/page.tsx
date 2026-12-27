@@ -4,6 +4,7 @@ import { About } from "@/components/sections/About";
 import { ClaudeCodeSkills } from "@/components/sections/AiWorkflow";
 import { BusinessProfile } from "@/components/sections/BusinessProfile";
 import { CurrentActivities } from "@/components/sections/CurrentActivities";
+import { ProfileAreas } from "@/components/sections/ProfileAreas";
 import { BusinessImpact } from "@/components/sections/Proof";
 import { Speaking } from "@/components/sections/Speaking";
 import { Technology } from "@/components/sections/Technology";
@@ -31,6 +32,7 @@ export default function ProfilePage() {
     <>
       {/* 冒頭に事業者情報（h1）、その後に既存の経歴・実績を続ける。 */}
       <BusinessProfile />
+      <ProfileAreas />
       <About />
       <BusinessImpact />
       <Speaking />
