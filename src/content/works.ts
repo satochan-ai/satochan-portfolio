@@ -35,6 +35,8 @@ export type Work = {
   statusLabel: string;
   /** 画面に表示する日本語の状態（運用中・デモ・試作 など）。 */
   statusLabelJa: string;
+  /** /works でだけ、より詳しい状態を出す場合に設定する。TOP・Insights には statusLabelJa が出る。 */
+  worksStatusLabelJa?: string;
   statusKind: WorkStatusKind;
   /** カードに出す2〜3行の説明 */
   summary: string;
@@ -52,6 +54,8 @@ export type Work = {
   /** public/images/works/ 配下のパス。未用意の間は null。 */
   image: string | null;
   imageAlt: string | null;
+  /** 画像と説明の版が違う場合など、/works の画像の下に出す補足。 */
+  imageNote?: string;
   /** 詳細な Case Study がある場合、そのアンカー */
   caseStudyHref?: string;
   /** 詳細リンクの表示名。未指定時は既定の文言を使う。 */
@@ -153,13 +157,20 @@ export const works: Work[] = [
     category: "営業業務／CRM",
     statusLabel: "Prototype / In Development",
     statusLabelJa: "試作",
+    worksStatusLabelJa: "MVP開発完了・一般提供前",
     statusKind: "development",
     summary:
-      "SES営業における企業・担当者との接点、打ち合わせ、関係値、次回アクションを整理・可視化するCRMのプロトタイプ。サンプルデータで画面と管理項目を検討するための試作で、導入実績・営業判断への効果は未検証です。",
-    highlights: [],
-    stack: ["JavaScript", "HTML", "CSS", "CSV"],
+      "今日、誰に、なぜ連絡するのかを理由つきで示す、SES営業向けのCRMです。試作版（V1）で管理項目を確かめ、V2では営業の判断を支える形に作り直しました。検証は架空データで行い、提供・販売はしていません。導入実績と営業への効果は未検証です。",
+    highlights: [
+      "今日の営業対象を、優先度順に理由つきで表示",
+      "活動の記録と、次の行動の登録を1つの画面で",
+      "ログインと4つの役割、組織ごとのデータ分離",
+    ],
+    // V2のpackage.jsonで確認。
+    stack: ["Next.js", "React", "TypeScript", "Supabase"],
     image: "/images/works/matchpilot-crm-202610.png",
     imageAlt: "架空のサンプルデータを表示したMatchPilot CRMの会社別サマリー画面。会社ごとの区分・関係値・接点回数・担当者・接点日が並び、左のメニューに次回アクションや打ち合わせ一覧がある。",
+    imageNote: "画像は試作版（V1）の画面です。データは架空のものです。",
     caseStudyHref: "#case-matchpilot",
     caseStudyLabel: "取り組みの詳細を見る",
     relatedConsultation: "営業接点や次回アクションの管理方法を整理する際の参考事例です。",
