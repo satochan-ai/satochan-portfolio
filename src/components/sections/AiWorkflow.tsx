@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Section } from "@/components/ui/Section";
 import { aiWorkflowPractice, qualityCheckCase } from "@/content/site";
+import { skills } from "@/content/skills";
 
 import { AiRoleDiagram } from "./AiRoleDiagram";
 
@@ -62,44 +63,6 @@ const steps: Step[] = [
     body: "記録した不便をもとに、手順やツールを直す。",
     role: "Human decision",
   },
-];
-
-type SkillStat = {
-  value: string;
-  label: string;
-};
-
-/**
- * 件数は業務スキル台帳（2026/11/17現在）の登録数。合計は内訳の和から求める。
- * 登録数であり、独自制作数・日常利用数ではない。個々のSkill名は一覧化しない。
- */
-const skillBreakdown: SkillStat[] = [
-  { value: "49", label: "業務・制作支援系" },
-  { value: "12", label: "三国志武将型（助言）" },
-  { value: "1", label: "外部導入" },
-];
-
-const skillTotal = skillBreakdown.reduce((sum, item) => sum + Number(item.value), 0);
-
-const skillStats: SkillStat[] = [
-  { value: String(skillTotal), label: "Claude Code スキル" },
-  { value: "12", label: "分類" },
-];
-
-/** 代表例として一部のみ表示。カテゴリ全12件は列挙しない。名称は台帳と一致させる。 */
-const skillCategories = [
-  "提案書・資料作成",
-  "BP(協力会社)営業",
-  "案件・人材マッチング",
-  "面談・採用スクリーニング",
-  "日報・報告・KPI分析",
-];
-
-/** 実在するSkillのみ。営業・採用・分析の幅が分かる範囲に絞り、一覧化はしない。 */
-const skillExamples = [
-  "BP営業",
-  "採用スクリーニング",
-  "KPI分析",
 ];
 
 export function AiWorkflow({ compact = false }: { compact?: boolean }) {
@@ -221,90 +184,68 @@ export function AiWorkflow({ compact = false }: { compact?: boolean }) {
   );
 }
 
-/** Claude Code Skills（/profile に表示）。 */
+/** Claude Code スキル（/profile に表示）。文言と件数は content/skills.ts。業務の内容を先に、件数は最後に小さく置く。 */
 export function ClaudeCodeSkills() {
   return (
     <Section id="claude-code-skills" tone="dark">
-      <div>
+      <div className="max-w-prose">
         <p className="font-mono text-eyebrow font-medium uppercase text-gold">
-          Claude Code スキル
+          {skills.eyebrow}
         </p>
+        <h3 className="mt-6 text-h3 font-bold text-inverse-fg [word-break:auto-phrase]">
+          {skills.title}
+        </h3>
+        <p className="mt-4 text-sm leading-relaxed text-inverse-fg/70 sm:text-base">
+          {skills.lead}
+        </p>
+      </div>
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-16">
-          <div className="max-w-prose">
-            <h3 className="text-h3 font-bold text-inverse-fg">
-              実務の判断基準と手順を、再利用できる形へ。
-            </h3>
-            <p className="mt-4 text-sm leading-relaxed text-inverse-fg/70 sm:text-base">
-              Skillsは、AIに作業手順や判断基準を持たせる仕組みです。SES営業・採用の判断や文書作成をClaude CodeのSkillsとして整理し、業務・制作支援に加え、意思決定を補助する助言型も管理しています。
-            </p>
-
-            <div className="mt-5">
-              <p className="font-mono text-xs uppercase tracking-wide text-inverse-fg/50">
-                スキルの例
-              </p>
-              <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-inverse-fg/80">
-                {skillExamples.map((example) => (
-                  <li key={example} className="flex gap-2">
-                    <span
-                      aria-hidden
-                      className="mt-2 size-1 shrink-0 rounded-full bg-inverse-fg/30"
-                    />
-                    {example}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {skillCategories.map((category, index) => (
-                <li key={category}>
-                  <span
-                    className="skill-tag rounded-full border border-inverse-fg/20 px-2.5 py-1 text-xs font-medium text-inverse-fg/70"
-                    style={{ "--skill-index": index } as React.CSSProperties}
-                  >
-                    {category}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs leading-relaxed text-inverse-fg/50">
-              2026年11月17日時点の登録数です。外部導入1件と制作元未確認1件を含みます。すべての独自制作・日常利用を示す数値ではありません。
-            </p>
+      <h4 className="mt-10 text-sm font-bold text-inverse-fg/90">
+        {skills.categoriesTitle}
+      </h4>
+      <dl className="mt-4 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        {skills.categories.map((category, index) => (
+          <div
+            key={category.label}
+            className="skill-tag border-t border-inverse-fg/15 py-5"
+            style={{ "--skill-index": index } as React.CSSProperties}
+          >
+            <dt className="text-sm font-bold text-inverse-fg [word-break:auto-phrase] sm:text-base">
+              {category.label}
+            </dt>
+            <dd className="mt-2 text-sm leading-relaxed text-inverse-fg/70 [word-break:auto-phrase]">
+              {category.body}
+            </dd>
           </div>
+        ))}
+      </dl>
 
-          <div className="flex flex-col gap-6 lg:gap-8">
-            <dl className="flex gap-10 sm:gap-12 lg:flex-col lg:gap-6">
-              {skillStats.map((stat, index) => (
-                <div
-                  key={stat.label}
-                  className="skill-stat"
-                  style={{ "--stat-index": index } as React.CSSProperties}
-                >
-                  <dt className="text-sm font-medium text-inverse-fg/70">
-                    {stat.label}
-                  </dt>
-                  <dd className="mt-1 text-xl font-bold text-accent-on-dark">
-                    {stat.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <dl className="border-t border-inverse-fg/15 pt-5">
-              {skillBreakdown.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex items-baseline justify-between gap-6 py-1 text-sm"
-                >
-                  <dt className="text-inverse-fg/60">{item.label}</dt>
-                  <dd className="font-mono font-medium text-inverse-fg/85">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+      <h4 className="mt-8 text-sm font-bold text-inverse-fg/90">
+        {skills.examplesTitle}
+      </h4>
+      <dl className="mt-4 grid gap-x-10 sm:grid-cols-2">
+        {skills.examples.map((example) => (
+          <div key={example.title} className="border-t border-inverse-fg/15 py-5">
+            <dt className="text-sm font-bold text-inverse-fg sm:text-base">
+              {example.title}
+            </dt>
+            <dd className="mt-2 max-w-prose text-sm leading-relaxed text-inverse-fg/70">
+              {example.body}
+            </dd>
           </div>
-        </div>
+        ))}
+      </dl>
+
+      <div className="border-t border-inverse-fg/15 pt-5">
+        <p className="text-sm font-medium text-inverse-fg/85">
+          {skills.countLabel}
+          <span className="ml-2 font-bold text-accent-on-dark">
+            {skills.total}件・{skills.categoryCount}分類
+          </span>
+        </p>
+        <p className="mt-2 max-w-prose text-xs leading-relaxed text-inverse-fg/60">
+          {skills.note}
+        </p>
       </div>
     </Section>
   );
