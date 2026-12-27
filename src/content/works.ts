@@ -1,3 +1,4 @@
+import { crmProduct, crmStageLabel } from "@/content/products";
 import { meetupRecord } from "@/content/site";
 
 export type WorkStatusKind = "live" | "development" | "speaking" | "personal";
@@ -151,10 +152,10 @@ export const works: Work[] = [
     slug: "matchpilot",
     filters: ["prototype", "sales-hr"],
     caseNo: "03",
-    title: "MatchPilot CRM",
+    title: crmProduct.name,
     category: "営業業務／CRM",
     statusLabel: "Prototype / In Development",
-    statusLabelJa: "MVP開発完了・一般提供前",
+    statusLabelJa: crmStageLabel,
     statusKind: "development",
     summary:
       "今日、誰に、なぜ連絡するのかを理由つきで示す、SES営業向けのCRMです。試作版（V1）で管理項目を確かめ、V2では営業の判断を支える形に作り直しました。検証は架空データで行い、提供・販売はしていません。導入実績と営業への効果は未検証です。",
@@ -166,7 +167,7 @@ export const works: Work[] = [
     // V2のpackage.jsonで確認。
     stack: ["Next.js", "React", "TypeScript", "Supabase"],
     image: "/images/works/matchpilot-crm-202610.png",
-    imageAlt: "架空のサンプルデータを表示したMatchPilot CRMの会社別サマリー画面。会社ごとの区分・関係値・接点回数・担当者・接点日が並び、左のメニューに次回アクションや打ち合わせ一覧がある。",
+    imageAlt: `架空のサンプルデータを表示した${crmProduct.name}の会社別サマリー画面。会社ごとの区分・関係値・接点回数・担当者・接点日が並び、左のメニューに次回アクションや打ち合わせ一覧がある。`,
     imageNote: "画像は試作版（V1）の画面です。データは架空のものです。",
     caseStudyHref: "#case-matchpilot",
     caseStudyLabel: "取り組みの詳細を見る",

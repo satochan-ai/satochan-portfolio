@@ -1,3 +1,5 @@
+import { crmProduct, crmStageLabel } from "@/content/products";
+
 export type CaseStudyMetric = {
   value: string;
   label: string;
@@ -109,10 +111,10 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "case-matchpilot",
-    title: "MatchPilot CRM",
+    title: crmProduct.name,
     category: "営業業務／CRM",
     statusLabel: "MVP Complete / Pre-release",
-    statusLabelJa: "MVP開発完了・一般提供前",
+    statusLabelJa: crmStageLabel,
     lead: "顧客を管理するCRMから、営業の判断を支えるCRMへ。試作版（V1）で見えた不足をもとに、V2として作り直した事例です。",
     problem: [
       "次に誰へ連絡するかが担当者の記憶に頼っていて、フォロー対象や次の一手が見えにくい。",
