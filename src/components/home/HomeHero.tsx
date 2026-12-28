@@ -43,7 +43,7 @@ export function HomeHero() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="lp-on-dark relative isolate z-10 flex min-h-[calc(100svh-3.5rem)] flex-col overflow-x-clip bg-dark text-inverse-fg"
+      className="lp-on-dark relative isolate z-10 flex min-h-[calc(100svh-6.3125rem)] flex-col overflow-x-clip lg:min-h-[calc(100svh-3.5rem)] bg-dark text-inverse-fg"
     >
       {/* 背景：金色の線と輪がゆっくり漂う（装飾） */}
       <LpDrift />
