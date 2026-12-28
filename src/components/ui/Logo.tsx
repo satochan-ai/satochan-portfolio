@@ -1,8 +1,9 @@
 import type { SVGProps } from "react";
 
-/** 土台の上に札が並び、右の1枚だけが上へ抜ける形（1マス＝16px 表示の1px）。文字には見せない */
-const SYMBOL = "M0 3h4v6h-4zM5 3h4v6h-4zM0 10h14v3h-14z";
-const SYMBOL_RAISED = "M10 0h4v6h-4z";
+/** 上る札：同じ大きさの札が右上へ進む形。文字には見せない */
+const SYMBOL = "M0 9h6v4h-6zM4 4.5h6v4h-6z";
+/** いちばん上の金色の札。「SATOCHAN Works」の名札の位置づけ */
+const SYMBOL_NAMEPLATE = "M8 0h6v4h-6z";
 
 /** 文字「SATOCHAN Works」。[横位置, 線] の組。既存の書体は使わず、線で作図している */
 const WORDMARK: [number, string][] = [
@@ -22,9 +23,9 @@ const WORDMARK: [number, string][] = [
 ];
 
 /**
- * ロゴ（シンボル＋文字）。TOP の「札が整って並ぶ」図と同じ考え方で作った形。
+ * ロゴ（シンボル＋文字のセットで使う）。TOP の「札が整って並ぶ」図と同じ考え方で作った形。
  * 頭文字で略さない（「SW」は他者の登録商標があるため、シンボルも文字に見えない形にしている）。
- * 色は currentColor と、上へ抜ける1枚の Pioneer Gold だけ。
+ * 色は currentColor と、いちばん上の札（名札）の Pioneer Gold だけ。
  * 名称は呼び出し側のリンクなどで読み上げるため、図そのものは装飾として扱う。
  */
 export function Logo(props: SVGProps<SVGSVGElement>) {
@@ -32,7 +33,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
     <svg viewBox="0 0 339.9 40" fill="none" aria-hidden focusable="false" {...props}>
       <g transform="scale(3.0769)">
         <path d={SYMBOL} fill="currentColor" />
-        <path d={SYMBOL_RAISED} fill="var(--color-gold)" />
+        <path d={SYMBOL_NAMEPLATE} fill="var(--color-gold)" />
       </g>
       {/* 内側の svg は、斜めの線の端を文字の高さで切りそろえるため */}
       <svg x="57.00" y="6.5" width="282.96" height="27" viewBox="-4 0 1048 100" stroke="currentColor" strokeWidth="16" strokeMiterlimit="12">

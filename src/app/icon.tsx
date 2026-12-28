@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// ロゴのシンボル。Verdy Green の地に白1色。16px で線がにじまないよう、16マスの整数で作図している。
+// ロゴのシンボル。Verdy Green の地に白1色。16px で線がにじまないよう、16マスの整数で作図し、札の間を1マス空けている。
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 export const dynamic = "force-static";
@@ -12,7 +12,7 @@ export default function Icon() {
         <rect width="16" height="16" fill="#046a38" />
         <path
           transform="translate(1 1)"
-          d="M0 3h4v6h-4zM5 3h4v6h-4zM0 10h14v3h-14zM10 0h4v6h-4z"
+          d="M0 10h6v4h-6zM4 5h6v4h-6zM8 0h6v4h-6z"
           fill="#ffffff"
         />
       </svg>
