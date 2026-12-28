@@ -55,6 +55,21 @@ export function LpHeader() {
           </Link>
         </nav>
       </div>
+      {/* 1024px 未満：共通ヘッダーと同じ2段目のメニュー。高さ（44px＋罫線1px）は HomeHero・HomeFlow の位置計算でも使う */}
+      <nav aria-label="サイト（モバイル）" className="overflow-x-auto border-t border-line/70 lg:hidden">
+        <ul className="flex w-full items-center px-2 sm:w-max sm:min-w-full sm:gap-1 sm:px-8">
+          {navItems.map((item) => (
+            <li key={item.href} className="flex-auto sm:flex-none">
+              <Link
+                href={item.href}
+                className="block whitespace-nowrap rounded-md px-1 py-3 text-center text-[clamp(0.75rem,3.7vw,0.875rem)] leading-5 text-muted decoration-gold decoration-2 underline-offset-[6px] transition-colors hover:text-fg hover:underline focus-visible:-outline-offset-2 sm:px-3 sm:text-sm"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       {/* ページ全体を通る金色の線の始まり。スクロール量に合わせて伸びる */}
       <span aria-hidden className="lp-progress absolute inset-x-0 -bottom-px h-0.5 bg-gold" />
     </header>

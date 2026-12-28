@@ -64,7 +64,7 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
 
         <div className="mt-8 grid gap-6 sm:mt-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           {/* 固定パネル（装飾） */}
-          <div className="sticky top-14 z-10 -mx-5 bg-dark px-5 pb-4 pt-3 sm:-mx-8 sm:px-8 lg:top-24 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0">
+          <div className="sticky top-[6.3125rem] z-10 -mx-5 bg-dark px-5 pb-4 pt-3 sm:-mx-8 sm:px-8 lg:top-24 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0">
             <div
               aria-hidden
               className="relative h-[32svh] min-h-[220px] overflow-hidden rounded-card border border-inverse-fg/15 bg-inverse-fg/[0.04] lg:h-[min(28rem,calc(100svh-12rem))]"

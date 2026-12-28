@@ -69,7 +69,8 @@ export default function WorksPage() {
                 <a href="#case-study" className="font-bold text-accent-on-dark underline-offset-4 hover:underline">
                   詳しい取り組み事例
                 </a>
-                <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1.5 text-inverse-fg/80">
+                {/* 768px 以上は1行に固定する（書体の読み込み前だけ2行になり、下の内容がずれるのを防ぐ）。事例を増やすときは幅を見直す */}
+                <ul className="mt-1.5 flex flex-wrap md:flex-nowrap md:whitespace-nowrap gap-x-5 gap-y-1.5 text-inverse-fg/80">
                   {caseStudies.map((study) => (
                     <li key={study.id}>
                       <a href={`#${study.id}`} className="underline-offset-4 hover:text-inverse-fg hover:underline [word-break:auto-phrase]">
