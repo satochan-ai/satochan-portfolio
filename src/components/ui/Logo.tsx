@@ -1,13 +1,8 @@
 import type { SVGProps } from "react";
 
-/** SW の札。S は1枚、W は4枚。最後の1枚（accent）だけが上へ抜ける */
-const MONOGRAM = [
-  "M0 8L27 8L27 17.4L9.4 17.4L9.4 23.3L27 23.3L27 48L0 48L0 38.6L17.6 38.6L17.6 32.7L0 32.7Z",
-  "M31 8L41 8L50 48L40 48Z",
-  "M61.4 8L71.4 8L62.4 48L52.4 48Z",
-  "M73.8 8L83.8 8L92.8 48L82.8 48Z",
-];
-const MONOGRAM_ACCENT = "M106 0L116 0L105.2 48L95.2 48Z";
+/** 土台の上に札が並び、右の1枚だけが上へ抜ける形（1マス＝16px 表示の1px）。文字には見せない */
+const SYMBOL = "M0 3h4v6h-4zM5 3h4v6h-4zM0 10h14v3h-14z";
+const SYMBOL_RAISED = "M10 0h4v6h-4z";
 
 /** 文字「SATOCHAN Works」。[横位置, 線] の組。既存の書体は使わず、線で作図している */
 const WORDMARK: [number, string][] = [
@@ -27,21 +22,20 @@ const WORDMARK: [number, string][] = [
 ];
 
 /**
- * 正式ロゴ（シンボル＋文字）。「SW Works」とは略さない。
- * 色は currentColor と、最後の1枚の Pioneer Gold だけ。図形の正本は Phase 1 のロゴ A+B。
+ * ロゴ（シンボル＋文字）。TOP の「札が整って並ぶ」図と同じ考え方で作った形。
+ * 頭文字で略さない（「SW」は他者の登録商標があるため、シンボルも文字に見えない形にしている）。
+ * 色は currentColor と、上へ抜ける1枚の Pioneer Gold だけ。
  * 名称は呼び出し側のリンクなどで読み上げるため、図そのものは装飾として扱う。
  */
 export function Logo(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 391.6 40" fill="none" aria-hidden focusable="false" {...props}>
-      <g transform="scale(0.8)" fill="currentColor">
-        {MONOGRAM.map((d) => (
-          <path key={d} d={d} />
-        ))}
-        <path d={MONOGRAM_ACCENT} fill="var(--color-gold)" />
+    <svg viewBox="0 0 339.9 40" fill="none" aria-hidden focusable="false" {...props}>
+      <g transform="scale(3.0769)">
+        <path d={SYMBOL} fill="currentColor" />
+        <path d={SYMBOL_RAISED} fill="var(--color-gold)" />
       </g>
       {/* 内側の svg は、斜めの線の端を文字の高さで切りそろえるため */}
-      <svg x="108.72" y="10" width="282.96" height="27" viewBox="-4 0 1048 100" stroke="currentColor" strokeWidth="16" strokeMiterlimit="12">
+      <svg x="57.00" y="6.5" width="282.96" height="27" viewBox="-4 0 1048 100" stroke="currentColor" strokeWidth="16" strokeMiterlimit="12">
         {WORDMARK.map(([x, d]) => (
           <path key={x} d={d} transform={`translate(${x} 0)`} />
         ))}
