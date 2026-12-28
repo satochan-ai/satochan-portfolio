@@ -2,22 +2,31 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 
 import { homeAreas, homeFinal } from "@/content/home";
+import { hasVisibleInsights, insightsNavItem } from "@/content/insights";
 import { serviceAreaGroups } from "@/content/services";
+import { navItems, type NavItem } from "@/content/site";
 
 /**
- * 4-3 できること。/services と同じ3領域を番号付きパネルで見せる。TOP は概要とリンクだけにし、詳細は /services へ案内する。
- * 背景は 白 → 明るい緑 → Verdy Green と切り替え、PC では前のパネルの上に次のパネルが重なって場面が変わる（CSS の sticky）。
+ * 4-3 できること。/services と同じ3領域を番号付きの面で見せる。TOP は概要とリンクだけにし、詳細は /services へ案内する。
+ * 面は 明るい緑 → Verdy Green → 濃緑 と切り替え、PC では前の面の上に次の面が重なって場面が変わる（CSS の sticky）。
  * 文言の正本は services.ts の serviceAreaGroups。
  */
 const panelTone = [
-  { bg: "bg-bg text-fg", sub: "text-muted", rule: "border-line", num: "text-accent", cta: "bg-accent text-inverse-fg", link: "text-accent", dark: false },
-  { bg: "bg-accent-on-dark text-dark", sub: "text-dark/80", rule: "border-dark/20", num: "text-dark", cta: "bg-dark text-inverse-fg", link: "text-dark", dark: false },
-  { bg: "bg-accent text-inverse-fg", sub: "text-inverse-fg", rule: "border-inverse-fg/30", num: "text-accent-on-dark", cta: "bg-gold text-dark", link: "text-inverse-fg", dark: true },
+  { bg: "bg-accent-on-dark text-dark", rule: "border-dark", num: "text-dark", cta: "bg-dark text-inverse-fg", dark: false },
+  { bg: "bg-accent text-inverse-fg", rule: "border-inverse-fg", num: "text-accent-on-dark", cta: "bg-gold text-dark", dark: true },
+  { bg: "bg-dark text-inverse-fg", rule: "border-inverse-fg", num: "text-gold", cta: "bg-gold text-dark", dark: true },
 ];
 
+/** 4領域を支える土台。表示名とリンク先はナビゲーションと同じ */
+function getFoundation(): NavItem[] {
+  const find = (href: string) => navItems.filter((item) => item.href === href);
+  return [...find("/works"), ...(hasVisibleInsights() ? [{ ...insightsNavItem }] : []), ...find("/profile")];
+}
+
 export function HomeServices() {
+  const foundation = getFoundation();
   return (
-    <section id="services" aria-labelledby="services-title" className="scroll-mt-14 border-t border-line/70 bg-bg">
+    <section id="services" aria-labelledby="services-title" className="scroll-mt-14 bg-bg">
       <header data-lp-reveal className="lp-mask-host mx-auto w-full max-w-[75rem] px-5 pb-2 pt-16 sm:px-8 sm:pt-24 lg:pt-28">
         <p className="text-eyebrow font-medium uppercase text-accent">できること</p>
         <h2 id="services-title" className="mt-4 text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.2] [word-break:auto-phrase]">
@@ -26,16 +35,16 @@ export function HomeServices() {
         </h2>
       </header>
 
-      <div>
+      <div className="mx-auto mt-8 grid w-full max-w-[75rem] gap-3 px-5 sm:mt-12 sm:px-8">
         {serviceAreaGroups.map((group, index) => {
           const tone = panelTone[index];
           return (
             <article
               key={group.id}
               aria-labelledby={`area-${group.id}`}
-              className={`${tone.bg} ${tone.dark ? "lp-on-dark" : ""} flex items-center py-10 sm:py-16 lg:sticky lg:top-14 lg:min-h-[48svh]`}
+              className={`${tone.bg} ${tone.dark ? "lp-on-dark" : ""} flex items-center px-5 py-9 sm:px-10 sm:py-12 lg:sticky lg:top-18`}
             >
-              <div data-lp-reveal className="mx-auto grid w-full max-w-[75rem] gap-6 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+              <div data-lp-reveal className="grid w-full gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
                 <div>
                   <p aria-hidden className={`font-mono text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-none tracking-tighter ${tone.num}`}>
                     {String(index + 1).padStart(2, "0")}
@@ -60,7 +69,7 @@ export function HomeServices() {
                     <a href="/contact" className={`lp-cta inline-flex items-center justify-center rounded-full px-7 py-4 text-sm font-bold ${tone.cta}`}>
                       {homeFinal.cta}
                     </a>
-                    <Link href={`/services#${group.id}`} className={`inline-flex items-center gap-1.5 text-sm font-bold underline-offset-4 hover:underline ${tone.link}`}>
+                    <Link href={`/services#${group.id}`} className={`inline-flex items-center gap-1.5 text-sm font-bold underline-offset-4 hover:underline`}>
                       詳しく見る <span aria-hidden>&rarr;</span>
                     </Link>
                   </div>
@@ -71,20 +80,35 @@ export function HomeServices() {
         })}
       </div>
 
-      <div className="mx-auto w-full max-w-[75rem] px-5 py-12 sm:px-8 sm:py-16">
-        <h3 className="text-h3 font-bold">4つの活動領域</h3>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {homeAreas.map((area) => (
-            <li key={area.name} data-lp-reveal className="flex flex-col rounded-card border border-line border-t-4 border-t-accent bg-surface p-5">
-              <p className="flex flex-wrap items-center gap-2 text-lg font-bold text-fg">
-                {area.name}
-                {area.status && (
-                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-accent">{area.status}</span>
-                )}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted [word-break:auto-phrase]">{area.line}</p>
-              <Link href={area.href} className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-accent underline-offset-4 hover:underline">
-                {area.linkLabel} <span aria-hidden>&rarr;</span>
+      {/* 4つの活動領域と、それを支える土台（実績・Insights・プロフィール）。開発中・構想の領域は点線で描き、提供中と区別する */}
+      <div className="mx-auto w-full max-w-[75rem] px-5 py-16 sm:px-8 sm:py-24">
+        <h3 className="text-[clamp(1.75rem,3.4vw,2.75rem)] font-black leading-[1.2]">4つの活動領域</h3>
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {homeAreas.map((area) => {
+            const planned = Boolean(area.status);
+            return (
+              <li
+                key={area.name}
+                data-lp-reveal
+                className={`flex flex-col p-5 sm:p-6 lg:min-h-72 ${
+                  planned ? "border-3 border-dashed border-accent bg-bg text-dark" : "lp-on-dark bg-accent text-inverse-fg"
+                }`}
+              >
+                <p className="text-2xl font-bold">{area.name}</p>
+                {area.status && <p className="mt-1 text-xs font-bold text-accent">{area.status}</p>}
+                <p className="mt-3 text-sm leading-relaxed [word-break:auto-phrase]">{area.line}</p>
+                <Link href={area.href} className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold underline-offset-4 hover:underline">
+                  {area.linkLabel} <span aria-hidden>&rarr;</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <ul data-lp-reveal className="lp-on-dark mt-3 grid grid-cols-3 bg-dark text-center text-sm font-bold text-inverse-fg sm:text-xl">
+          {foundation.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="block px-1 py-5 underline-offset-4 hover:underline sm:py-6">
+                {item.label}
               </Link>
             </li>
           ))}

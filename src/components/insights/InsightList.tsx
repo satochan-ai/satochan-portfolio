@@ -49,7 +49,7 @@ export function InsightList({
                 className={`btn-press rounded-full border px-4 py-2 text-sm transition-colors ${
                   active
                     ? "border-accent bg-accent text-bg"
-                    : "border-line bg-bg text-muted hover:border-fg/40 hover:text-fg"
+                    : "border-line bg-bg text-muted hover:border-accent hover:text-fg"
                 }`}
               >
                 {option.label}

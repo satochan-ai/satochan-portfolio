@@ -101,7 +101,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
     : null;
 
   return (
-    <article aria-labelledby="insight-title" className="border-t border-line/70 bg-bg pb-20 pt-10 sm:pb-28 sm:pt-14">
+    <article aria-labelledby="insight-title" className="border-t border-line bg-bg pb-20 pt-10 sm:pb-28 sm:pt-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(articleJsonLd) }} />
       {breadcrumbJsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbJsonLd) }} />
@@ -123,7 +123,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
                 </Link>
               </li>
               <li aria-hidden>/</li>
-              <li aria-current="page" className="min-w-0 truncate text-fg/80">
+              <li aria-current="page" className="min-w-0 truncate text-fg">
                 {insight.title}
               </li>
             </ol>
@@ -254,7 +254,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
           <div className="mt-14">
             <Link
               href="/insights"
-              className="inline-flex items-center gap-2 rounded-full border border-fg/20 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/50"
+              className="inline-flex items-center gap-2 rounded-full border border-accent-on-dark px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-accent"
             >
               <span aria-hidden>&larr;</span> Insights の一覧へ戻る
             </Link>

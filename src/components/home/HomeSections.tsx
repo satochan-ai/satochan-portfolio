@@ -7,6 +7,7 @@ import { hasVisibleInsights, insightsNavItem } from "@/content/insights";
 import { businessProfile, contactSteps, navItems, proofPoints } from "@/content/site";
 
 import { CountUp } from "./CountUp";
+import { HomeSlips } from "./HomeSlips";
 import { LpDrift } from "./LpDrift";
 
 /**
@@ -34,39 +35,36 @@ function MaskTitle({ id, lines, className }: { id: string; lines: string[]; clas
   );
 }
 
-/** 付箋の静止時の角度（小さく傾けるだけ。動きを止めても付箋に見える） */
-const noteTilts = [-1.6, 1.2, -0.8, 1.6, -1.2, 0.8];
-
 /**
- * 4-2 困りごと（白）：付箋のような短文カード6枚と、Verdy Green に反転した締めの1枚。
- * スマート調整の大きさに合わせ、カードは低く・文字は一段小さく置く。傾きは内側の <p> に付け、順次表示の動きと分ける。
+ * 4-2 困りごと（白）：札6枚の一覧と、Verdy Green に反転した締めの1枚。
+ * 初画面ではヒーローの置き場に散らばって見え、スクロールでこの一覧にそろう（HomeSlips）。
+ * 札がヒーローへはみ出して見えるよう、このセクションはヒーローより前面に置き、縦方向は切り取らない。
  */
 export function HomeProblems() {
   return (
-    <section id="problems" aria-labelledby="problems-title" className="border-t border-line/70 bg-bg py-16 sm:py-24 lg:py-28">
+    <section id="problems" aria-labelledby="problems-title" className="relative z-10 overflow-x-clip bg-bg py-16 sm:py-24 lg:py-28">
       <div className="mx-auto w-full max-w-[75rem] px-5 sm:px-8">
-        <header data-lp-reveal className="lp-mask-host">
+        {/* 移動中の札より前に出し、見出しを隠さない */}
+        <header data-lp-reveal className="lp-mask-host relative z-10">
           <p className="text-eyebrow font-medium uppercase text-accent">お悩み</p>
-          <MaskTitle id="problems-title" lines={["こんなところで、", "仕事が止まっていませんか？"]} className={sectionTitle} />
+          {/* スマホは「仕事が止まっていませんか？」が1行に収まる大きさにする */}
+          <MaskTitle id="problems-title" lines={["こんなところで、", "仕事が止まっていませんか？"]} className={`${sectionTitle} max-sm:text-[6.6vw]`} />
         </header>
-        <ul className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
-          {homeProblems.map((text, index) => (
-            <li key={text} data-lp-reveal style={delay(index)}>
-              <p
-                className="flex min-h-24 items-end rounded-card border border-line bg-surface p-5 text-base font-bold leading-snug text-fg shadow-[0_8px_20px_-14px_color-mix(in_srgb,var(--color-dark)_40%,transparent)] sm:min-h-28 sm:text-lg [word-break:auto-phrase]"
-                style={{ transform: `rotate(${noteTilts[index]}deg)` }}
-              >
-                {text}
-              </p>
+        <HomeSlips className="slips mt-8 grid grid-cols-2 gap-3 sm:mt-12 lg:grid-cols-3">
+          {homeProblems.map((text) => (
+            <li
+              key={text}
+              data-slip
+              className="flex min-h-26 origin-top-left items-center bg-accent-on-dark p-4 text-[0.9375rem] font-bold leading-snug text-dark outline-3 outline-dark sm:min-h-31 sm:p-6 sm:text-lg [word-break:auto-phrase]"
+            >
+              {text}
             </li>
           ))}
-          <li data-lp-reveal className="sm:col-span-2" style={delay(homeProblems.length)}>
-            <p className="flex min-h-24 items-end rounded-card bg-accent p-5 text-xl font-bold leading-snug text-inverse-fg sm:min-h-28 sm:text-2xl [word-break:auto-phrase]">
-              {homeProblemsClosing}
-              <span aria-hidden className="ml-3 text-accent-on-dark">&rarr;</span>
-            </p>
-          </li>
-        </ul>
+        </HomeSlips>
+        <p data-lp-reveal className="mt-3 flex min-h-20 items-center bg-accent p-5 text-xl font-bold leading-snug text-inverse-fg sm:p-6 sm:text-2xl [word-break:auto-phrase]">
+          {homeProblemsClosing}
+          <span aria-hidden className="ml-3 text-accent-on-dark">&rarr;</span>
+        </p>
       </div>
     </section>
   );
@@ -76,14 +74,14 @@ export function HomeProblems() {
 export function HomeStrengths() {
   const footnotes = proofPoints.filter((point) => point.footnote);
   return (
-    <section id="strengths" aria-labelledby="strengths-title" className="border-t border-line/70 bg-surface py-16 sm:py-24 lg:py-28">
+    <section id="strengths" aria-labelledby="strengths-title" className="border-t border-line bg-surface py-16 sm:py-24 lg:py-28">
       <div className="mx-auto w-full max-w-[75rem] px-5 sm:px-8">
         <header data-lp-reveal className="lp-mask-host">
           <p className="text-eyebrow font-medium uppercase text-accent">強み</p>
           <MaskTitle id="strengths-title" lines={["現場の数字が、", "土台です。"]} className={sectionTitle} />
         </header>
 
-        <dl className="mt-8 grid divide-y divide-accent/20 border-y border-accent/20 sm:mt-12 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <dl className="mt-8 grid divide-y divide-accent-on-dark border-y border-accent-on-dark sm:mt-12 md:grid-cols-3 md:divide-x md:divide-y-0">
           {proofPoints.map((point, index) => (
             <div key={point.label} data-lp-reveal style={delay(index)} className="flex items-end justify-between gap-4 py-5 md:flex-col md:items-start md:justify-end md:px-6 md:py-8 md:first:pl-0">
               <dt className="order-last pb-1 text-right text-sm font-bold text-fg sm:text-base md:pb-0 md:text-left">
@@ -111,7 +109,7 @@ export function HomeStrengths() {
 /** 4-6 進め方と料金：「初回30分 ¥0」を目立たせる。3段階を金色の線が順につなぐ */
 export function HomeProcess() {
   return (
-    <section id="home-flow" aria-labelledby="home-flow-title" className="border-t border-line/70 bg-bg py-16 sm:py-24 lg:py-28">
+    <section id="home-flow" aria-labelledby="home-flow-title" className="border-t border-line bg-bg py-16 sm:py-24 lg:py-28">
       <div className="mx-auto w-full max-w-[75rem] px-5 sm:px-8">
         <header data-lp-reveal className="lp-mask-host">
           <p className="text-eyebrow font-medium uppercase text-accent">進め方と料金</p>
@@ -122,7 +120,7 @@ export function HomeProcess() {
           <div data-lp-reveal className="lp-on-dark rounded-card bg-dark p-7 text-inverse-fg sm:p-8">
             <p className="text-base font-bold text-accent-on-dark">{homePricing.label}</p>
             <p className="mt-1 text-[clamp(3.5rem,7vw,5.5rem)] font-bold leading-none tracking-tight text-gold">{homePricing.price}</p>
-            <p className="mt-4 border-t border-inverse-fg/20 pt-4 text-sm leading-relaxed text-inverse-fg/85 [word-break:auto-phrase]">
+            <p className="mt-4 border-t border-accent pt-4 text-sm leading-relaxed text-inverse-fg [word-break:auto-phrase]">
               実作業は、{homePricing.quote}。
             </p>
           </div>
@@ -138,7 +136,7 @@ export function HomeProcess() {
                 </span>
                 <div className="sm:mt-4">
                   <h3 className="text-base font-bold sm:text-lg [word-break:auto-phrase]">{step.title}</h3>
-                  <p className="mt-2 inline-flex rounded-full bg-accent-soft px-3 py-1 text-xs font-bold text-accent">{homeProcessBadges[index]}</p>
+                  <p className="mt-2 inline-flex rounded-full border border-accent px-3 py-1 text-xs font-bold text-accent">{homeProcessBadges[index]}</p>
                 </div>
               </li>
             ))}
@@ -152,7 +150,7 @@ export function HomeProcess() {
 /** 4-8 FAQ（5問・各回答2行まで。開くまで回答は表示しない。全件は /services へ案内） */
 export function HomeFaq() {
   return (
-    <section id="home-faq" aria-labelledby="home-faq-title" className="border-t border-line/70 bg-surface py-16 sm:py-24 lg:py-28">
+    <section id="home-faq" aria-labelledby="home-faq-title" className="border-t border-line bg-surface py-16 sm:py-24 lg:py-28">
       <div className="mx-auto grid w-full max-w-[75rem] gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
         <header data-lp-reveal className="lp-mask-host">
           <p className="text-eyebrow font-medium uppercase text-accent">よくある質問</p>
@@ -173,7 +171,7 @@ export function HomeFaq() {
 export function HomeFinal() {
   const [first, second] = homeFinal.headline.split("、");
   return (
-    <section id="home-contact" aria-labelledby="home-contact-title" className="lp-on-dark relative isolate overflow-hidden border-t border-inverse-fg/10 bg-dark py-16 text-inverse-fg sm:py-24 lg:py-28">
+    <section id="home-contact" aria-labelledby="home-contact-title" className="lp-on-dark relative isolate overflow-hidden border-t border-dark bg-dark py-16 text-inverse-fg sm:py-24 lg:py-28">
       <LpDrift variant="b" />
       <div data-lp-reveal className="lp-mask-host mx-auto w-full max-w-[75rem] px-5 sm:px-8">
         <MaskTitle
@@ -186,7 +184,7 @@ export function HomeFinal() {
           <a href="/contact" className="lp-cta inline-flex items-center justify-center rounded-full bg-gold px-9 py-4 text-base font-bold text-dark">
             {homeFinal.cta}
           </a>
-          <p className="text-sm text-inverse-fg/80">原則3営業日以内に返信します。</p>
+          <p className="text-sm text-inverse-fg">原則3営業日以内に返信します。</p>
         </div>
       </div>
     </section>
@@ -199,7 +197,7 @@ export function HomeBusinessInfo() {
     ? [...navItems.slice(0, 2), { ...insightsNavItem }, ...navItems.slice(2)]
     : navItems;
   return (
-    <section id="home-business-profile" aria-labelledby="home-business-profile-title" className="border-t border-line/70 bg-bg py-14 sm:py-16">
+    <section id="home-business-profile" aria-labelledby="home-business-profile-title" className="border-t border-line bg-bg py-14 sm:py-16">
       <div className="mx-auto grid w-full max-w-[75rem] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
         <div>
           <h2 id="home-business-profile-title" className="text-eyebrow font-medium uppercase text-accent">

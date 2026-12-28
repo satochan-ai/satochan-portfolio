@@ -22,7 +22,7 @@ const delay = (index: number) => ({ "--svc-delay": `${Math.min(index, 3) * 60}ms
  */
 const labelTone: Record<WorkStatusKind, string> = {
   live: "bg-accent text-inverse-fg",
-  development: "border border-accent/40 bg-accent-soft text-accent",
+  development: "border border-accent bg-accent-soft text-accent",
   speaking: "border border-accent text-accent",
   personal: "border border-line bg-surface text-muted",
 };
@@ -403,7 +403,7 @@ function PublicTools() {
 
               <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-5">
                 <div className="flex flex-wrap gap-2">
-                  <span className="inline-flex items-center rounded-full border border-accent/40 bg-accent-soft px-3 py-1 text-xs font-bold text-accent">
+                  <span className="inline-flex items-center rounded-full border border-accent bg-accent-soft px-3 py-1 text-xs font-bold text-accent">
                     {tool.statusLabel}
                   </span>
                   {tool.statusNote && (

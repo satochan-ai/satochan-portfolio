@@ -89,7 +89,7 @@ export function BusinessImpact() {
     <section
       id="business-impact"
       aria-labelledby="business-impact-title"
-      className="border-t border-line/70 bg-bg py-20 sm:py-28"
+      className="border-t border-line bg-bg py-20 sm:py-28"
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         <p className="text-eyebrow font-medium uppercase text-accent">
@@ -144,7 +144,7 @@ export function BusinessImpactHighlights() {
     <section
       id="business-impact-summary"
       aria-labelledby="business-impact-summary-title"
-      className="border-t border-line/70 bg-bg py-14 sm:py-16"
+      className="border-t border-line bg-bg py-14 sm:py-16"
     >
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         <p className="text-eyebrow font-medium uppercase text-accent">

@@ -43,7 +43,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={title ? `${id}-title` : undefined}
-      className={`${toneClass[tone]} border-t border-line/70 ${
+      className={`${toneClass[tone]} border-t border-line ${
         compactTop ? "pb-20 pt-4 sm:pb-28" : "py-20 sm:py-28"
       }`}
     >
@@ -72,7 +72,7 @@ export function Section({
             {note && (
               <p
                 className={`mt-4 text-sm font-medium leading-relaxed ${
-                  tone === "dark" ? "text-inverse-fg/90" : "text-fg"
+                  tone === "dark" ? "text-inverse-fg" : "text-fg"
                 }`}
               >
                 {note}
@@ -82,7 +82,7 @@ export function Section({
               <p
                 id={leadId}
                 className={`mt-5 text-base leading-relaxed sm:text-lg ${
-                  tone === "dark" ? "text-inverse-fg/70" : "text-muted"
+                  tone === "dark" ? "text-inverse-fg" : "text-muted"
                 }`}
               >
                 {lead}

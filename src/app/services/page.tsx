@@ -45,11 +45,11 @@ const anchorCardTone = [
   },
   {
     card: "bg-accent-on-dark text-dark border-accent-on-dark",
-    en: "text-dark/80",
+    en: "text-dark",
     arrow: "text-dark",
   },
   {
-    card: "bg-accent text-inverse-fg border-inverse-fg/20 lp-on-dark",
+    card: "bg-accent text-inverse-fg border-accent-on-dark lp-on-dark",
     en: "text-inverse-fg",
     arrow: "text-gold",
   },
@@ -74,27 +74,27 @@ const serviceCardTones = [
   },
   // 02: 明るい緑
   {
-    card: "bg-accent-on-dark text-dark border border-dark/10",
+    card: "bg-accent-on-dark text-dark border border-dark",
     num: "text-dark",
-    problem: "bg-bg/70 text-dark",
-    body: "text-dark/85",
-    rule: "border-dark/20",
+    problem: "bg-bg text-dark",
+    body: "text-dark",
+    rule: "border-dark",
     dot: "bg-dark",
     label: "text-dark",
-    exp: "text-dark/80",
-    chip: "border-dark/25 bg-bg/75 text-dark hover:border-dark",
+    exp: "text-dark",
+    chip: "border-dark bg-bg text-dark hover:border-dark",
   },
   // 03: Verdy Green
   {
-    card: "bg-accent text-inverse-fg border border-inverse-fg/15 lp-on-dark",
+    card: "bg-accent text-inverse-fg border border-accent lp-on-dark",
     num: "text-accent-on-dark",
-    problem: "bg-dark/35 text-inverse-fg",
-    body: "text-inverse-fg/90",
-    rule: "border-inverse-fg/25",
+    problem: "bg-accent-hover text-inverse-fg",
+    body: "text-inverse-fg",
+    rule: "border-accent-on-dark",
     dot: "bg-gold",
     label: "text-inverse-fg",
-    exp: "text-inverse-fg/85",
-    chip: "border-inverse-fg/30 bg-dark/30 text-inverse-fg hover:border-gold",
+    exp: "text-inverse-fg",
+    chip: "border-accent-on-dark bg-accent-hover text-inverse-fg hover:border-gold",
   },
   // 04: 白（ゴールドの上部アクセント）
   {
@@ -110,27 +110,27 @@ const serviceCardTones = [
   },
   // 05: 明るい緑
   {
-    card: "bg-accent-on-dark text-dark border border-dark/10",
+    card: "bg-accent-on-dark text-dark border border-dark",
     num: "text-dark",
-    problem: "bg-bg/70 text-dark",
-    body: "text-dark/85",
-    rule: "border-dark/20",
+    problem: "bg-bg text-dark",
+    body: "text-dark",
+    rule: "border-dark",
     dot: "bg-dark",
     label: "text-dark",
-    exp: "text-dark/80",
-    chip: "border-dark/25 bg-bg/75 text-dark hover:border-dark",
+    exp: "text-dark",
+    chip: "border-dark bg-bg text-dark hover:border-dark",
   },
   // 06: 濃緑
   {
-    card: "bg-dark text-inverse-fg border border-gold/30 lp-on-dark",
+    card: "bg-dark text-inverse-fg border border-gold lp-on-dark",
     num: "text-gold",
-    problem: "bg-inverse-fg/10 text-inverse-fg",
-    body: "text-inverse-fg/85",
-    rule: "border-inverse-fg/20",
+    problem: "bg-accent-hover text-inverse-fg",
+    body: "text-inverse-fg",
+    rule: "border-accent",
     dot: "bg-gold",
     label: "text-gold",
-    exp: "text-inverse-fg/80",
-    chip: "border-inverse-fg/25 bg-inverse-fg/10 text-accent-on-dark hover:border-gold",
+    exp: "text-inverse-fg",
+    chip: "border-accent bg-accent-hover text-accent-on-dark hover:border-gold",
   },
 ] as const;
 
@@ -180,7 +180,7 @@ export default function ServicesPage() {
       {/* 1. HERO：濃緑＋動きのある背景（金のライン・リング・ドット・緑の光）＋3領域段階色アンカーカード */}
       <section
         aria-labelledby="services-title"
-        className="lp-on-dark relative isolate overflow-hidden border-t border-inverse-fg/10 bg-dark py-14 text-inverse-fg sm:py-20 lg:py-24"
+        className="lp-on-dark relative isolate overflow-hidden border-t border-dark bg-dark py-14 text-inverse-fg sm:py-20 lg:py-24"
       >
         <LpDrift variant="a" />
 
@@ -200,7 +200,7 @@ export default function ServicesPage() {
             現場の課題に、<br />経験とAIで応える。
           </h1>
           <span aria-hidden className="mt-5 block h-0.5 w-20 bg-gold" />
-          <p className="mt-5 max-w-prose text-sm leading-relaxed text-inverse-fg/85 sm:text-base">
+          <p className="mt-5 max-w-prose text-sm leading-relaxed text-inverse-fg sm:text-base">
             SES営業16年・採用約10年の現場経験とAI活用を組み合わせ、営業・採用の実行支援、業務改善・小規模制作、人材育成・AI講座まで3つの領域で支援します。
           </p>
 
@@ -235,11 +235,11 @@ export default function ServicesPage() {
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Link
               href="/contact"
-              className="svc-press inline-flex items-center justify-center rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-dark shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-gold)_55%,transparent)] sm:text-base"
+              className="svc-press inline-flex items-center justify-center rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-dark sm:text-base"
             >
               初回30分無料で相談する
             </Link>
-            <p className="text-xs leading-relaxed text-inverse-fg/80 sm:text-sm">
+            <p className="text-xs leading-relaxed text-inverse-fg sm:text-sm">
               見積もりなしに費用は発生しません
             </p>
           </div>
@@ -467,7 +467,7 @@ export default function ServicesPage() {
       <section
         id="service-contact"
         aria-labelledby="service-contact-title"
-        className="lp-on-dark relative isolate overflow-hidden border-t-2 border-gold/50 bg-dark py-16 text-inverse-fg sm:py-24"
+        className="lp-on-dark relative isolate overflow-hidden border-t-2 border-gold bg-dark py-16 text-inverse-fg sm:py-24"
       >
         <LpDrift variant="b" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[6%] -z-10 select-none overflow-hidden">
@@ -483,18 +483,18 @@ export default function ServicesPage() {
           >
             まずは課題をお聞かせください。
           </h2>
-          <p className="mt-4 max-w-prose text-sm leading-relaxed text-inverse-fg/85 sm:text-base">
+          <p className="mt-4 max-w-prose text-sm leading-relaxed text-inverse-fg sm:text-base">
             初回30分のご相談は無料です。「何から始めればよいか分からない」「AIを使うべきか判断できない」という段階でも、現状整理から一緒に考えます。
           </p>
           <span aria-hidden className="svc-line svc-line-x mt-7 block h-0.5 w-full bg-gold" />
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <Link
               href="/contact"
-              className="svc-press inline-flex items-center justify-center rounded-full bg-gold px-9 py-4 text-base font-bold text-dark shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-gold)_55%,transparent)]"
+              className="svc-press inline-flex items-center justify-center rounded-full bg-gold px-9 py-4 text-base font-bold text-dark"
             >
               無料で相談する
             </Link>
-            <p className="text-xs leading-relaxed text-inverse-fg/80 sm:text-sm">
+            <p className="text-xs leading-relaxed text-inverse-fg sm:text-sm">
               お見積もりなしに費用は発生しません
             </p>
           </div>

@@ -137,7 +137,7 @@ export function SvcMotion({ children }: { children: ReactNode }) {
           type="button"
           onClick={() => setPausedValue(!paused)}
           aria-pressed={paused}
-          className="svc-press fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-inverse-fg/20 bg-dark px-4 py-2.5 text-xs font-bold text-inverse-fg sm:bottom-6 sm:right-6 sm:text-sm"
+          className="svc-press fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-accent-on-dark bg-dark px-4 py-2.5 text-xs font-bold text-inverse-fg sm:bottom-6 sm:right-6 sm:text-sm"
         >
           <span aria-hidden className="text-accent-on-dark">
             {paused ? "▶" : "❚❚"}

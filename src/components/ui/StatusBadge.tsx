@@ -1,10 +1,10 @@
 import type { WorkStatusKind } from "@/content/works";
 
 const dotClass: Record<WorkStatusKind, string> = {
-  live: "bg-emerald-600",
-  development: "bg-amber-500",
-  speaking: "bg-accent",
-  personal: "bg-muted",
+  live: "bg-accent",
+  development: "bg-gold",
+  speaking: "bg-accent-on-dark",
+  personal: "bg-fg",
 };
 
 export function StatusBadge({

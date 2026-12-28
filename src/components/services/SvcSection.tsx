@@ -34,7 +34,7 @@ export function SvcSection({
 }) {
   const padding = space === "lp" ? "py-16 sm:py-24 lg:py-28" : "py-20 sm:py-28 lg:py-32";
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${toneClass[tone]} border-t border-line/70 ${padding}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`${toneClass[tone]} border-t border-line ${padding}`}>
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         <header data-svc-reveal className="max-w-prose">
           {eyebrow && <p className="text-eyebrow font-medium uppercase text-accent">{eyebrow}</p>}
