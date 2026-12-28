@@ -2,21 +2,24 @@
 
 /* =========================================================
    Design tokens
-   色数は絞る: bg / surface / fg / muted / line / accent のみ
+   色は凍結パレット5色（#046A38・#003F10・#00260a・#8fdcaa・#A99968）と白だけ。
+   白と淡い緑（surface）を基調にし、濃緑の面はヘッダーと相談の帯などに絞る。
+   透明度で薄めた色・ぼかし・新しい色は足さない
    ========================================================= */
 @theme {
   /* color */
   --color-bg: #ffffff;
-  --color-surface: #f3f8f4;
-  --color-fg: #111827;
-  --color-muted: #586375;
-  --color-line: #dee2df;
+  /* 淡い背景。白に Verdy Green（#046A38）を8%だけ混ぜた色。凍結パレット以外で使うのはこの1色だけ */
+  --color-surface: #ebf3ef;
+  --color-fg: #00260a;
+  --color-muted: #003f10;
+  --color-line: #8fdcaa;
   --color-accent: #046a38;
   --color-accent-hover: #003f10;
-  /* 暗色背景（#111827 / #003F10）上で 4.5:1 を満たすアクセント */
+  /* 暗色背景（#00260a / #003F10）上で 4.5:1 を満たすアクセント */
   --color-accent-on-dark: #8fdcaa;
-  --color-accent-soft: #e8f3ec;
-  --color-inverse-fg: #f8fafc;
+  --color-accent-soft: #ffffff;
+  --color-inverse-fg: #ffffff;
   /* 暗色セクション（Section tone="dark"）の背景。Hero と同じ深緑。文字色 --color-fg とは分ける */
   --color-dark: #00260a;
   /* パイオニアゴールド。差し色専用。文字は暗色地（#00260a 上 5.81:1）だけ。白地では線・枠などの装飾に限る */
@@ -25,9 +28,10 @@
   /* typography */
   /* 日本語の代替書体は system-ui より前に置く。Windows の system-ui は仮名の幅が狭く、
      Noto Sans JP へ切り替わるときに行数が変わって、読み込み中に表示位置がずれるため */
-  --font-sans: var(--font-inter), var(--font-noto-jp), "Hiragino Kaku Gothic ProN",
+  --font-sans: var(--font-noto-jp), "Hiragino Kaku Gothic ProN",
     "Yu Gothic", Meiryo, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-stack, ui-monospace), SFMono-Regular, Menlo, monospace;
+  /* 等幅書体は使わない（Windows で粗い代替書体になるため）。font-mono の指定も本文と同じ書体で表示する */
+  --font-mono: var(--font-sans);
 
   --text-eyebrow: 0.75rem;
   --text-eyebrow--line-height: 1.2;
@@ -77,6 +81,11 @@
     text-wrap: pretty;
   }
 
+  h1,
+  h2 {
+    font-weight: 900;
+  }
+
   ::selection {
     background-color: var(--color-fg);
     color: var(--color-bg);
@@ -114,7 +123,7 @@
   to {
     opacity: 1;
     transform: translateY(0);
-    border-color: rgb(244 244 241 / 0.15);
+    border-color: var(--color-accent);
   }
 }
 
@@ -482,6 +491,12 @@
   }
 }
 
+@keyframes slip-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* 濃緑の背景で漂う線・輪・明るみ（LpDrift）。往復させるので、行き先だけを書く */
 @keyframes lp-drift-a {
   to {
@@ -524,11 +539,30 @@ body:has(.lp) > header {
      - 動かすのは transform と opacity のみ。表示は短い距離をゆっくり（1000ms 前後）、ずらしは 40〜60ms 間隔で積み上げない
      ========================================================= */
   .lp {
+    /* TOP は札・面・画面の角を直角にそろえる（案A「整列」） */
+    --radius-card: 0;
     --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .lp-cta {
     transition: box-shadow 160ms var(--lp-ease);
+  }
+
+  /* 案A「整列」：動く札が出るまでは、置き場の図を出さない（JS あり・動きを減らす設定なしのときだけ隠す）。
+     JS なし・動きを減らす設定・停止ボタンの操作時は、整った札の図を出す */
+  .slips[data-slips="on"] [data-slip] {
+    will-change: transform;
+    animation: slip-in 500ms ease-out both;
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .slip-still {
+      visibility: hidden;
+    }
+
+    .lp[data-paused="true"] .slip-still {
+      visibility: visible;
+    }
   }
 
   /* 順次表示：画面に入ったら下から静かに現れる。--lp-delay で要素ごとにずらす（40ms 間隔・上限あり） */
@@ -667,11 +701,18 @@ body:has(.lp) > header {
     transition: transform 800ms var(--lp-ease);
   }
 
-  /* 濃緑のセクションの動く背景（LpDrift）。明るみは accent を薄く重ねるだけで、文字のコントラストを落とさない */
+  /* 濃緑のセクションの動く背景（LpDrift）。円は #003F10 の一色で、ぼかしや透明度は使わない */
   .lp-drift-glow {
     background:
-      radial-gradient(circle at 28% 34%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 42%),
-      radial-gradient(circle at 76% 72%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 38%);
+      radial-gradient(circle at 28% 34%, var(--color-accent-hover) 24%, transparent 24.1%),
+      radial-gradient(circle at 76% 72%, var(--color-accent-hover) 18%, transparent 18.1%);
+  }
+
+  /* 明るい面で使うとき：白い円と明るい緑の線にする */
+  .lp-drift-light .lp-drift-glow {
+    background:
+      radial-gradient(circle at 28% 34%, var(--color-bg) 24%, transparent 24.1%),
+      radial-gradient(circle at 76% 72%, var(--color-bg) 18%, transparent 18.1%);
   }
 
   .lp-drift-c {
@@ -708,7 +749,11 @@ body:has(.lp) > header {
   /* 輪郭だけの文字（装飾）。背景に退くよう薄く置く */
   .lp-outline {
     color: transparent;
-    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent-on-dark) 14%, transparent);
+    -webkit-text-stroke: 1px var(--color-accent);
+  }
+
+  .lp-outline-light {
+    -webkit-text-stroke-color: var(--color-accent-on-dark);
   }
 
   /* 動きを止めたとき・JS なしのとき：ヒーローの流れの光も止める（HeroBackground を使う場合） */
@@ -728,9 +773,9 @@ body:has(.lp) > header {
     --svc-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* カード：TOP の付箋カードと同じ影。マウス操作の端末では、表示後に少し浮き上がる */
+  /* カード：影は使わない。マウス操作の端末では、表示後に少し浮き上がり、金色の枠が付く */
   .svc-card {
-    box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--color-dark) 45%, transparent);
+    box-shadow: 0 0 0 0 var(--color-accent);
     transition: box-shadow 200ms var(--svc-ease);
   }
 
@@ -744,7 +789,7 @@ body:has(.lp) > header {
 
   @media (hover: hover) and (pointer: fine) {
     .svc-card:hover {
-      box-shadow: 0 18px 36px -18px color-mix(in srgb, var(--color-dark) 55%, transparent);
+      box-shadow: 0 0 0 3px var(--color-gold);
     }
 
     .svc[data-motion="on"] .svc-card.is-visible:hover {
@@ -826,6 +871,11 @@ body:has(.lp) > header {
   .section-dark form :focus-visible {
     outline-color: var(--color-accent);
   }
+}
+
+/* 共通ヘッダー・TOP 専用ヘッダー（濃緑）。スキップリンク以外のフォーカス枠は明るい色にする */
+.site-header :focus-visible {
+  outline-color: var(--color-accent-on-dark);
 }
 
 /* Keep the editorial section rhythm content-led rather than mechanically striped. */

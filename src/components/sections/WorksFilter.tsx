@@ -57,7 +57,7 @@ export function WorksFilter({
         <style>{`#${SCOPE_ID} [data-work-categories]:not(${match}), #${SCOPE_ID} [data-work-group]:not(:has(${match})) { display: none; }`}</style>
       )}
 
-      <div className="border-y border-line/70 bg-bg py-5">
+      <div className="border-y border-line bg-bg py-5">
         <div className="mx-auto w-full max-w-page px-5 sm:px-8">
           <div role="group" aria-label="制作物を分類で絞り込む" className="flex flex-wrap gap-2.5">
             {[{ value: ALL, label: "すべて" }, ...options].map((option) => {
@@ -70,7 +70,7 @@ export function WorksFilter({
                   onClick={() => setSelected(option.value)}
                   className={`svc-press min-h-11 rounded-full border px-5 py-2.5 text-sm transition-colors ${
                     active
-                      ? "border-accent bg-accent font-bold text-inverse-fg shadow-[0_8px_18px_-10px_color-mix(in_srgb,var(--color-dark)_60%,transparent)]"
+                      ? "border-accent bg-accent font-bold text-inverse-fg"
                       : "border-line bg-bg font-medium text-fg hover:border-accent hover:text-accent"
                   }`}
                 >

@@ -35,16 +35,12 @@ export const homeHero = {
   secondaryCta: "できることを見る",
   /** CTA の下に置く小さな一文 */
   microcopy: "初回30分無料／課題の整理だけでもご相談いただけます",
-  /** 動画の下の一文（指示書の文案。数字は meetupRecord・homeSeminarRecord から組み立てる） */
+  /** ヒーローの補足の一文（指示書の文案。数字は meetupRecord・homeSeminarRecord から組み立てる） */
   note: `交流会${meetupRecord.count}回・延べ${meetupRecord.participants}名の運営と申込サイトの実運用、生成AI講座${homeSeminarRecord.count}回。現場で確かめた範囲から、小さく形にします。`,
-  /** 背面の巨大な輪郭文字（装飾） */
-  backdrop: "現場 × AI",
 };
 
-/** ヘッダー。氏名は site.ts businessProfile「事業者」と同じ。 */
+/** TOP 専用ヘッダーの相談ボタン。 */
 export const homeHeaderCta = "初回30分無料相談";
-/** TOP 専用ヘッダーで氏名の下に置くサイト名称（2026-12-27 正式決定の名称）。他の箇所の名前表記には使わない */
-export const homeHeaderBrand = "SATOCHAN Works";
 
 /**
  * 困りごと（付箋のような短文カード。解決の流れの前に独立したセクションとして置く）。指示書の例文。人物名・会社名・引用形式は付けない。
@@ -159,6 +155,8 @@ export const homeProofSmall = [
     boundary: "架空の会社の制作見本で、受注実績ではありません",
   },
 ];
+/** 小カードのうち、画面を大きく見せる1件（works.ts の slug） */
+export const homeProofFeaturedSlug = "matchpilot";
 /** 制作見本に常時表示する断り書き（既存の文言） */
 export const homeSampleNotice = "制作見本／架空の事例です。受注実績ではありません";
 

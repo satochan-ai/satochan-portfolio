@@ -23,7 +23,7 @@ export function InsightBlocks({ blocks }: { blocks: InsightBlock[] }) {
         switch (block.type) {
           case "p":
             return (
-              <p key={index} className="mt-5 leading-loose text-fg/90 first:mt-0">
+              <p key={index} className="mt-5 leading-loose text-fg first:mt-0">
                 {renderInline(block.text)}
               </p>
             );
@@ -37,7 +37,7 @@ export function InsightBlocks({ blocks }: { blocks: InsightBlock[] }) {
             return (
               <ul key={index} className="mt-5 space-y-2.5 pl-1 first:mt-0">
                 {block.items.map((item) => (
-                  <li key={item} className="relative pl-5 leading-relaxed text-fg/90">
+                  <li key={item} className="relative pl-5 leading-relaxed text-fg">
                     <span aria-hidden className="absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-accent" />
                     {renderInline(item)}
                   </li>
@@ -48,7 +48,7 @@ export function InsightBlocks({ blocks }: { blocks: InsightBlock[] }) {
             return (
               <ol key={index} className="mt-5 space-y-3 first:mt-0">
                 {block.items.map((item, itemIndex) => (
-                  <li key={item} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-2 leading-relaxed text-fg/90">
+                  <li key={item} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-2 leading-relaxed text-fg">
                     <span className="font-mono text-sm leading-[1.75] text-accent">{itemIndex + 1}.</span>
                     <span>{renderInline(item)}</span>
                   </li>

@@ -192,7 +192,7 @@ function AutomationTriage() {
         <p className="text-sm font-bold text-fg">実際のデータで確かめる4つの問い</p>
         <ol className="mt-2 space-y-1.5">
           {questions.map((question, index) => (
-            <li key={question} className="flex gap-2 text-sm text-fg/90">
+            <li key={question} className="flex gap-2 text-sm text-fg">
               <StepNo>{index + 1}.</StepNo>
               <span>{question}</span>
             </li>

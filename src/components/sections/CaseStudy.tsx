@@ -89,7 +89,7 @@ function CaseStudyArticle({
       id={study.id}
       aria-labelledby={`${study.id}-title`}
       data-svc-reveal
-      className="scroll-mt-24 rounded-card border border-line bg-bg p-6 shadow-[0_10px_24px_-16px_color-mix(in_srgb,var(--color-dark)_45%,transparent)] sm:p-8 lg:p-10"
+      className="scroll-mt-24 rounded-card border border-line bg-bg p-6 sm:p-8 lg:p-10"
     >
       <header className="max-w-prose">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
@@ -97,7 +97,7 @@ function CaseStudyArticle({
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className="font-medium text-accent">{study.category}</span>
-          <span className="inline-flex items-center rounded-full border border-accent/40 bg-accent-soft px-3 py-1 font-bold text-accent">{study.statusLabelJa}</span>
+          <span className="inline-flex items-center rounded-full border border-accent bg-accent-soft px-3 py-1 font-bold text-accent">{study.statusLabelJa}</span>
         </div>
         <h3
           id={`${study.id}-title`}

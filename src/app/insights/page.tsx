@@ -63,7 +63,7 @@ export default function InsightsPage() {
     : null;
 
   return (
-    <section aria-labelledby="insights-title" className="border-t border-line/70 bg-bg py-20 sm:py-28">
+    <section aria-labelledby="insights-title" className="border-t border-line bg-bg py-20 sm:py-28">
       {breadcrumbJsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbJsonLd) }} />
       )}
