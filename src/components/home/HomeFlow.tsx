@@ -51,11 +51,11 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
     <section
       id="flow"
       aria-labelledby="flow-title"
-      className="lp-on-dark relative border-t border-dark bg-dark py-16 text-inverse-fg sm:py-24 lg:py-28"
+      className="relative border-t border-line bg-surface py-16 text-fg sm:py-24 lg:py-28"
     >
       <div className="mx-auto w-full max-w-[75rem] px-5 sm:px-8">
         <header data-lp-reveal className="lp-mask-host max-w-3xl">
-          <p className="text-eyebrow font-medium uppercase text-gold">解決の流れ</p>
+          <p className="text-eyebrow font-medium uppercase text-accent">解決の流れ</p>
           <h2 id="flow-title" className="mt-4 text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.2] [word-break:auto-phrase]">
             <span className="lp-mask"><span>止まっている仕事が、</span></span>
             <span className="lp-mask" style={{ "--lp-line": 1 } as CSSProperties}><span>動き出すまで。</span></span>
@@ -64,10 +64,10 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
 
         <div className="mt-8 grid gap-6 sm:mt-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           {/* 固定パネル（装飾） */}
-          <div className="sticky top-[6.3125rem] z-10 -mx-5 bg-dark px-5 pb-4 pt-3 sm:-mx-8 sm:px-8 lg:top-24 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0">
+          <div className="sticky top-[6.3125rem] z-10 -mx-5 bg-surface px-5 pb-4 pt-3 sm:-mx-8 sm:px-8 lg:top-24 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0">
             <div
               aria-hidden
-              className="relative h-[32svh] min-h-[220px] overflow-hidden rounded-card border-2 border-accent bg-accent-hover lg:h-[min(28rem,calc(100svh-12rem))]"
+              className="relative h-[32svh] min-h-[220px] overflow-hidden rounded-card border-2 border-accent-on-dark bg-bg lg:h-[min(28rem,calc(100svh-12rem))]"
             >
               {/* 入口・場面1：文字のないカード（散らばり → 整列） */}
               <div className="lp-scene absolute inset-0 grid grid-cols-2 content-center gap-2 p-4 sm:grid-cols-3 sm:gap-3 sm:p-8" data-active={active <= 0}>
@@ -91,7 +91,7 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
               {/* 場面2：実在の制作画面 */}
               <div className="lp-scene absolute inset-0 flex items-center justify-center p-4 sm:p-8" data-active={active === 1}>
                 {work && (
-                  <div className="w-full max-w-xl overflow-hidden border border-accent bg-bg">
+                  <div className="w-full max-w-xl overflow-hidden border border-line bg-bg">
                     <div className="flex items-center gap-1.5 border-b border-line bg-surface px-3 py-2">
                       <span className="size-2 rounded-full bg-line" />
                       <span className="size-2 rounded-full bg-line" />
@@ -111,7 +111,7 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
                   {["困りごと", "整理", "試作", "運用"].map((label, index, all) => (
                     <div key={label} className="flex flex-1 items-center gap-2">
                       <span className={`flex size-14 shrink-0 items-center justify-center rounded-full text-xs font-bold sm:size-20 sm:text-sm ${
-                        index === all.length - 1 ? "bg-gold text-dark" : "border-2 border-accent-on-dark text-accent-on-dark"
+                        index === all.length - 1 ? "bg-gold text-dark" : "border-2 border-accent-on-dark text-accent"
                       }`}>
                         {label}
                       </span>
@@ -132,7 +132,7 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
 
           {/* 3段階（見出し＋1行） */}
           <ol className="relative pl-8 sm:pl-10">
-            <span aria-hidden className="absolute bottom-0 left-2 top-0 w-px bg-accent sm:left-3" />
+            <span aria-hidden className="absolute bottom-0 left-2 top-0 w-px bg-line sm:left-3" />
             <span
               aria-hidden
               className="lp-flow-line absolute bottom-0 left-2 top-0 w-0.5 bg-gold sm:left-3"
@@ -153,9 +153,9 @@ export function HomeFlow({ work }: { work: FlowWork | null }) {
                     index <= active ? "bg-gold" : "bg-accent"
                   }`}
                 />
-                <p className="font-mono text-sm font-bold text-gold">0{index + 1}</p>
+                <p className="font-mono text-sm font-bold text-accent">0{index + 1}</p>
                 <h3 className="mt-2 text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight [word-break:auto-phrase]">{step.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-inverse-fg [word-break:auto-phrase]">{step.line}</p>
+                <p className="mt-3 text-base leading-relaxed text-fg [word-break:auto-phrase]">{step.line}</p>
                 {index === homeFlowSteps.length - 1 && (
                   <a
                     href="/contact"

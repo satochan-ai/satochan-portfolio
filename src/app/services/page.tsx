@@ -56,7 +56,7 @@ const anchorCardTone = [
 ] as const;
 
 /**
- * 6サービスカードの段階配色（既存パレット内：白・明るい緑・Verdy Green・濃緑）。
+ * 6サービスカードの段階配色（既存パレット内：白・明るい緑・Verdy Green）。
  * 2列配置で隣り合うカードにコントラストを付け、視覚的なリズムを作る。
  */
 const serviceCardTones = [
@@ -120,17 +120,17 @@ const serviceCardTones = [
     exp: "text-dark",
     chip: "border-dark bg-bg text-dark hover:border-dark",
   },
-  // 06: 濃緑
+  // 06: Verdy Green
   {
-    card: "bg-dark text-inverse-fg border border-gold lp-on-dark",
-    num: "text-gold",
+    card: "bg-accent text-inverse-fg border border-accent lp-on-dark",
+    num: "text-accent-on-dark",
     problem: "bg-accent-hover text-inverse-fg",
     body: "text-inverse-fg",
-    rule: "border-accent",
+    rule: "border-accent-on-dark",
     dot: "bg-gold",
-    label: "text-gold",
+    label: "text-inverse-fg",
     exp: "text-inverse-fg",
-    chip: "border-accent bg-accent-hover text-accent-on-dark hover:border-gold",
+    chip: "border-accent-on-dark bg-accent-hover text-inverse-fg hover:border-gold",
   },
 ] as const;
 
@@ -177,22 +177,22 @@ export default function ServicesPage() {
 
   return (
     <SvcMotion>
-      {/* 1. HERO：濃緑＋動きのある背景（金のライン・リング・ドット・緑の光）＋3領域段階色アンカーカード */}
+      {/* 1. HERO：淡い緑＋動きのある背景（明るい緑のライン・リング、金のドット、白い円）＋3領域段階色アンカーカード */}
       <section
         aria-labelledby="services-title"
-        className="lp-on-dark relative isolate overflow-hidden border-t border-dark bg-dark py-14 text-inverse-fg sm:py-20 lg:py-24"
+        className="relative isolate overflow-hidden border-t border-line bg-surface py-14 text-fg sm:py-20 lg:py-24"
       >
-        <LpDrift variant="a" />
+        <LpDrift variant="a" tone="light" />
 
         {/* 背面の装飾輪郭文字（TOP の HomeHero と同系統の奥行き表現） */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[6%] -z-10 select-none overflow-hidden">
-          <p className="lp-outline mx-auto max-w-page whitespace-nowrap px-5 text-right font-mono text-[clamp(3.75rem,11vw,9.5rem)] font-bold leading-none tracking-tight sm:px-8">
+          <p className="lp-outline lp-outline-light mx-auto max-w-page whitespace-nowrap px-5 text-right font-mono text-[clamp(3.75rem,11vw,9.5rem)] font-bold leading-none tracking-tight sm:px-8">
             SERVICES
           </p>
         </div>
 
         <div className="mx-auto w-full max-w-page px-5 sm:px-8">
-          <p className="text-eyebrow font-medium uppercase text-gold">SERVICES</p>
+          <p className="text-eyebrow font-medium uppercase text-accent">SERVICES</p>
           <h1
             id="services-title"
             className="mt-4 max-w-[18ch] text-[clamp(2.25rem,5vw,4rem)] font-bold leading-[1.12] tracking-[-0.025em] [text-wrap:balance] [word-break:auto-phrase]"
@@ -200,7 +200,7 @@ export default function ServicesPage() {
             現場の課題に、<br />経験とAIで応える。
           </h1>
           <span aria-hidden className="mt-5 block h-0.5 w-20 bg-gold" />
-          <p className="mt-5 max-w-prose text-sm leading-relaxed text-inverse-fg sm:text-base">
+          <p className="mt-5 max-w-prose text-sm leading-relaxed text-fg sm:text-base">
             SES営業16年・採用約10年の現場経験とAI活用を組み合わせ、営業・採用の実行支援、業務改善・小規模制作、人材育成・AI講座まで3つの領域で支援します。
           </p>
 
@@ -239,7 +239,7 @@ export default function ServicesPage() {
             >
               初回30分無料で相談する
             </Link>
-            <p className="text-xs leading-relaxed text-inverse-fg sm:text-sm">
+            <p className="text-xs leading-relaxed text-fg sm:text-sm">
               見積もりなしに費用は発生しません
             </p>
           </div>
@@ -447,7 +447,7 @@ export default function ServicesPage() {
               </div>
             ))}
           </dl>
-          <p className="mt-5 rounded-lg bg-dark px-4 py-3 text-sm font-bold leading-relaxed text-inverse-fg">
+          <p className="mt-5 rounded-lg bg-accent px-4 py-3 text-sm font-bold leading-relaxed text-inverse-fg">
             {contractTerms.freeConsultation}
           </p>
           <p className="mt-3 text-xs leading-relaxed text-muted">

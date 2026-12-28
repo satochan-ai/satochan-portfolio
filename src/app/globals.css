@@ -3,12 +3,14 @@
 /* =========================================================
    Design tokens
    色は凍結パレット5色（#046A38・#003F10・#00260a・#8fdcaa・#A99968）と白だけ。
-   薄めた色（透明度）・ぼかし・新しい色は足さない
+   白と淡い緑（surface）を基調にし、濃緑の面はヘッダーと相談の帯などに絞る。
+   透明度で薄めた色・ぼかし・新しい色は足さない
    ========================================================= */
 @theme {
   /* color */
   --color-bg: #ffffff;
-  --color-surface: #ffffff;
+  /* 淡い背景。白に Verdy Green（#046A38）を8%だけ混ぜた色。凍結パレット以外で使うのはこの1色だけ */
+  --color-surface: #ebf3ef;
   --color-fg: #00260a;
   --color-muted: #003f10;
   --color-line: #8fdcaa;
@@ -706,6 +708,13 @@ body:has(.lp) > header {
       radial-gradient(circle at 76% 72%, var(--color-accent-hover) 18%, transparent 18.1%);
   }
 
+  /* 明るい面で使うとき：白い円と明るい緑の線にする */
+  .lp-drift-light .lp-drift-glow {
+    background:
+      radial-gradient(circle at 28% 34%, var(--color-bg) 24%, transparent 24.1%),
+      radial-gradient(circle at 76% 72%, var(--color-bg) 18%, transparent 18.1%);
+  }
+
   .lp-drift-c {
     transform-box: fill-box;
     transform-origin: center;
@@ -741,6 +750,10 @@ body:has(.lp) > header {
   .lp-outline {
     color: transparent;
     -webkit-text-stroke: 1px var(--color-accent);
+  }
+
+  .lp-outline-light {
+    -webkit-text-stroke-color: var(--color-accent-on-dark);
   }
 
   /* 動きを止めたとき・JS なしのとき：ヒーローの流れの光も止める（HeroBackground を使う場合） */

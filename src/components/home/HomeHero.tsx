@@ -19,7 +19,7 @@ function HeroStats({ className, size }: { className: string; size: string }) {
               </a>
             )}
           </dt>
-          <dd className={`order-first whitespace-nowrap font-bold leading-none tracking-tight text-inverse-fg ${size}`}>
+          <dd className={`order-first whitespace-nowrap font-bold leading-none tracking-tight text-fg ${size}`}>
             <CountUp value={stat.value} />
           </dd>
         </div>
@@ -32,7 +32,7 @@ function HeroStats({ className, size }: { className: string; size: string }) {
 const stillTiles = [0, 1, 2].flatMap((row) => [0, 1, 2].map((column) => ({ row, column })));
 
 /**
- * 4-1 ヒーロー（濃緑・全画面）。案A「整列」。
+ * 4-1 ヒーロー（淡い緑・全画面）。案A「整列」。
  * 見出しは指示書の確定文案で、1行ずつマスク表示で下から現れる（読み込み時に一度だけ）。
  * 右側（スマホは下）の置き場 [data-slip-zone] に、困りごとの札が散らばって見える。
  * 札の実体は次の「困りごと」の一覧にあり、HomeSlips が位置だけを動かす（同じ文を二重に置かない）。
@@ -44,7 +44,7 @@ export function HomeHero() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="lp-on-dark relative flex min-h-[calc(100svh-6.3125rem)] flex-col bg-dark text-inverse-fg lg:min-h-[calc(100svh-3.5rem)]"
+      className="relative flex min-h-[calc(100svh-6.3125rem)] flex-col bg-surface text-fg lg:min-h-[calc(100svh-3.5rem)]"
     >
       <div className="mx-auto grid w-full max-w-[75rem] flex-1 items-center gap-6 px-5 pt-10 sm:px-8 sm:pt-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-10 lg:py-12">
         <div>
@@ -73,14 +73,14 @@ export function HomeHero() {
             </a>
             <a
               href="#services"
-              className="lp-cta inline-flex items-center justify-center gap-2 rounded-full border-2 border-inverse-fg px-7 py-3.5 text-sm font-bold text-inverse-fg sm:text-base"
+              className="lp-cta inline-flex items-center justify-center gap-2 rounded-full border-2 border-fg px-7 py-3.5 text-sm font-bold text-fg sm:text-base"
             >
               {homeHero.secondaryCta} <span aria-hidden>&darr;</span>
             </a>
           </div>
           <p className="mt-3 text-xs sm:text-sm [word-break:auto-phrase]">{homeHero.microcopy}</p>
           <HeroStats
-            className="mt-8 grid grid-cols-3 gap-3 border-t border-accent pt-5 sm:max-w-xl sm:gap-6"
+            className="mt-8 grid grid-cols-3 gap-3 border-t border-line pt-5 sm:max-w-xl sm:gap-6"
             size="text-[clamp(1.375rem,6vw,2.125rem)] lg:text-[clamp(1.75rem,2.6vw,2.375rem)]"
           />
           {footnotes.length > 0 && (

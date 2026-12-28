@@ -8,13 +8,13 @@ import { navItems, type NavItem } from "@/content/site";
 
 /**
  * 4-3 できること。/services と同じ3領域を番号付きの面で見せる。TOP は概要とリンクだけにし、詳細は /services へ案内する。
- * 面は 明るい緑 → Verdy Green → 濃緑 と切り替え、PC では前の面の上に次の面が重なって場面が変わる（CSS の sticky）。
+ * 面は 明るい緑 → 淡い緑 → Verdy Green と切り替え、PC では前の面の上に次の面が重なって場面が変わる（CSS の sticky）。
  * 文言の正本は services.ts の serviceAreaGroups。
  */
 const panelTone = [
-  { bg: "bg-accent-on-dark text-dark", rule: "border-dark", num: "text-dark", cta: "bg-dark text-inverse-fg", dark: false },
+  { bg: "bg-accent-on-dark text-dark", rule: "border-dark", num: "text-dark", cta: "bg-accent text-inverse-fg", dark: false },
+  { bg: "bg-surface text-fg", rule: "border-accent-on-dark", num: "text-accent", cta: "bg-gold text-dark", dark: false },
   { bg: "bg-accent text-inverse-fg", rule: "border-inverse-fg", num: "text-accent-on-dark", cta: "bg-gold text-dark", dark: true },
-  { bg: "bg-dark text-inverse-fg", rule: "border-inverse-fg", num: "text-gold", cta: "bg-gold text-dark", dark: true },
 ];
 
 /** 4領域を支える土台。表示名とリンク先はナビゲーションと同じ */
@@ -91,7 +91,7 @@ export function HomeServices() {
                 key={area.name}
                 data-lp-reveal
                 className={`flex flex-col p-5 sm:p-6 lg:min-h-72 ${
-                  planned ? "border-3 border-dashed border-accent bg-bg text-dark" : "lp-on-dark bg-accent text-inverse-fg"
+                  planned ? "border-3 border-dashed border-accent bg-bg text-dark" : "bg-accent-on-dark text-dark"
                 }`}
               >
                 <p className="text-2xl font-bold">{area.name}</p>
@@ -104,7 +104,7 @@ export function HomeServices() {
             );
           })}
         </ul>
-        <ul data-lp-reveal className="lp-on-dark mt-3 grid grid-cols-3 bg-dark text-center text-sm font-bold text-inverse-fg sm:text-xl">
+        <ul data-lp-reveal className="lp-on-dark mt-3 grid grid-cols-3 bg-accent text-center text-sm font-bold text-inverse-fg sm:text-xl">
           {foundation.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="block px-1 py-5 underline-offset-4 hover:underline sm:py-6">

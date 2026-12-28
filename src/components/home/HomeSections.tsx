@@ -55,7 +55,7 @@ export function HomeProblems() {
             <li
               key={text}
               data-slip
-              className="flex min-h-26 origin-top-left items-center bg-accent-on-dark p-4 text-[0.9375rem] font-bold leading-snug text-dark outline-3 outline-dark sm:min-h-31 sm:p-6 sm:text-lg [word-break:auto-phrase]"
+              className="flex min-h-26 origin-top-left items-center bg-accent-on-dark p-4 text-[0.9375rem] font-bold leading-snug text-dark outline-3 outline-bg sm:min-h-31 sm:p-6 sm:text-lg [word-break:auto-phrase]"
             >
               {text}
             </li>
@@ -109,7 +109,7 @@ export function HomeStrengths() {
 /** 4-6 進め方と料金：「初回30分 ¥0」を目立たせる。3段階を金色の線が順につなぐ */
 export function HomeProcess() {
   return (
-    <section id="home-flow" aria-labelledby="home-flow-title" className="border-t border-line bg-bg py-16 sm:py-24 lg:py-28">
+    <section id="home-flow" aria-labelledby="home-flow-title" className="border-t border-line bg-surface py-16 sm:py-24 lg:py-28">
       <div className="mx-auto w-full max-w-[75rem] px-5 sm:px-8">
         <header data-lp-reveal className="lp-mask-host">
           <p className="text-eyebrow font-medium uppercase text-accent">進め方と料金</p>
@@ -117,10 +117,10 @@ export function HomeProcess() {
         </header>
 
         <div className="mt-8 grid items-center gap-10 sm:mt-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-          <div data-lp-reveal className="lp-on-dark rounded-card bg-dark p-7 text-inverse-fg sm:p-8">
-            <p className="text-base font-bold text-accent-on-dark">{homePricing.label}</p>
-            <p className="mt-1 text-[clamp(3.5rem,7vw,5.5rem)] font-bold leading-none tracking-tight text-gold">{homePricing.price}</p>
-            <p className="mt-4 border-t border-accent pt-4 text-sm leading-relaxed text-inverse-fg [word-break:auto-phrase]">
+          <div data-lp-reveal className="rounded-card bg-accent-on-dark p-7 text-dark sm:p-8">
+            <p className="text-base font-bold">{homePricing.label}</p>
+            <p className="mt-1 text-[clamp(3.5rem,7vw,5.5rem)] font-bold leading-none tracking-tight">{homePricing.price}</p>
+            <p className="mt-4 border-t border-dark pt-4 text-sm leading-relaxed [word-break:auto-phrase]">
               実作業は、{homePricing.quote}。
             </p>
           </div>
@@ -150,7 +150,7 @@ export function HomeProcess() {
 /** 4-8 FAQ（5問・各回答2行まで。開くまで回答は表示しない。全件は /services へ案内） */
 export function HomeFaq() {
   return (
-    <section id="home-faq" aria-labelledby="home-faq-title" className="border-t border-line bg-surface py-16 sm:py-24 lg:py-28">
+    <section id="home-faq" aria-labelledby="home-faq-title" className="border-t border-line bg-bg py-16 sm:py-24 lg:py-28">
       <div className="mx-auto grid w-full max-w-[75rem] gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
         <header data-lp-reveal className="lp-mask-host">
           <p className="text-eyebrow font-medium uppercase text-accent">よくある質問</p>
