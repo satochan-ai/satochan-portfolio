@@ -54,6 +54,8 @@ export type Work = {
   imageAlt: string | null;
   /** 画像と説明の版が違う場合など、/works と TOP の画像の下に出す補足。 */
   imageNote?: string;
+  /** /works の事例カードに並べる現場の写真。顔・名札・掲示をモザイク処理した画像だけを置く。 */
+  photos?: { src: string; alt: string; width: number; height: number }[];
   /** 詳細な Case Study がある場合、そのアンカー */
   caseStudyHref?: string;
   /** 詳細リンクの表示名。未指定時は既定の文言を使う。 */
@@ -118,6 +120,20 @@ export const works: Work[] = [
     image: "/images/works/ses-meetup-site-202610.png",
     imageAlt:
       "SES営業交流会 申込サイトの開催案内セクション。開催時間・会場・参加費・定員と、受付中の表示、第7回への申込ボタン、申込受付期間が並んでいる。",
+    photos: [
+      {
+        src: "/images/meetup/smiling-table.webp",
+        alt: "SES営業交流会のテーブル席で、参加者が向かい合って談笑している様子（顔はモザイク処理済み）。",
+        width: 1078,
+        height: 674,
+      },
+      {
+        src: "/images/meetup/discussion.webp",
+        alt: "SES営業交流会のテーブル席で、身ぶりを交えて話す参加者と、聞いている2人の参加者（顔はモザイク処理済み）。",
+        width: 1026,
+        height: 641,
+      },
+    ],
     caseStudyHref: "#case-ses-meetup",
     href: "https://event-entry-site.vercel.app/",
     relatedConsultation:

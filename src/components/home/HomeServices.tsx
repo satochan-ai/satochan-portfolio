@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
@@ -83,14 +84,40 @@ export function HomeServices() {
       {/* 4つの活動領域と、それを支える土台（実績・Insights・プロフィール）。開発中・構想の領域は点線で描き、提供中と区別する */}
       <div className="mx-auto w-full max-w-[75rem] px-5 py-16 sm:px-8 sm:py-24">
         <h3 className="text-[clamp(1.75rem,3.4vw,2.75rem)] font-black leading-[1.2]">4つの活動領域</h3>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-3 lg:grid-cols-3">
           {homeAreas.map((area) => {
             const planned = Boolean(area.status);
+            if (area.photo) {
+              // 写真のある領域は横いっぱいに広げ、写真と開催実績の数字を並べる
+              return (
+                <li key={area.name} data-lp-reveal className="grid bg-accent-on-dark text-dark lg:col-span-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+                  <Image
+                    src={area.photo.src}
+                    alt={area.photo.alt}
+                    width={1056}
+                    height={660}
+                    sizes="(min-width: 1200px) 757px, (min-width: 1024px) 64vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                  <div className="flex flex-col p-5 sm:p-6 lg:p-8">
+                    <p className="text-2xl font-bold">{area.name}</p>
+                    <p className="mt-3 text-sm leading-relaxed [word-break:auto-phrase]">{area.line}</p>
+                    <p className="mt-5 lg:mt-auto">
+                      <span className="block text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.2] text-accent-hover [word-break:auto-phrase]">{area.photo.figure}</span>
+                      <span className="mt-2 block text-sm">{area.photo.figureNote}</span>
+                    </p>
+                    <Link href={area.href} className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold underline-offset-4 hover:underline lg:mt-auto">
+                      {area.linkLabel} <span aria-hidden>&rarr;</span>
+                    </Link>
+                  </div>
+                </li>
+              );
+            }
             return (
               <li
                 key={area.name}
                 data-lp-reveal
-                className={`flex flex-col p-5 sm:p-6 lg:min-h-72 ${
+                className={`flex flex-col p-5 sm:p-6 lg:min-h-60 ${
                   planned ? "border-3 border-dashed border-accent bg-bg text-dark" : "bg-accent-on-dark text-dark"
                 }`}
               >
