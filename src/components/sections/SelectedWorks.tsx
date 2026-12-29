@@ -260,7 +260,7 @@ function CaseWorkCard({ work }: { work: Work }) {
     <li id={`work-${work.slug}`} data-work-categories={work.filters.join(" ")} data-svc-reveal className="work-card svc-card scroll-mt-24 overflow-hidden rounded-card border border-line bg-bg">
       <article className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="flex flex-col border-b border-line bg-surface lg:border-b-0 lg:border-r">
-          <div className="relative aspect-16/10 w-full overflow-hidden lg:aspect-auto lg:flex-1">
+          <div className={`relative aspect-16/10 w-full overflow-hidden ${work.screens ? "" : "lg:aspect-auto lg:flex-1"}`}>
           {work.image ? (
             <Image
               src={work.image}
@@ -282,6 +282,11 @@ function CaseWorkCard({ work }: { work: Work }) {
             </div>
           )}
         </div>
+          {work.screens?.map((screen) => (
+            <div key={screen.src} className="relative aspect-16/10 w-full overflow-hidden border-t border-line">
+              <Image src={screen.src} alt={screen.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="work-card-image object-cover object-top" />
+            </div>
+          ))}
           {work.imageNote && (
             <p className="border-t border-line px-6 py-3 text-xs leading-relaxed text-muted sm:px-7">
               {work.imageNote}

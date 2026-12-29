@@ -54,6 +54,8 @@ export type Work = {
   imageAlt: string | null;
   /** 画像と説明の版が違う場合など、/works と TOP の画像の下に出す補足。 */
   imageNote?: string;
+  /** /works の事例カードで image の下に並べる追加の画面（16:10）。設定した作品は、image も切り取らず全体を見せる。 */
+  screens?: { src: string; alt: string }[];
   /** /works の事例カードに並べる現場の写真。顔・名札・掲示をモザイク処理した画像だけを置く。 */
   photos?: { src: string; alt: string; width: number; height: number }[];
   /** 詳細な Case Study がある場合、そのアンカー */
@@ -181,9 +183,15 @@ export const works: Work[] = [
     ],
     // V2のpackage.jsonで確認。
     stack: ["Next.js", "React", "TypeScript", "Supabase"],
-    image: "/images/works/matchpilot-crm-202610.png",
-    imageAlt: "架空のサンプルデータを表示したMatchPilot CRMの会社別サマリー画面。会社ごとの区分・関係値・接点回数・担当者・接点日が並び、左のメニューに次回アクションや打ち合わせ一覧がある。",
-    imageNote: "画像は試作版（V1）の画面です。データは架空のものです。",
+    image: "/images/works/matchpilot-crm-v2-today-202612.webp",
+    imageAlt: "架空のデータを表示したMatchPilot CRM（V2）の「今日の営業」画面。期限超過・今日が期限・高優先の件数の下に、今日の営業対象3社が優先度順に並び、誰に、なぜ、次の一手が1行ずつ示されている。",
+    imageNote: "画像はV2の画面（開発用のプレビュー）です。データは架空のものです。",
+    screens: [
+      {
+        src: "/images/works/matchpilot-crm-v2-follow-202612.webp",
+        alt: "架空のデータを表示したMatchPilot CRM（V2）の「要フォロー」画面。4社の優先度、要フォローの理由、関係値、接点、次の一手が一覧で並んでいる。",
+      },
+    ],
     caseStudyHref: "#case-matchpilot",
     caseStudyLabel: "取り組みの詳細を見る",
     relatedConsultation: "営業接点や次回アクションの管理方法を整理する際の参考事例です。",

@@ -36,8 +36,8 @@ function Label({ children, tone }: { children: string; tone: "live" | "speaking"
 
 /** CRM の画面に付ける印。位置は画像（works.ts の matchpilot、16:10）に対する割合 */
 const screenMarks = [
-  { label: "関係値", left: "41.2%", width: "6%", border: "border-accent", fill: "border-2 border-fg bg-accent" },
-  { label: "経過日数", left: "76.3%", width: "4.6%", border: "border-gold", fill: "border-2 border-fg bg-gold" },
+  { label: "誰に", left: "29.2%", width: "17.8%", border: "border-accent", fill: "border-2 border-fg bg-accent" },
+  { label: "なぜ", left: "47.6%", width: "14.2%", border: "border-gold", fill: "border-2 border-fg bg-gold" },
 ] as const;
 
 /** 課題／確認できていること／未検証の境界 */
@@ -112,7 +112,7 @@ export function HomeProof({
               <div className="relative aspect-[16/10] border border-line bg-bg">
                 <Image src={featured.image} alt={featured.imageAlt} fill sizes="(min-width: 1024px) 47rem, 92vw" className="object-cover object-top" />
                 {screenMarks.map((mark) => (
-                  <span key={mark.label} aria-hidden className={`absolute bottom-0 top-[50.4%] border-3 ${mark.border}`} style={{ left: mark.left, width: mark.width }} />
+                  <span key={mark.label} aria-hidden className={`absolute bottom-0 top-[56.8%] border-3 ${mark.border}`} style={{ left: mark.left, width: mark.width }} />
                 ))}
               </div>
               <ul className="mt-3 flex gap-6 text-sm font-bold">
