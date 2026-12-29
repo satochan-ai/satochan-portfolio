@@ -74,7 +74,15 @@ export const homeFlowWorkSlug = "ses-meetup-site";
 /**
  * 4つの活動領域の入口。Products は開発中・構想で、提供中の製品はない（提供中と読める書き方にしない）。
  */
-export const homeAreas = [
+export const homeAreas: {
+  name: string;
+  status?: string;
+  line: string;
+  linkLabel: string;
+  href: string;
+  /** 開催実績の数字を写真と並べて大きく見せる領域だけ設定する（line → figure → figureNote の順に読む） */
+  photo?: { src: string; alt: string; figure: string; figureNote: string };
+}[] = [
   {
     name: "Products",
     status: "開発中・構想",
@@ -96,9 +104,16 @@ export const homeAreas = [
   },
   {
     name: "Community",
-    line: `SES・IT営業交流会を企画・主催しています。全${meetupRecord.count}回・延べ${meetupRecord.participants}名（${meetupRecord.asOf}時点）。`,
+    line: "SES・IT営業交流会を企画・主催しています。",
     linkLabel: "交流会の実績を見る",
     href: "/works#work-ses-meetup-site",
+    // 参加者の顔・名札・店内の掲示はモザイク処理済みの画像だけを置く（元画像はリポジトリに入れない）
+    photo: {
+      src: "/images/meetup/venue-wide.webp",
+      alt: "SES・IT営業交流会の会場。参加者が立って料理を取ったり、テーブルで向かい合って話したりしている（顔はモザイク処理済み）。",
+      figure: `全${meetupRecord.count}回・延べ${meetupRecord.participants}名`,
+      figureNote: `（${meetupRecord.asOf}時点）。`,
+    },
   },
 ];
 

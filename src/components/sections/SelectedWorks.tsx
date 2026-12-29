@@ -369,6 +369,22 @@ function CaseWorkCard({ work }: { work: Work }) {
           </div>
         </div>
       </article>
+      {work.photos && (
+        <ul className="grid gap-px border-t border-line bg-line sm:grid-cols-2">
+          {work.photos.map((photo) => (
+            <li key={photo.src}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                sizes="(min-width: 1184px) 560px, (min-width: 640px) 50vw, 100vw"
+                className="aspect-16/10 h-auto w-full object-cover"
+              />
+            </li>
+          ))}
+        </ul>
+      )}
     </li>
   );
 }
